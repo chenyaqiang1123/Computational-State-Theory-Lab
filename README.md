@@ -10,6 +10,9 @@ Under what semantic, resource and workload constraints is retaining, transformin
 Academic track: formal semantics, related work, falsifiable hypotheses, reproducible experiments. Engineering track: state descriptors, policy simulator, real adapters, then distributed placement. No kernel changes until measured evidence warrants them.
 
 ## Reproduce
-Run `python -m unittest discover -s tests -v` and `python experiments/exp001.py` from repository root. Python 3.10+, standard library only.
+Run `python -m unittest discover -s tests -v` and `python experiments/exp001.py` from repository root. Python 3.10+, standard library only. CI checks both tests and committed result reproducibility; a configured workflow is not evidence of a passing run.
 
-Governance: initial v0.1 import directly to main by owner authorization; subsequent development uses feature branches → review → tests → merge → version tag. Existing MIT LICENSE retained; separate CC BY 4.0 licensing for research text is proposed but not yet adopted.
+## Governance and licensing
+Initial v0.1 import and release-readiness changes directly to main by owner authorization; subsequent research uses feature branches → review → tests → merge → version tag.
+Code: [MIT](LICENSE). Original research documentation: [CC BY 4.0](LICENSE-DOCS.md).
+Next research cycle: [v0.2 roadmap](docs/roadmap-v0.2.md).

@@ -1,0 +1,23 @@
+name: CST reproducibility
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -v
+      - name: Reproduce EXP-001
+        run: |
+          python experiments/exp001.py > /tmp/exp001.json
+          python -c "import json; a=json.load(open('/tmp/exp001.json')); b=json.load(open('experiments/exp001-results.json')); assert a.keys()==b.keys(); assert all(a[k].keys()==b[k].keys() and all(abs(a[k][j]-b[k][j])<1e-12 for j in a[k]) for k in a), (a,b)"

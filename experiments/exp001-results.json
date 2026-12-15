@@ -1,0 +1,14 @@
+{
+  "uniform": {
+    "mean_saving": 0.0,
+    "min_saving": 0.0
+  },
+  "heterogeneous": {
+    "mean_saving": 0.4590521692659242,
+    "min_saving": 0.4397534742622813
+  },
+  "phase_shift": {
+    "mean_saving": 0.25817825011888185,
+    "min_saving": 0.21962408410321754
+  }
+}

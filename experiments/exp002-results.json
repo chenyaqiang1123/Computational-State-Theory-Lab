@@ -1,0 +1,110 @@
+{
+  "uniform": {
+    "lru": {
+      "mean_saving": 0,
+      "phase2_saving": 0,
+      "min_saving": 0
+    },
+    "lfu": {
+      "mean_saving": 0.0032167712512444434,
+      "phase2_saving": -0.003160164761124551,
+      "min_saving": -0.05043718736020164
+    },
+    "aged": {
+      "mean_saving": 0.0014540523135714689,
+      "phase2_saving": 0.0005246073933650342,
+      "min_saving": -0.029867013705315415
+    },
+    "gds": {
+      "mean_saving": 0.2461525860719124,
+      "phase2_saving": 0.24622661887773903,
+      "min_saving": 0.1889294078812933
+    },
+    "value": {
+      "mean_saving": 0.36237818366665514,
+      "phase2_saving": 0.37270453270581466,
+      "min_saving": 0.2895781226576616
+    }
+  },
+  "skew": {
+    "lru": {
+      "mean_saving": 0,
+      "phase2_saving": 0,
+      "min_saving": 0
+    },
+    "lfu": {
+      "mean_saving": 0.13915577477751356,
+      "phase2_saving": 0.1442294099456658,
+      "min_saving": -0.03121250883897564
+    },
+    "aged": {
+      "mean_saving": 0.14655629660851482,
+      "phase2_saving": 0.15911492644095643,
+      "min_saving": 0.06474897308978811
+    },
+    "gds": {
+      "mean_saving": 0.28173713361116914,
+      "phase2_saving": 0.2838192888491583,
+      "min_saving": 0.16196822930886634
+    },
+    "value": {
+      "mean_saving": 0.3882515564638892,
+      "phase2_saving": 0.39580804275371734,
+      "min_saving": 0.24637859496791015
+    }
+  },
+  "shift": {
+    "lru": {
+      "mean_saving": 0,
+      "phase2_saving": 0,
+      "min_saving": 0
+    },
+    "lfu": {
+      "mean_saving": 0.0968230669599438,
+      "phase2_saving": -0.0807221667663462,
+      "min_saving": -0.0451728067344237
+    },
+    "aged": {
+      "mean_saving": 0.11749454149906326,
+      "phase2_saving": 0.04046174490042123,
+      "min_saving": 0.024364860325259974
+    },
+    "gds": {
+      "mean_saving": 0.2400567711734753,
+      "phase2_saving": 0.053248298639508924,
+      "min_saving": 0.13650777479209908
+    },
+    "value": {
+      "mean_saving": 0.33719046090219845,
+      "phase2_saving": 0.1310919046897038,
+      "min_saving": 0.20739783248220267
+    }
+  },
+  "cheap_hot": {
+    "lru": {
+      "mean_saving": 0,
+      "phase2_saving": 0,
+      "min_saving": 0
+    },
+    "lfu": {
+      "mean_saving": 0.054797907506475896,
+      "phase2_saving": 0.05318552159773548,
+      "min_saving": 0.0013169687768652683
+    },
+    "aged": {
+      "mean_saving": 0.05022218869902625,
+      "phase2_saving": 0.049391194366601006,
+      "min_saving": 0.020577637138519456
+    },
+    "gds": {
+      "mean_saving": 0.05476482760061508,
+      "phase2_saving": 0.05308816221549327,
+      "min_saving": 0.008547645207545806
+    },
+    "value": {
+      "mean_saving": 0.1555037375269385,
+      "phase2_saving": 0.16032603431060719,
+      "min_saving": 0.07927521927782644
+    }
+  }
+}

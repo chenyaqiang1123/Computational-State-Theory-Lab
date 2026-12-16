@@ -21,3 +21,11 @@ jobs:
         run: |
           python experiments/exp001.py > /tmp/exp001.json
           python -c "import json; a=json.load(open('/tmp/exp001.json')); b=json.load(open('experiments/exp001-results.json')); assert a.keys()==b.keys(); assert all(a[k].keys()==b[k].keys() and all(abs(a[k][j]-b[k][j])<1e-12 for j in a[k]) for k in a), (a,b)"
+      - name: Reproduce EXP-002
+        run: |
+          python experiments/exp002.py > /tmp/exp002.json
+          python experiments/check_results.py experiments/exp002-results.json /tmp/exp002.json
+      - name: Reproduce EXP-002 admission ablation
+        run: |
+          python experiments/exp002_admission.py > /tmp/exp002-admission.json
+          python experiments/check_results.py experiments/exp002-admission-results.json /tmp/exp002-admission.json

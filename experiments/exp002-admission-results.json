@@ -1,0 +1,90 @@
+{
+  "uniform": {
+    "gdsf_always": {
+      "mean_saving": 0.24199175389589414,
+      "phase2_saving": 0.247484958550819,
+      "mean_bypassed": 0
+    },
+    "gdsf_shared_gate": {
+      "mean_saving": 0.397481324027725,
+      "phase2_saving": 0.4123441112155695,
+      "mean_bypassed": 3978.3
+    },
+    "cst_always": {
+      "mean_saving": 0.36237818366665514,
+      "phase2_saving": 0.37270453270581466,
+      "mean_bypassed": 0
+    },
+    "cst_shared_gate": {
+      "mean_saving": 0.4040566752251895,
+      "phase2_saving": 0.4163971107214194,
+      "mean_bypassed": 3921.15
+    }
+  },
+  "skew": {
+    "gdsf_always": {
+      "mean_saving": 0.29225413818947077,
+      "phase2_saving": 0.2970363493583901,
+      "mean_bypassed": 0
+    },
+    "gdsf_shared_gate": {
+      "mean_saving": 0.43177830998637723,
+      "phase2_saving": 0.4502720096757955,
+      "mean_bypassed": 1895.45
+    },
+    "cst_always": {
+      "mean_saving": 0.3882515564638892,
+      "phase2_saving": 0.39580804275371734,
+      "mean_bypassed": 0
+    },
+    "cst_shared_gate": {
+      "mean_saving": 0.42616247223528975,
+      "phase2_saving": 0.4437244044766001,
+      "mean_bypassed": 1806.85
+    }
+  },
+  "shift": {
+    "gdsf_always": {
+      "mean_saving": 0.24584450912504202,
+      "phase2_saving": 0.04910722684389095,
+      "mean_bypassed": 0
+    },
+    "gdsf_shared_gate": {
+      "mean_saving": 0.3523325551252188,
+      "phase2_saving": 0.06205934911029583,
+      "mean_bypassed": 2862.4
+    },
+    "cst_always": {
+      "mean_saving": 0.33719046090219845,
+      "phase2_saving": 0.1310919046897038,
+      "mean_bypassed": 0
+    },
+    "cst_shared_gate": {
+      "mean_saving": 0.35853559947027264,
+      "phase2_saving": 0.12118697984123555,
+      "mean_bypassed": 2401.55
+    }
+  },
+  "cheap_hot": {
+    "gdsf_always": {
+      "mean_saving": 0.1074306253322411,
+      "phase2_saving": 0.10948958798448816,
+      "mean_bypassed": 0
+    },
+    "gdsf_shared_gate": {
+      "mean_saving": 0.16872000759475989,
+      "phase2_saving": 0.17952561258805422,
+      "mean_bypassed": 2282.15
+    },
+    "cst_always": {
+      "mean_saving": 0.1555037375269385,
+      "phase2_saving": 0.16032603431060719,
+      "mean_bypassed": 0
+    },
+    "cst_shared_gate": {
+      "mean_saving": 0.16233515469750465,
+      "phase2_saving": 0.16663393106174582,
+      "mean_bypassed": 2350.7
+    }
+  }
+}

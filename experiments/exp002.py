@@ -28,18 +28,30 @@ def run(trace, sizes, costs, capacity, policy):
         used+=sizes[k]
     return total
 
+MODES = ('uniform', 'skew', 'shift', 'cheap_hot')
+
+
+def workload(mode, seed):
+    rng = random.Random(seed)
+    sizes = [rng.randint(1, 8) for _ in range(100)]
+    costs = [100 if i < 20 else 10 for i in range(100)]
+    trace = []
+    for t in range(5000):
+        hot = range(20, 40) if mode == 'cheap_hot' or (mode == 'shift' and t >= 2500) else range(20)
+        trace.append(rng.choice(hot) if mode != 'uniform' and rng.random() < .8 else rng.randrange(100))
+    return trace, sizes, costs
+
+
 def experiment():
-    policies=('lru','lfu','aged','gds','value'); out={}
-    for mode in ('uniform','skew','shift','cheap_hot'):
-        rows=[]
+    policies = ('lru', 'lfu', 'aged', 'gds', 'value')
+    out = {}
+    for mode in MODES:
+        rows = []
         for seed in range(20):
-            rng=random.Random(seed); sizes=[rng.randint(1,8) for _ in range(100)]; costs=[100 if i<20 else 10 for i in range(100)]
-            trace=[]
-            for t in range(5000):
-                hot=range(20,40) if mode=='cheap_hot' or (mode=='shift' and t>=2500) else range(20)
-                trace.append(rng.choice(hot) if mode!='uniform' and rng.random()<.8 else rng.randrange(100))
-            results={p:run(trace,sizes,costs,50,p) for p in policies}
+            trace, sizes, costs = workload(mode, seed)
+            results = {p: run(trace, sizes, costs, 50, p) for p in policies}
             rows.append({p:[1-sum(results[p])/sum(results['lru']),1-results[p][1]/results['lru'][1]] for p in policies})
         out[mode]={p:{'mean_saving':statistics.mean(x[p][0] for x in rows),'phase2_saving':statistics.mean(x[p][1] for x in rows),'min_saving':min(x[p][0] for x in rows)} for p in policies}
     return out
+
 if __name__=='__main__': print(json.dumps(experiment(),indent=2))

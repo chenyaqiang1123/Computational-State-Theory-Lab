@@ -1,0 +1,93 @@
+{
+  "timing": {
+    "4096": {
+      "blocks": 300,
+      "A": {
+        "p50_us": 922.5,
+        "p95_us": 1719.025,
+        "p99_us": 2668.004,
+        "to_first_acquire_p50_us": 92.406
+      },
+      "G": {
+        "p50_us": 1633.09,
+        "p95_us": 3349.824,
+        "p99_us": 4511.814,
+        "to_first_acquire_p50_us": 350.732
+      },
+      "B": {
+        "p50_us": 1644.131,
+        "p95_us": 3232.977,
+        "p99_us": 3880.414,
+        "to_first_acquire_p50_us": 370.475
+      },
+      "C0": {
+        "p50_us": 1670.457,
+        "p95_us": 3275.453,
+        "p99_us": 4767.01,
+        "to_first_acquire_p50_us": 383.107
+      },
+      "C": {
+        "p50_us": 1670.63,
+        "p95_us": 3206.086,
+        "p99_us": 3944.261,
+        "to_first_acquire_p50_us": 403.781
+      },
+      "C_minus_B": {
+        "paired_median_us": 60.7955,
+        "bootstrap_95_us": [
+          -19.204,
+          106.435
+        ],
+        "paired_median_percent": 3.598
+      }
+    },
+    "1048576": {
+      "blocks": 300,
+      "A": {
+        "p50_us": 8352.896,
+        "p95_us": 12924.707,
+        "p99_us": 17552.294,
+        "to_first_acquire_p50_us": 1241.181
+      },
+      "G": {
+        "p50_us": 12265.005,
+        "p95_us": 17301.926,
+        "p99_us": 21344.969,
+        "to_first_acquire_p50_us": 3094.737
+      },
+      "B": {
+        "p50_us": 11993.398,
+        "p95_us": 17736.829,
+        "p99_us": 21967.097,
+        "to_first_acquire_p50_us": 3011.554
+      },
+      "C0": {
+        "p50_us": 12219.977,
+        "p95_us": 16760.368,
+        "p99_us": 20059.159,
+        "to_first_acquire_p50_us": 3092.297
+      },
+      "C": {
+        "p50_us": 12258.832,
+        "p95_us": 19054.194,
+        "p99_us": 26038.283,
+        "to_first_acquire_p50_us": 3140.436
+      },
+      "C_minus_B": {
+        "paired_median_us": 281.9825,
+        "bootstrap_95_us": [
+          -64.364,
+          522.7075
+        ],
+        "paired_median_percent": 2.431
+      }
+    }
+  },
+  "host": {
+    "python": "3.12.16",
+    "os": "Linux",
+    "machine": "x86_64",
+    "sqlite": "3.55.0",
+    "tempdir": "/tmp"
+  }
+}

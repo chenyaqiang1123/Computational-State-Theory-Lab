@@ -1,0 +1,2305 @@
+[
+  {
+    "group": "safe",
+    "case": "clean",
+    "arm": "A",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "file.acquire",
+      "file.restore",
+      "file.release",
+      "sqlite.validate",
+      "sqlite.acquire",
+      "sqlite.restore",
+      "sqlite.release"
+    ]
+  },
+  {
+    "group": "safe",
+    "case": "clean",
+    "arm": "G",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "safe",
+    "case": "clean",
+    "arm": "B",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "safe",
+    "case": "clean",
+    "arm": "C0",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "safe",
+    "case": "clean",
+    "arm": "C",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "safe",
+    "case": "reverse_input",
+    "arm": "A",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "file.acquire",
+      "file.restore",
+      "file.release",
+      "sqlite.validate",
+      "sqlite.acquire",
+      "sqlite.restore",
+      "sqlite.release"
+    ]
+  },
+  {
+    "group": "safe",
+    "case": "reverse_input",
+    "arm": "G",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "safe",
+    "case": "reverse_input",
+    "arm": "B",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "safe",
+    "case": "reverse_input",
+    "arm": "C0",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "safe",
+    "case": "reverse_input",
+    "arm": "C",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "safe",
+    "case": "reconciled",
+    "arm": "A",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "file.acquire",
+      "file.restore",
+      "file.release",
+      "sqlite.validate",
+      "sqlite.acquire",
+      "sqlite.restore",
+      "sqlite.release"
+    ]
+  },
+  {
+    "group": "safe",
+    "case": "reconciled",
+    "arm": "G",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "safe",
+    "case": "reconciled",
+    "arm": "B",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "safe",
+    "case": "reconciled",
+    "arm": "C0",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "safe",
+    "case": "reconciled",
+    "arm": "C",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "safe",
+    "case": "restart_sqlite",
+    "arm": "A",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "file.acquire",
+      "file.restore",
+      "file.release",
+      "sqlite.validate",
+      "sqlite.acquire",
+      "sqlite.restore",
+      "sqlite.release"
+    ]
+  },
+  {
+    "group": "safe",
+    "case": "restart_sqlite",
+    "arm": "G",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "safe",
+    "case": "restart_sqlite",
+    "arm": "B",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "safe",
+    "case": "restart_sqlite",
+    "arm": "C0",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "safe",
+    "case": "restart_sqlite",
+    "arm": "C",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "safe",
+    "case": "reopen_before_plan",
+    "arm": "A",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "file.acquire",
+      "file.restore",
+      "file.release",
+      "sqlite.validate",
+      "sqlite.acquire",
+      "sqlite.restore",
+      "sqlite.release"
+    ]
+  },
+  {
+    "group": "safe",
+    "case": "reopen_before_plan",
+    "arm": "G",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "safe",
+    "case": "reopen_before_plan",
+    "arm": "B",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "safe",
+    "case": "reopen_before_plan",
+    "arm": "C0",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "safe",
+    "case": "reopen_before_plan",
+    "arm": "C",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "wrong_dep_version",
+    "arm": "A",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "file.acquire",
+      "file.restore",
+      "file.release",
+      "sqlite.validate",
+      "sqlite.acquire",
+      "sqlite.restore",
+      "sqlite.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "wrong_dep_version",
+    "arm": "G",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "wrong_dep_version",
+    "arm": "B",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": []
+  },
+  {
+    "group": "invalid",
+    "case": "wrong_dep_version",
+    "arm": "C0",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": []
+  },
+  {
+    "group": "invalid",
+    "case": "wrong_dep_version",
+    "arm": "C",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": []
+  },
+  {
+    "group": "invalid",
+    "case": "wrong_dep_generation",
+    "arm": "A",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "file.acquire",
+      "file.restore",
+      "file.release",
+      "sqlite.validate",
+      "sqlite.acquire",
+      "sqlite.restore",
+      "sqlite.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "wrong_dep_generation",
+    "arm": "G",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "wrong_dep_generation",
+    "arm": "B",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": []
+  },
+  {
+    "group": "invalid",
+    "case": "wrong_dep_generation",
+    "arm": "C0",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": []
+  },
+  {
+    "group": "invalid",
+    "case": "wrong_dep_generation",
+    "arm": "C",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": []
+  },
+  {
+    "group": "invalid",
+    "case": "omitted_edge",
+    "arm": "A",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "file.acquire",
+      "file.restore",
+      "file.release",
+      "sqlite.validate",
+      "sqlite.acquire",
+      "sqlite.restore",
+      "sqlite.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "omitted_edge",
+    "arm": "G",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "omitted_edge",
+    "arm": "B",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": []
+  },
+  {
+    "group": "invalid",
+    "case": "omitted_edge",
+    "arm": "C0",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "omitted_edge",
+    "arm": "C",
+    "outcome": "PermissionError",
+    "leases": 0,
+    "trace": []
+  },
+  {
+    "group": "invalid",
+    "case": "omitted_effect",
+    "arm": "A",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "file.acquire",
+      "file.restore",
+      "file.release",
+      "sqlite.validate",
+      "sqlite.acquire",
+      "sqlite.restore",
+      "sqlite.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "omitted_effect",
+    "arm": "G",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "omitted_effect",
+    "arm": "B",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": []
+  },
+  {
+    "group": "invalid",
+    "case": "omitted_effect",
+    "arm": "C0",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "omitted_effect",
+    "arm": "C",
+    "outcome": "PermissionError",
+    "leases": 0,
+    "trace": []
+  },
+  {
+    "group": "invalid",
+    "case": "duplicate_edge",
+    "arm": "A",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "file.acquire",
+      "file.restore",
+      "file.release",
+      "sqlite.validate",
+      "sqlite.acquire",
+      "sqlite.restore",
+      "sqlite.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "duplicate_edge",
+    "arm": "G",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "duplicate_edge",
+    "arm": "B",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": []
+  },
+  {
+    "group": "invalid",
+    "case": "duplicate_edge",
+    "arm": "C0",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": []
+  },
+  {
+    "group": "invalid",
+    "case": "duplicate_edge",
+    "arm": "C",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": []
+  },
+  {
+    "group": "invalid",
+    "case": "wrong_tenant",
+    "arm": "A",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "file.acquire",
+      "file.restore",
+      "file.release",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "wrong_tenant",
+    "arm": "G",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "wrong_tenant",
+    "arm": "B",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "wrong_tenant",
+    "arm": "C0",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "wrong_tenant",
+    "arm": "C",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "manager_absent",
+    "arm": "A",
+    "outcome": "KeyError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "file.acquire",
+      "file.restore",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "manager_absent",
+    "arm": "G",
+    "outcome": "KeyError",
+    "leases": 0,
+    "trace": []
+  },
+  {
+    "group": "invalid",
+    "case": "manager_absent",
+    "arm": "B",
+    "outcome": "KeyError",
+    "leases": 0,
+    "trace": []
+  },
+  {
+    "group": "invalid",
+    "case": "manager_absent",
+    "arm": "C0",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": []
+  },
+  {
+    "group": "invalid",
+    "case": "manager_absent",
+    "arm": "C",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": []
+  },
+  {
+    "group": "invalid",
+    "case": "unsupported_api",
+    "arm": "A",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "file.acquire",
+      "file.restore",
+      "file.release",
+      "sqlite.validate",
+      "sqlite.acquire",
+      "sqlite.restore",
+      "sqlite.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "unsupported_api",
+    "arm": "G",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": []
+  },
+  {
+    "group": "invalid",
+    "case": "unsupported_api",
+    "arm": "B",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": []
+  },
+  {
+    "group": "invalid",
+    "case": "unsupported_api",
+    "arm": "C0",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": []
+  },
+  {
+    "group": "invalid",
+    "case": "unsupported_api",
+    "arm": "C",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": []
+  },
+  {
+    "group": "invalid",
+    "case": "unsupported_restore",
+    "arm": "A",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "file.acquire",
+      "file.restore",
+      "file.release",
+      "sqlite.validate",
+      "sqlite.acquire",
+      "sqlite.restore",
+      "sqlite.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "unsupported_restore",
+    "arm": "G",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": []
+  },
+  {
+    "group": "invalid",
+    "case": "unsupported_restore",
+    "arm": "B",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": []
+  },
+  {
+    "group": "invalid",
+    "case": "unsupported_restore",
+    "arm": "C0",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": []
+  },
+  {
+    "group": "invalid",
+    "case": "unsupported_restore",
+    "arm": "C",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": []
+  },
+  {
+    "group": "invalid",
+    "case": "unknown_effect",
+    "arm": "A",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "file.acquire",
+      "file.restore",
+      "file.release",
+      "sqlite.validate",
+      "sqlite.acquire",
+      "sqlite.restore",
+      "sqlite.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "unknown_effect",
+    "arm": "G",
+    "outcome": "RuntimeError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "unknown_effect",
+    "arm": "B",
+    "outcome": "RuntimeError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "unknown_effect",
+    "arm": "C0",
+    "outcome": "RuntimeError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "unknown_effect",
+    "arm": "C",
+    "outcome": "RuntimeError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "unknown_status",
+    "arm": "A",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "file.acquire",
+      "file.restore",
+      "file.release",
+      "sqlite.validate",
+      "sqlite.acquire",
+      "sqlite.restore",
+      "sqlite.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "unknown_status",
+    "arm": "G",
+    "outcome": "RuntimeError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "unknown_status",
+    "arm": "B",
+    "outcome": "RuntimeError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "unknown_status",
+    "arm": "C0",
+    "outcome": "RuntimeError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "unknown_status",
+    "arm": "C",
+    "outcome": "RuntimeError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "missing_receipt",
+    "arm": "A",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "file.acquire",
+      "file.restore",
+      "file.release",
+      "sqlite.validate",
+      "sqlite.acquire",
+      "sqlite.restore",
+      "sqlite.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "missing_receipt",
+    "arm": "G",
+    "outcome": "RuntimeError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "missing_receipt",
+    "arm": "B",
+    "outcome": "RuntimeError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "missing_receipt",
+    "arm": "C0",
+    "outcome": "RuntimeError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "missing_receipt",
+    "arm": "C",
+    "outcome": "RuntimeError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "effect_tenant",
+    "arm": "A",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "file.acquire",
+      "file.restore",
+      "file.release",
+      "sqlite.validate",
+      "sqlite.acquire",
+      "sqlite.restore",
+      "sqlite.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "effect_tenant",
+    "arm": "G",
+    "outcome": "RuntimeError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "effect_tenant",
+    "arm": "B",
+    "outcome": "RuntimeError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "effect_tenant",
+    "arm": "C0",
+    "outcome": "PermissionError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "effect_tenant",
+    "arm": "C",
+    "outcome": "PermissionError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "wrong_plan",
+    "arm": "A",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "file.acquire",
+      "file.restore",
+      "file.release",
+      "sqlite.validate",
+      "sqlite.acquire",
+      "sqlite.restore",
+      "sqlite.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "wrong_plan",
+    "arm": "G",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "wrong_plan",
+    "arm": "B",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "wrong_plan",
+    "arm": "C0",
+    "outcome": "PermissionError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "wrong_plan",
+    "arm": "C",
+    "outcome": "PermissionError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "stale_observation",
+    "arm": "A",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "file.acquire",
+      "file.restore",
+      "file.release",
+      "sqlite.validate",
+      "sqlite.acquire",
+      "sqlite.restore",
+      "sqlite.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "stale_observation",
+    "arm": "G",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "stale_observation",
+    "arm": "B",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "stale_observation",
+    "arm": "C0",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "stale_observation",
+    "arm": "C",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "wrong_dep_evidence",
+    "arm": "A",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "file.acquire",
+      "file.restore",
+      "file.release",
+      "sqlite.validate",
+      "sqlite.acquire",
+      "sqlite.restore",
+      "sqlite.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "wrong_dep_evidence",
+    "arm": "G",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "wrong_dep_evidence",
+    "arm": "B",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "wrong_dep_evidence",
+    "arm": "C0",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "wrong_dep_evidence",
+    "arm": "C",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "bad_blob",
+    "arm": "A",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "bad_blob",
+    "arm": "G",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "bad_blob",
+    "arm": "B",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "bad_blob",
+    "arm": "C0",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "bad_blob",
+    "arm": "C",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "before_lease",
+    "arm": "A",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "file.acquire"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "before_lease",
+    "arm": "G",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "before_lease",
+    "arm": "B",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "before_lease",
+    "arm": "C0",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "before_lease",
+    "arm": "C",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "after_lease",
+    "arm": "A",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "file.acquire",
+      "file.restore",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "after_lease",
+    "arm": "G",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "after_lease",
+    "arm": "B",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "after_lease",
+    "arm": "C0",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "after_lease",
+    "arm": "C",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "source_revoked_during_restore",
+    "arm": "A",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "file.acquire",
+      "file.restore",
+      "file.release",
+      "sqlite.validate",
+      "sqlite.acquire",
+      "sqlite.restore",
+      "sqlite.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "source_revoked_during_restore",
+    "arm": "G",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "source_revoked_during_restore",
+    "arm": "B",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "source_revoked_during_restore",
+    "arm": "C0",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "source_revoked_during_restore",
+    "arm": "C",
+    "outcome": "ValueError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "effect_revoked_during_restore",
+    "arm": "A",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "file.acquire",
+      "file.restore",
+      "file.release",
+      "sqlite.validate",
+      "sqlite.acquire",
+      "sqlite.restore",
+      "sqlite.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "effect_revoked_during_restore",
+    "arm": "G",
+    "outcome": "RuntimeError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "effect_revoked_during_restore",
+    "arm": "B",
+    "outcome": "RuntimeError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "effect_revoked_during_restore",
+    "arm": "C0",
+    "outcome": "RuntimeError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "effect_revoked_during_restore",
+    "arm": "C",
+    "outcome": "RuntimeError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "second_acquire_fails",
+    "arm": "A",
+    "outcome": "OSError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "file.acquire",
+      "file.restore",
+      "file.release",
+      "sqlite.validate",
+      "sqlite.acquire"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "second_acquire_fails",
+    "arm": "G",
+    "outcome": "OSError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "second_acquire_fails",
+    "arm": "B",
+    "outcome": "OSError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "second_acquire_fails",
+    "arm": "C0",
+    "outcome": "OSError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "second_acquire_fails",
+    "arm": "C",
+    "outcome": "OSError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "second_restore_fails",
+    "arm": "A",
+    "outcome": "OSError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "file.acquire",
+      "file.restore",
+      "file.release",
+      "sqlite.validate",
+      "sqlite.acquire",
+      "sqlite.restore",
+      "sqlite.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "second_restore_fails",
+    "arm": "G",
+    "outcome": "OSError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "second_restore_fails",
+    "arm": "B",
+    "outcome": "OSError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "second_restore_fails",
+    "arm": "C0",
+    "outcome": "OSError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "second_restore_fails",
+    "arm": "C",
+    "outcome": "OSError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "restart_file",
+    "arm": "A",
+    "outcome": "PermissionError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "file.acquire",
+      "file.restore",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "restart_file",
+    "arm": "G",
+    "outcome": "PermissionError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "restart_file",
+    "arm": "B",
+    "outcome": "PermissionError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "restart_file",
+    "arm": "C0",
+    "outcome": "PermissionError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "restart_file",
+    "arm": "C",
+    "outcome": "PermissionError",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "release_fails",
+    "arm": "A",
+    "outcome": "OSError",
+    "leases": 1,
+    "trace": [
+      "file.validate",
+      "file.acquire",
+      "file.restore",
+      "file.release",
+      "sqlite.validate",
+      "sqlite.acquire",
+      "sqlite.restore",
+      "sqlite.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "release_fails",
+    "arm": "G",
+    "outcome": "OSError",
+    "leases": 1,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "release_fails",
+    "arm": "B",
+    "outcome": "OSError",
+    "leases": 1,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "release_fails",
+    "arm": "C0",
+    "outcome": "RuntimeError",
+    "leases": 1,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "invalid",
+    "case": "release_fails",
+    "arm": "C",
+    "outcome": "RuntimeError",
+    "leases": 1,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "limit",
+    "case": "revoked_during_cleanup",
+    "arm": "A",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "file.acquire",
+      "file.restore",
+      "file.release",
+      "sqlite.validate",
+      "sqlite.acquire",
+      "sqlite.restore",
+      "sqlite.release"
+    ]
+  },
+  {
+    "group": "limit",
+    "case": "revoked_during_cleanup",
+    "arm": "G",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "limit",
+    "case": "revoked_during_cleanup",
+    "arm": "B",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "limit",
+    "case": "revoked_during_cleanup",
+    "arm": "C0",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "limit",
+    "case": "revoked_during_cleanup",
+    "arm": "C",
+    "outcome": "accepted",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "limit",
+    "case": "wrong_semantic_binding",
+    "arm": "A",
+    "outcome": "wrong_bytes",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "file.acquire",
+      "file.restore",
+      "file.release",
+      "sqlite.validate",
+      "sqlite.acquire",
+      "sqlite.restore",
+      "sqlite.release"
+    ]
+  },
+  {
+    "group": "limit",
+    "case": "wrong_semantic_binding",
+    "arm": "G",
+    "outcome": "wrong_bytes",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "limit",
+    "case": "wrong_semantic_binding",
+    "arm": "B",
+    "outcome": "wrong_bytes",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "limit",
+    "case": "wrong_semantic_binding",
+    "arm": "C0",
+    "outcome": "wrong_bytes",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  },
+  {
+    "group": "limit",
+    "case": "wrong_semantic_binding",
+    "arm": "C",
+    "outcome": "wrong_bytes",
+    "leases": 0,
+    "trace": [
+      "file.validate",
+      "sqlite.validate",
+      "file.acquire",
+      "sqlite.acquire",
+      "file.restore",
+      "sqlite.restore",
+      "file.validate",
+      "sqlite.validate",
+      "sqlite.release",
+      "file.release"
+    ]
+  }
+]

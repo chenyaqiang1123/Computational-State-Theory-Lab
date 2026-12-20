@@ -44,3 +44,15 @@ A. direct application orchestration of the same managers;
 B. CST capability/evidence protocol with no global optimization;
 C. CST plus composite planning.
 Measure integration code, number of duplicated compatibility checks, invalid combinations caught, false blocks, TOCTOU failures, recovery success, P50/P95/P99 time and metadata/control-plane overhead. Include cases where CST loses. A coordinator is justified only if B or C produces measurable safety or maintainability gains exceeding its complexity.
+
+## 7. Implemented subset
+
+The Python preflight checks each artifact independently, including multiple
+requirements for the same manager. Version 1 requires a restore integrity
+check. Evidence binds the state version, generation, dependency tuples
+(manager, state, version, generation), tenant, plan and API version. The caller
+supplies a timezone-aware clock and maximum observation age. The digest must
+be checked against the leased payload by the backend. A dependency tuple
+binds what was requested. Only the owner of the dependency can validate
+its contents. These checks do not authenticate an adapter or implement
+distributed leases, approximate transforms or the full outcome vocabulary.

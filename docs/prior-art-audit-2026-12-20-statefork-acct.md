@@ -2,8 +2,8 @@
 Date: 2026-12-20. Targeted review of primary papers/pages; not exhaustive.
 
 ## 1. StateFork + Waypoint (arXiv:2609.38648; submitted 29 Sep 2026)
-Source: https://www.alphaxiv.org/abs/2609.38648
-StateFork provides a logical control plane for terminal-agent sessions: sessions, commands, snapshots, restores and cleanup across multiple execution substrates. Waypoint composes OverlayFS filesystem layers, CRIU process images and a persistent terminal-compatible shell. It explicitly requires observation-equivalent restoration: future commands must produce the same observations; bitwise host reproduction is not the requirement. It compares physical snapshots with virtual replay nodes and reports lower completion time/storage in its evaluated Terminal-Bench setting.
+Source: https://arxiv.org/abs/2609.38648
+StateFork provides a logical control plane for terminal-agent sessions: sessions, commands, snapshots, restores and cleanup across multiple execution substrates. Waypoint composes OverlayFS filesystem layers, CRIU process images and a persistent terminal-compatible shell. It explicitly requires observation-equivalent restoration: future commands must produce the same observations; bitwise host reproduction is not the requirement. The authors report faster exploration on Terminal-Bench in their comparison with other execution substrates.
 Overlap with CST:
 - logical control plane separated from physical state materialization;
 - multi-substrate checkpoint/restore;
@@ -45,6 +45,6 @@ The following are already present in prior art and must not be claimed as CST no
 - recurrent plus attention state handoff (LatentPort);
 - model-bound compatibility manifests and pre-allocation admission (IETF draft).
 
-The only remaining research question worth testing is not "a universal state manager". It is whether a **conformance/evidence protocol** can make existing, independently authoritative managers compose safely across *different semantic domains* (terminal session, KV/recurrent tensor, database/stream checkpoint, and remote effect authority), and whether this catches composition failures that direct orchestration and each manager's local checks miss.
+A narrower research question is whether a **conformance/evidence protocol** can make existing, independently authoritative managers compose safely across *different semantic domains* (terminal session, KV/recurrent tensor, database/stream checkpoint, and remote effect authority), and whether this catches composition failures that direct orchestration and each manager's local checks miss.
 
 This is a candidate experimental question, not a novelty claim. It may already be addressed by general distributed transaction, workflow orchestration or systems integration literature. If direct orchestration performs equally well with less complexity, CST should not add a coordinator.

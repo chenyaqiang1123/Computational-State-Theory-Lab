@@ -1,7 +1,7 @@
 import tempfile, unittest
 from pathlib import Path
 from cst.backends import FileArtifactManager, SQLiteArtifactManager
-from cst.federation import ArtifactRef, RecoveryPlan, recover
+from cst.federation import ArtifactRef, DependencyRef, RecoveryPlan, recover
 from cst.effect_ledger import EffectLedger
 
 class RealBackendFederationTests(unittest.TestCase):
@@ -13,7 +13,7 @@ class RealBackendFederationTests(unittest.TestCase):
             sql.register("runtime","t","v3",b"runtime-config")
             plan=RecoveryPlan("plan-1","t",(
                 ArtifactRef("file","image","v1"),
-                ArtifactRef("sql","runtime","v3",("image",))
+                ArtifactRef("sql","runtime","v3","1",(DependencyRef("file","image","v1","1"),))
             ))
             ledger=EffectLedger(Path(d)/"effects.db")
             out=recover(plan,{"file":file,"sql":sql},ledger)
@@ -25,7 +25,7 @@ class RealBackendFederationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             file=FileArtifactManager(Path(d)/"files"); sql=SQLiteArtifactManager(Path(d)/"state.db")
             file.register("a","t1","v1",b"a"); sql.register("b","t2","v1",b"b")
-            plan=RecoveryPlan("p","t1",(ArtifactRef("file","a","v1"),ArtifactRef("sql","b","v1",("a",))))
+            plan=RecoveryPlan("p","t1",(ArtifactRef("file","a","v1"),ArtifactRef("sql","b","v1","1",(DependencyRef("file","a","v1","1"),))))
             with self.assertRaises(ValueError): recover(plan,{"file":file,"sql":sql},EffectLedger(Path(d)/"e.db"))
             self.assertEqual(file.leases,{})
     def test_file_corruption_rejected_before_lease(self):
@@ -38,3 +38,18 @@ class RealBackendFederationTests(unittest.TestCase):
 def sqlite3_connect(path):
     import sqlite3
     return sqlite3.connect(path)
+
+    def test_file_generation_rechecked_at_acquire(self):
+        with tempfile.TemporaryDirectory() as d:
+            file=FileArtifactManager(Path(d)/"files"); file.register("a","t","v1",b"old","g1")
+            ref=ArtifactRef("file","a","v1","g1")
+            file.validate(ref,"t")
+            file.register("a","t","v1",b"new","g2")
+            with self.assertRaises(ValueError): file.acquire(ref,"plan")
+    def test_sqlite_generation_fenced_at_acquire(self):
+        with tempfile.TemporaryDirectory() as d:
+            sql=SQLiteArtifactManager(Path(d)/"s.db"); sql.register("a","t","v1",b"old","g1")
+            ref=ArtifactRef("sql","a","v1","g1")
+            sql.validate(ref,"t")
+            sql.register("a","t","v1",b"new","g2")
+            with self.assertRaises(ValueError): sql.acquire(ref,"plan")

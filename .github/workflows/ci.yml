@@ -29,3 +29,20 @@ jobs:
         run: |
           python experiments/exp002_admission.py > /tmp/exp002-admission.json
           python experiments/check_results.py experiments/exp002-admission-results.json /tmp/exp002-admission.json
+      - name: Reproduce EXP-002R summary and raw records
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from experiments.exp002_robustness import generate
+          from experiments.check_results import check
+          summary, rows = generate()
+          check(json.loads(Path('experiments/exp002-robustness-results.json').read_text()), summary)
+          recorded = [json.loads(line) for line in Path('experiments/exp002-robustness-raw.jsonl').read_text().splitlines()]
+          check(recorded, rows)
+          print(f'EXP-002R: summary and {len(rows)} raw records match.')
+          PY
+      - name: Exercise real state conversion paths
+        run: python experiments/exp003.py --smoke
+      - name: Exercise state and trajectory lifecycle
+        run: python examples/state_lifecycle.py

@@ -1,18 +1,67 @@
-# CST Lab — Computational State Theory / 计算状态理论
+# CST Lab — Computational State Theory / 计算状态理论实验室
 
-Computational State Theory and Engineering Lab: Exploring the unified optimization of computational states across time, space, energy, and information.
+**研究计算状态何时应保留、压缩、移动或重新计算，并用可运行代码与反例验证。** 当前为 **v0.3 研究预览**，使用 Python 3.10+ 标准库；尚不是经验证的通用理论或生产运行时。
 
-Research and engineering of state-centric computing. Status: v0.1.0 draft, not a validated theory or production runtime.
+运行状态说明“算到哪里”，任务轨迹记录“怎样到达”。本项目把状态的语义合法性、表示、位置、重建方式与外部效果的确认边界一起纳入研究。学术线明确模型、先行研究和可证伪假设；工程线先交付单进程参考实现和真实转换测量，再接入实际框架。
 
-## Research question
-Under what semantic, resource and workload constraints is retaining, transforming, moving or recomputing a state optimal?
+## 这一版可以运行什么
 
-Academic track: formal semantics, related work, falsifiable hypotheses, reproducible experiments. Engineering track: state descriptors, policy simulator, real adapters, then distributed placement. No kernel changes until measured evidence warrants them.
+| 能力 | 已实现行为 | 入口 |
+|---|---|---|
+| 状态转换 | RAM（内存）、原始文件、zlib 无损压缩文件、确定性重建配方之间转换 | [tiered.py](csm/tiered.py)、[接口说明](docs/engine-v0.3.md) |
+| 状态合法性 | 版本/租户/依赖/有效期检查；借用保护；损坏和不一致重建拒绝 | [RFC-004](rfcs/004-state-transitions.md) |
+| 任务轨迹 | 事务性意图与回执、幂等冲突检查、未确认效果阻止检查点 | [trajectory.py](csm/trajectory.py)、[RFC-005](rfcs/005-state-and-trajectory.md) |
+| 联合演示 | 状态往返、日志重新打开、结果待核对、确认后绑定独立文件与检查点 | [state_lifecycle.py](examples/state_lifecycle.py) |
+| 策略比较 | 6 种负载 × 12 个种子 × 9 个策略，保存 648 条原始记录 | [EXP-002R](experiments/exp002-robustness.md) |
+| 实际转换测量 | 384 个 CPU/文件接口样本，分别计转换、恢复和载荷大小 | [EXP-003](experiments/exp003.md) |
 
-## Reproduce
-Run `python -m unittest discover -s tests -v` and `python experiments/exp001.py` from repository root. Python 3.10+, standard library only. CI checks both tests and committed result reproducibility; a configured workflow is not evidence of a passing run.
+## 快速运行
 
-## Governance and licensing
-Initial v0.1 import and release-readiness changes directly to main by owner authorization; subsequent research uses feature branches → review → tests → merge → version tag.
-Code: [MIT](LICENSE). Original research documentation: [CC BY 4.0](LICENSE-DOCS.md).
-Next research cycle: [v0.2 roadmap](docs/roadmap-v0.2.md).
+在仓库根目录执行，无需安装第三方依赖：
+
+```bash
+python -m unittest discover -s tests -v
+python examples/state_lifecycle.py
+python experiments/exp003.py --smoke
+```
+
+联合演示全部在本地使用明确标注的模拟回执，外部调用次数为 0。默认清理演示产物；需要检查独立载荷与数据库时，可用 `python examples/state_lifecycle.py --work-dir /path/to/demo-parent`，程序只创建新的私有子目录。
+
+复现策略摘要：
+
+```bash
+python experiments/exp002_robustness.py > /tmp/cst-exp002r.json
+python experiments/check_results.py experiments/exp002-robustness-results.json /tmp/cst-exp002r.json
+```
+
+完整实测可执行 `python experiments/exp003.py --write`，或用 `--work-dir` 指定待测卷。`--write` 会替换仓库内本实验的当前测量文件。毫秒数随环境变化，不作为固定快照的通过条件。
+
+[CI（持续集成）](https://github.com/chenyaqiang1123/Computational-State-Theory-Lab/actions/workflows/ci.yml) 在 Python 3.10/3.12 上执行测试，逐项复现 EXP-001、EXP-002、准入消融、EXP-002R 摘要与原始记录，并运行 EXP-003 小规模正确性检查和联合演示。是否通过以对应提交的 Actions（自动化运行）结果为准。
+
+## 结果怎样改变了研究方向
+
+EXP-002R 中，当前价值评分在均匀异质负载上的模拟成本约为 LRU（最近最少使用）的 **0.539 倍**，在整体热点切换上却是 **2.137 倍**，短突发工作集上是 **3.384 倍**。因此它不能成为未经校准的默认策略。成本、大小、频率与老化的组合也已有 GDS/GDSF 等先行研究，不能据此宣称算法原创。
+
+EXP-003 的 1 MiB 不易压缩数据，压缩后为 **1,048,902 字节**，比原始多 326 字节；周期性数据则能大幅压缩。较便宜状态的重算也可能比保存再恢复更低成本。转换路径应由语义与实际代价决定。
+
+**本次实测文件系统是 tmpfs（内存文件系统）**，文件刚写入即读取。这证明参考路径可执行，不证明物理 SSD（固态硬盘）分层收益或整机内存下降。384 个样本全部恢复校验通过，但工作负载仍是受控合成计算，尚未测真实模型推理、KV 或沙箱任务。
+
+## 必须保留的能力边界
+
+- `TieredStore` 是单进程、同步、手工控制的临时状态存储；关闭实例会销毁其临时载荷，没有自动分层策略或进程重启恢复。
+- 载荷预算不等于 RSS（进程驻留内存）；临时缓冲、Python 元数据、配方输入和文件页缓存未计入预算。租户字段检查也不是身份认证。
+- `TrajectoryLog` 可重新打开已提交的本地事件与清单；它不保证引用的载荷仍在，也不提供外部操作恰好一次。`ready` 只表示没有未确认意图。
+- 无损字节恢复不等于对任意后续程序的语义证明；近似转换、跨模型状态复用和分布式一致性均未实现。
+
+## 研究与下一轮
+
+- [研究定位和先行工作](docs/research-position-v0.3.md)：GDSF、Nectar、Checkmate、DTR、S-LoRA、Mooncake，以及 Arca、AgentSysBench、TensorCast、FlashStates 的关系和证据级别。
+- [下一轮验收计划](docs/roadmap-v0.4.md)：一个真实状态适配器、外部效果故障窗口验证、有界元数据下的策略比较。
+- 语义起点：[RFC-001](rfcs/001-state-semantics.md)、[RFC-002](rfcs/002-state-equivalence.md)、[RFC-003](rfcs/003-dynamic-value.md)。历史 [v0.2 计划](docs/roadmap-v0.2.md) 保留。
+- [版本记录](CHANGELOG.md) 与 [实验索引](experiments/README.md)。
+
+## 协作与许可
+
+初始 v0.1 导入按仓库所有者授权直接进入主线；后续采用特性分支 → 审查 → 测试 → 合并 → 版本标签。失败样本和负面结果与正面结果一并保留，不用新实验覆盖历史结论。
+
+代码：[MIT](LICENSE)。原创研究文档：[CC BY 4.0](LICENSE-DOCS.md)。引用的第三方论文和代码仍适用其各自许可。

@@ -1,0 +1,1028 @@
+{
+  "protocol": {
+    "name": "EXP-003",
+    "version": 1,
+    "protocol_date": "2026-12-20",
+    "smoke": false,
+    "source_sha256": "d049877a3d9576d1f17a0be8e7e7e787546a874f8b2b476dd7e15a624c42fb2b",
+    "engine_sha256": "bad76418b321ea513a1a88037a4109b9c6f9e898a33f44ca6af95a4ce7ca91ed",
+    "sizes_bytes": [
+      262144,
+      1048576
+    ],
+    "repetitions": 12,
+    "work_items": {
+      "cheap": 64,
+      "costlier": 32768
+    },
+    "modes": [
+      "ram",
+      "file_raw",
+      "file_zlib",
+      "recipe"
+    ],
+    "shapes": [
+      "periodic",
+      "entropy"
+    ],
+    "order_seed": 20261220,
+    "quantiles": "nearest rank; p95 at n=12 is the maximum; descriptive, not an SLO estimate",
+    "transition_includes": "conversion, file write/fsync when applicable, source release",
+    "restore_includes": "CSM checks, read/decode or recipe execution, integrity verification, promotion",
+    "cache_condition": "newly written files read immediately; OS page cache not flushed",
+    "memory_scope": "published payload bytes only; excludes Python objects, recipes, buffers, page cache and RSS",
+    "energy": "not measured",
+    "physical_storage": "not identified"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux",
+    "release": "6.18.64",
+    "machine": "x86_64",
+    "logical_cpu_count_reported": 9,
+    "filesystem_type": "tmpfs",
+    "zlib_runtime": "1.4",
+    "timer": "time.perf_counter_ns",
+    "timer_resolution_seconds": 1e-09
+  },
+  "sample_count": 384,
+  "all_verified": true,
+  "summary": {
+    "periodic/262144/cheap": {
+      "ram": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 0.052395,
+          "p95": 0.155657,
+          "min": 0.036426,
+          "max": 0.155657
+        },
+        "transition_ms": {
+          "p50": 0.000656,
+          "p95": 0.000778,
+          "min": 0.000426,
+          "max": 0.000778
+        },
+        "restore_ms": {
+          "p50": 0.188591,
+          "p95": 0.219261,
+          "min": 0.185151,
+          "max": 0.219261
+        },
+        "round_trip_ms": {
+          "p50": 0.189269,
+          "p95": 0.219966,
+          "min": 0.185577,
+          "max": 0.219966
+        },
+        "mean_stored_payload_bytes": 262144,
+        "mean_payload_ratio": 1.0
+      },
+      "file_raw": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 0.045192,
+          "p95": 0.111763,
+          "min": 0.031821,
+          "max": 0.111763
+        },
+        "transition_ms": {
+          "p50": 0.372538,
+          "p95": 1.217453,
+          "min": 0.273805,
+          "max": 1.217453
+        },
+        "restore_ms": {
+          "p50": 0.265501,
+          "p95": 1.856165,
+          "min": 0.238617,
+          "max": 1.856165
+        },
+        "round_trip_ms": {
+          "p50": 0.64751,
+          "p95": 2.240332,
+          "min": 0.533732,
+          "max": 2.240332
+        },
+        "mean_stored_payload_bytes": 262144,
+        "mean_payload_ratio": 1.0
+      },
+      "file_zlib": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 0.048565,
+          "p95": 0.11373,
+          "min": 0.03813,
+          "max": 0.11373
+        },
+        "transition_ms": {
+          "p50": 1.443201,
+          "p95": 3.294231,
+          "min": 1.068208,
+          "max": 3.294231
+        },
+        "restore_ms": {
+          "p50": 0.438592,
+          "p95": 1.14821,
+          "min": 0.408789,
+          "max": 1.14821
+        },
+        "round_trip_ms": {
+          "p50": 1.973873,
+          "p95": 3.752088,
+          "min": 1.509716,
+          "max": 3.752088
+        },
+        "mean_stored_payload_bytes": 413.75,
+        "mean_payload_ratio": 0.0015783309936523438
+      },
+      "recipe": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 0.056047,
+          "p95": 0.145337,
+          "min": 0.030828,
+          "max": 0.145337
+        },
+        "transition_ms": {
+          "p50": 0.008365,
+          "p95": 0.041582,
+          "min": 0.004094,
+          "max": 0.041582
+        },
+        "restore_ms": {
+          "p50": 0.231938,
+          "p95": 0.404644,
+          "min": 0.213564,
+          "max": 0.404644
+        },
+        "round_trip_ms": {
+          "p50": 0.263994,
+          "p95": 0.413807,
+          "min": 0.217658,
+          "max": 0.413807
+        },
+        "mean_stored_payload_bytes": 0,
+        "mean_payload_ratio": 0.0
+      }
+    },
+    "periodic/262144/costlier": {
+      "ram": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 13.812229,
+          "p95": 17.440545,
+          "min": 11.851771,
+          "max": 17.440545
+        },
+        "transition_ms": {
+          "p50": 0.000697,
+          "p95": 0.001467,
+          "min": 0.000503,
+          "max": 0.001467
+        },
+        "restore_ms": {
+          "p50": 0.194563,
+          "p95": 0.315182,
+          "min": 0.188335,
+          "max": 0.315182
+        },
+        "round_trip_ms": {
+          "p50": 0.195098,
+          "p95": 0.315814,
+          "min": 0.189195,
+          "max": 0.315814
+        },
+        "mean_stored_payload_bytes": 262144,
+        "mean_payload_ratio": 1.0
+      },
+      "file_raw": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 13.726541,
+          "p95": 16.253604,
+          "min": 11.465378,
+          "max": 16.253604
+        },
+        "transition_ms": {
+          "p50": 0.417594,
+          "p95": 2.66532,
+          "min": 0.381864,
+          "max": 2.66532
+        },
+        "restore_ms": {
+          "p50": 0.266375,
+          "p95": 0.382939,
+          "min": 0.257026,
+          "max": 0.382939
+        },
+        "round_trip_ms": {
+          "p50": 0.708954,
+          "p95": 2.956831,
+          "min": 0.641802,
+          "max": 2.956831
+        },
+        "mean_stored_payload_bytes": 262144,
+        "mean_payload_ratio": 1.0
+      },
+      "file_zlib": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 14.241956,
+          "p95": 38.517513,
+          "min": 10.448666,
+          "max": 38.517513
+        },
+        "transition_ms": {
+          "p50": 1.332633,
+          "p95": 4.30932,
+          "min": 1.100964,
+          "max": 4.30932
+        },
+        "restore_ms": {
+          "p50": 0.476966,
+          "p95": 0.661782,
+          "min": 0.427898,
+          "max": 0.661782
+        },
+        "round_trip_ms": {
+          "p50": 1.8844,
+          "p95": 4.833089,
+          "min": 1.607139,
+          "max": 4.833089
+        },
+        "mean_stored_payload_bytes": 416.8333333333333,
+        "mean_payload_ratio": 0.0015900929768880208
+      },
+      "recipe": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 15.335515,
+          "p95": 21.081103,
+          "min": 12.275982,
+          "max": 21.081103
+        },
+        "transition_ms": {
+          "p50": 0.009406,
+          "p95": 0.017628,
+          "min": 0.007489,
+          "max": 0.017628
+        },
+        "restore_ms": {
+          "p50": 14.726671,
+          "p95": 15.81238,
+          "min": 12.094888,
+          "max": 15.81238
+        },
+        "round_trip_ms": {
+          "p50": 14.735267,
+          "p95": 15.823152,
+          "min": 12.104294,
+          "max": 15.823152
+        },
+        "mean_stored_payload_bytes": 0,
+        "mean_payload_ratio": 0.0
+      }
+    },
+    "periodic/1048576/cheap": {
+      "ram": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 0.083946,
+          "p95": 0.415601,
+          "min": 0.071866,
+          "max": 0.415601
+        },
+        "transition_ms": {
+          "p50": 0.000626,
+          "p95": 0.001162,
+          "min": 0.000537,
+          "max": 0.001162
+        },
+        "restore_ms": {
+          "p50": 1.013603,
+          "p95": 2.424901,
+          "min": 0.728074,
+          "max": 2.424901
+        },
+        "round_trip_ms": {
+          "p50": 1.0146,
+          "p95": 2.425509,
+          "min": 0.728694,
+          "max": 2.425509
+        },
+        "mean_stored_payload_bytes": 1048576,
+        "mean_payload_ratio": 1.0
+      },
+      "file_raw": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 0.094932,
+          "p95": 0.413605,
+          "min": 0.068855,
+          "max": 0.413605
+        },
+        "transition_ms": {
+          "p50": 1.521572,
+          "p95": 2.386019,
+          "min": 1.099316,
+          "max": 2.386019
+        },
+        "restore_ms": {
+          "p50": 1.13601,
+          "p95": 2.241598,
+          "min": 1.007308,
+          "max": 2.241598
+        },
+        "round_trip_ms": {
+          "p50": 2.9313,
+          "p95": 3.51488,
+          "min": 2.225753,
+          "max": 3.51488
+        },
+        "mean_stored_payload_bytes": 1048576,
+        "mean_payload_ratio": 1.0
+      },
+      "file_zlib": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 0.083244,
+          "p95": 3.233402,
+          "min": 0.063775,
+          "max": 3.233402
+        },
+        "transition_ms": {
+          "p50": 5.34234,
+          "p95": 7.076063,
+          "min": 3.900064,
+          "max": 7.076063
+        },
+        "restore_ms": {
+          "p50": 2.496943,
+          "p95": 5.549723,
+          "min": 1.905763,
+          "max": 5.549723
+        },
+        "round_trip_ms": {
+          "p50": 8.385011,
+          "p95": 10.669803,
+          "min": 7.121781,
+          "max": 10.669803
+        },
+        "mean_stored_payload_bytes": 1557.5833333333333,
+        "mean_payload_ratio": 0.0014854272206624348
+      },
+      "recipe": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 0.078868,
+          "p95": 1.118709,
+          "min": 0.065461,
+          "max": 1.118709
+        },
+        "transition_ms": {
+          "p50": 0.011721,
+          "p95": 0.168399,
+          "min": 0.007997,
+          "max": 0.168399
+        },
+        "restore_ms": {
+          "p50": 0.904394,
+          "p95": 4.021612,
+          "min": 0.805279,
+          "max": 4.021612
+        },
+        "round_trip_ms": {
+          "p50": 0.914606,
+          "p95": 4.03592,
+          "min": 0.819688,
+          "max": 4.03592
+        },
+        "mean_stored_payload_bytes": 0,
+        "mean_payload_ratio": 0.0
+      }
+    },
+    "periodic/1048576/costlier": {
+      "ram": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 14.484892,
+          "p95": 18.164037,
+          "min": 12.524607,
+          "max": 18.164037
+        },
+        "transition_ms": {
+          "p50": 0.000958,
+          "p95": 0.001643,
+          "min": 0.000687,
+          "max": 0.001643
+        },
+        "restore_ms": {
+          "p50": 0.817403,
+          "p95": 2.057757,
+          "min": 0.730816,
+          "max": 2.057757
+        },
+        "round_trip_ms": {
+          "p50": 0.81875,
+          "p95": 2.058457,
+          "min": 0.731817,
+          "max": 2.058457
+        },
+        "mean_stored_payload_bytes": 1048576,
+        "mean_payload_ratio": 1.0
+      },
+      "file_raw": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 14.198694,
+          "p95": 20.089967,
+          "min": 11.66017,
+          "max": 20.089967
+        },
+        "transition_ms": {
+          "p50": 1.61417,
+          "p95": 2.353966,
+          "min": 1.231868,
+          "max": 2.353966
+        },
+        "restore_ms": {
+          "p50": 1.371498,
+          "p95": 2.503841,
+          "min": 1.029411,
+          "max": 2.503841
+        },
+        "round_trip_ms": {
+          "p50": 3.383377,
+          "p95": 4.347469,
+          "min": 2.417702,
+          "max": 4.347469
+        },
+        "mean_stored_payload_bytes": 1048576,
+        "mean_payload_ratio": 1.0
+      },
+      "file_zlib": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 15.070501,
+          "p95": 19.344452,
+          "min": 13.371487,
+          "max": 19.344452
+        },
+        "transition_ms": {
+          "p50": 4.287703,
+          "p95": 7.121556,
+          "min": 3.688503,
+          "max": 7.121556
+        },
+        "restore_ms": {
+          "p50": 2.95165,
+          "p95": 4.714021,
+          "min": 1.665164,
+          "max": 4.714021
+        },
+        "round_trip_ms": {
+          "p50": 7.720742,
+          "p95": 11.835577,
+          "min": 6.124562,
+          "max": 11.835577
+        },
+        "mean_stored_payload_bytes": 1560.1666666666667,
+        "mean_payload_ratio": 0.0014878908793131511
+      },
+      "recipe": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 14.687068,
+          "p95": 21.02016,
+          "min": 12.858865,
+          "max": 21.02016
+        },
+        "transition_ms": {
+          "p50": 0.01191,
+          "p95": 0.014525,
+          "min": 0.008981,
+          "max": 0.014525
+        },
+        "restore_ms": {
+          "p50": 13.869295,
+          "p95": 17.439713,
+          "min": 12.758752,
+          "max": 17.439713
+        },
+        "round_trip_ms": {
+          "p50": 13.878967,
+          "p95": 17.45052,
+          "min": 12.773277,
+          "max": 17.45052
+        },
+        "mean_stored_payload_bytes": 0,
+        "mean_payload_ratio": 0.0
+      }
+    },
+    "entropy/262144/cheap": {
+      "ram": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 0.866576,
+          "p95": 3.295479,
+          "min": 0.690589,
+          "max": 3.295479
+        },
+        "transition_ms": {
+          "p50": 0.000615,
+          "p95": 0.00153,
+          "min": 0.000364,
+          "max": 0.00153
+        },
+        "restore_ms": {
+          "p50": 0.198472,
+          "p95": 0.630371,
+          "min": 0.185972,
+          "max": 0.630371
+        },
+        "round_trip_ms": {
+          "p50": 0.200002,
+          "p95": 0.630986,
+          "min": 0.186405,
+          "max": 0.630986
+        },
+        "mean_stored_payload_bytes": 262144,
+        "mean_payload_ratio": 1.0
+      },
+      "file_raw": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 0.719588,
+          "p95": 3.622898,
+          "min": 0.67922,
+          "max": 3.622898
+        },
+        "transition_ms": {
+          "p50": 0.4291,
+          "p95": 2.353002,
+          "min": 0.329841,
+          "max": 2.353002
+        },
+        "restore_ms": {
+          "p50": 0.267795,
+          "p95": 0.333659,
+          "min": 0.253266,
+          "max": 0.333659
+        },
+        "round_trip_ms": {
+          "p50": 0.694417,
+          "p95": 2.620797,
+          "min": 0.640989,
+          "max": 2.620797
+        },
+        "mean_stored_payload_bytes": 262144,
+        "mean_payload_ratio": 1.0
+      },
+      "file_zlib": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 0.863466,
+          "p95": 1.317809,
+          "min": 0.679827,
+          "max": 1.317809
+        },
+        "transition_ms": {
+          "p50": 9.553605,
+          "p95": 11.121584,
+          "min": 8.074754,
+          "max": 11.121584
+        },
+        "restore_ms": {
+          "p50": 0.45878,
+          "p95": 1.414725,
+          "min": 0.400248,
+          "max": 1.414725
+        },
+        "round_trip_ms": {
+          "p50": 10.561704,
+          "p95": 11.521832,
+          "min": 9.489479,
+          "max": 11.521832
+        },
+        "mean_stored_payload_bytes": 262230,
+        "mean_payload_ratio": 1.0003280639648438
+      },
+      "recipe": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 0.912064,
+          "p95": 1.619632,
+          "min": 0.685163,
+          "max": 1.619632
+        },
+        "transition_ms": {
+          "p50": 0.008661,
+          "p95": 0.051707,
+          "min": 0.005146,
+          "max": 0.051707
+        },
+        "restore_ms": {
+          "p50": 0.961486,
+          "p95": 2.276901,
+          "min": 0.890624,
+          "max": 2.276901
+        },
+        "round_trip_ms": {
+          "p50": 0.970977,
+          "p95": 2.284773,
+          "min": 0.898805,
+          "max": 2.284773
+        },
+        "mean_stored_payload_bytes": 0,
+        "mean_payload_ratio": 0.0
+      }
+    },
+    "entropy/262144/costlier": {
+      "ram": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 15.617265,
+          "p95": 17.284413,
+          "min": 13.226978,
+          "max": 17.284413
+        },
+        "transition_ms": {
+          "p50": 0.000615,
+          "p95": 0.001456,
+          "min": 0.000525,
+          "max": 0.001456
+        },
+        "restore_ms": {
+          "p50": 0.18993,
+          "p95": 0.277603,
+          "min": 0.187602,
+          "max": 0.277603
+        },
+        "round_trip_ms": {
+          "p50": 0.190616,
+          "p95": 0.278151,
+          "min": 0.188217,
+          "max": 0.278151
+        },
+        "mean_stored_payload_bytes": 262144,
+        "mean_payload_ratio": 1.0
+      },
+      "file_raw": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 14.722015,
+          "p95": 16.197899,
+          "min": 12.550275,
+          "max": 16.197899
+        },
+        "transition_ms": {
+          "p50": 0.461475,
+          "p95": 2.617568,
+          "min": 0.380098,
+          "max": 2.617568
+        },
+        "restore_ms": {
+          "p50": 0.286648,
+          "p95": 0.445728,
+          "min": 0.261213,
+          "max": 0.445728
+        },
+        "round_trip_ms": {
+          "p50": 0.803511,
+          "p95": 2.972551,
+          "min": 0.672159,
+          "max": 2.972551
+        },
+        "mean_stored_payload_bytes": 262144,
+        "mean_payload_ratio": 1.0
+      },
+      "file_zlib": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 14.357734,
+          "p95": 19.682867,
+          "min": 11.222725,
+          "max": 19.682867
+        },
+        "transition_ms": {
+          "p50": 10.365539,
+          "p95": 12.455003,
+          "min": 7.322184,
+          "max": 12.455003
+        },
+        "restore_ms": {
+          "p50": 0.480292,
+          "p95": 2.605832,
+          "min": 0.412206,
+          "max": 2.605832
+        },
+        "round_trip_ms": {
+          "p50": 11.325526,
+          "p95": 13.827481,
+          "min": 8.602287,
+          "max": 13.827481
+        },
+        "mean_stored_payload_bytes": 262230,
+        "mean_payload_ratio": 1.0003280639648438
+      },
+      "recipe": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 15.54448,
+          "p95": 126.194591,
+          "min": 14.111039,
+          "max": 126.194591
+        },
+        "transition_ms": {
+          "p50": 0.009173,
+          "p95": 0.040339,
+          "min": 0.008484,
+          "max": 0.040339
+        },
+        "restore_ms": {
+          "p50": 15.370674,
+          "p95": 22.045752,
+          "min": 11.403808,
+          "max": 22.045752
+        },
+        "round_trip_ms": {
+          "p50": 15.379491,
+          "p95": 22.072325,
+          "min": 11.412292,
+          "max": 22.072325
+        },
+        "mean_stored_payload_bytes": 0,
+        "mean_payload_ratio": 0.0
+      }
+    },
+    "entropy/1048576/cheap": {
+      "ram": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 4.941039,
+          "p95": 7.327913,
+          "min": 4.276643,
+          "max": 7.327913
+        },
+        "transition_ms": {
+          "p50": 0.000883,
+          "p95": 0.001443,
+          "min": 0.000563,
+          "max": 0.001443
+        },
+        "restore_ms": {
+          "p50": 1.062174,
+          "p95": 3.871184,
+          "min": 0.750332,
+          "max": 3.871184
+        },
+        "round_trip_ms": {
+          "p50": 1.063575,
+          "p95": 3.871864,
+          "min": 0.751383,
+          "max": 3.871864
+        },
+        "mean_stored_payload_bytes": 1048576,
+        "mean_payload_ratio": 1.0
+      },
+      "file_raw": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 4.956357,
+          "p95": 9.861663,
+          "min": 3.718546,
+          "max": 9.861663
+        },
+        "transition_ms": {
+          "p50": 1.63719,
+          "p95": 3.798896,
+          "min": 1.340017,
+          "max": 3.798896
+        },
+        "restore_ms": {
+          "p50": 1.779969,
+          "p95": 4.801614,
+          "min": 1.242933,
+          "max": 4.801614
+        },
+        "round_trip_ms": {
+          "p50": 4.222748,
+          "p95": 7.5671,
+          "min": 2.706725,
+          "max": 7.5671
+        },
+        "mean_stored_payload_bytes": 1048576,
+        "mean_payload_ratio": 1.0
+      },
+      "file_zlib": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 4.24331,
+          "p95": 6.242303,
+          "min": 3.432303,
+          "max": 6.242303
+        },
+        "transition_ms": {
+          "p50": 38.98177,
+          "p95": 41.930246,
+          "min": 35.597477,
+          "max": 41.930246
+        },
+        "restore_ms": {
+          "p50": 4.421679,
+          "p95": 5.450399,
+          "min": 2.717015,
+          "max": 5.450399
+        },
+        "round_trip_ms": {
+          "p50": 43.547312,
+          "p95": 46.351925,
+          "min": 39.298165,
+          "max": 46.351925
+        },
+        "mean_stored_payload_bytes": 1048902,
+        "mean_payload_ratio": 1.0003108978271484
+      },
+      "recipe": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 5.122872,
+          "p95": 6.745828,
+          "min": 3.66002,
+          "max": 6.745828
+        },
+        "transition_ms": {
+          "p50": 0.124807,
+          "p95": 0.449854,
+          "min": 0.096566,
+          "max": 0.449854
+        },
+        "restore_ms": {
+          "p50": 5.656448,
+          "p95": 7.957069,
+          "min": 5.094194,
+          "max": 7.957069
+        },
+        "round_trip_ms": {
+          "p50": 6.106302,
+          "p95": 8.170617,
+          "min": 5.241269,
+          "max": 8.170617
+        },
+        "mean_stored_payload_bytes": 0,
+        "mean_payload_ratio": 0.0
+      }
+    },
+    "entropy/1048576/costlier": {
+      "ram": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 18.9782,
+          "p95": 21.794741,
+          "min": 17.013426,
+          "max": 21.794741
+        },
+        "transition_ms": {
+          "p50": 0.00088,
+          "p95": 0.001684,
+          "min": 0.000624,
+          "max": 0.001684
+        },
+        "restore_ms": {
+          "p50": 0.854176,
+          "p95": 2.333287,
+          "min": 0.743306,
+          "max": 2.333287
+        },
+        "round_trip_ms": {
+          "p50": 0.854821,
+          "p95": 2.334694,
+          "min": 0.74499,
+          "max": 2.334694
+        },
+        "mean_stored_payload_bytes": 1048576,
+        "mean_payload_ratio": 1.0
+      },
+      "file_raw": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 19.61989,
+          "p95": 25.318928,
+          "min": 16.721593,
+          "max": 25.318928
+        },
+        "transition_ms": {
+          "p50": 2.072316,
+          "p95": 4.445651,
+          "min": 1.330884,
+          "max": 4.445651
+        },
+        "restore_ms": {
+          "p50": 1.505633,
+          "p95": 3.634943,
+          "min": 1.353825,
+          "max": 3.634943
+        },
+        "round_trip_ms": {
+          "p50": 3.951451,
+          "p95": 5.870631,
+          "min": 2.815119,
+          "max": 5.870631
+        },
+        "mean_stored_payload_bytes": 1048576,
+        "mean_payload_ratio": 1.0
+      },
+      "file_zlib": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 19.052498,
+          "p95": 24.591099,
+          "min": 17.100612,
+          "max": 24.591099
+        },
+        "transition_ms": {
+          "p50": 38.776792,
+          "p95": 43.784182,
+          "min": 36.509,
+          "max": 43.784182
+        },
+        "restore_ms": {
+          "p50": 4.215853,
+          "p95": 5.780853,
+          "min": 3.07754,
+          "max": 5.780853
+        },
+        "round_trip_ms": {
+          "p50": 43.085384,
+          "p95": 47.220287,
+          "min": 40.724853,
+          "max": 47.220287
+        },
+        "mean_stored_payload_bytes": 1048902,
+        "mean_payload_ratio": 1.0003108978271484
+      },
+      "recipe": {
+        "samples": 12,
+        "all_verified": true,
+        "initial_compute_ms": {
+          "p50": 20.30749,
+          "p95": 21.837874,
+          "min": 16.243467,
+          "max": 21.837874
+        },
+        "transition_ms": {
+          "p50": 0.1453,
+          "p95": 1.667009,
+          "min": 0.115803,
+          "max": 1.667009
+        },
+        "restore_ms": {
+          "p50": 20.876919,
+          "p95": 23.944926,
+          "min": 16.11985,
+          "max": 23.944926
+        },
+        "round_trip_ms": {
+          "p50": 21.026767,
+          "p95": 24.280818,
+          "min": 17.786859,
+          "max": 24.280818
+        },
+        "mean_stored_payload_bytes": 0,
+        "mean_payload_ratio": 0.0
+      }
+    }
+  }
+}

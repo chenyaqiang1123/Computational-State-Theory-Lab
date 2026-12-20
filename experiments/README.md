@@ -1,4 +1,15 @@
-# EXP-001: Retention with heterogeneous reconstruction cost
+# 实验索引
+
+| 实验 | 目的 | 结果类型 |
+|---|---|---|
+| [EXP-001](exp001.py) | 异质重建成本的初始保留实验，说明如下 | 历史确定性模拟 |
+| [EXP-002](exp002.md) | 变长对象、动态频率和准入消融 | 历史确定性模拟 |
+| [EXP-002R](exp002-robustness.md) | 强基线、公平消融与失效边界，648 组 | 确定性模拟与逐种子原始记录 |
+| [EXP-003](exp003.md) | 无损状态转换的实际时间与载荷大小，384 样本 | 当前主机微基准；tmpfs，不能外推 SSD |
+
+模拟应精确复现；真实耗时应重测并记录环境，不能用固定毫秒快照判定正确性。所有实验保留失败或无收益的场景。
+
+## EXP-001: Retention with heterogeneous reconstruction cost
 
 Synthetic request traces; 100 equally sized objects; cache capacity 10 objects; 5,000 requests per trace; 20 seeds per workload. Hit cost 1; miss cost 10 or 100 abstract units. LRU admits every miss; the static cost policy preferentially retains expensive objects, using recency for equal costs. Both start empty. No bandwidth, write costs, concurrency, variable object sizes, quality, or energy measurements.
 

@@ -46,6 +46,20 @@ class EffectLedgerTests(unittest.TestCase):
     def test_compensation_is_explicit(self):
         with tempfile.TemporaryDirectory() as d:
             l=EffectLedger(Path(d)/"e.db"); l.intent("op1","t","svc","write","k")
-            l.transition("op1","DISPATCHED"); l.transition("op1","CONFIRMED")
-            l.transition("op1","COMPENSATION_PENDING"); l.transition("op1","COMPENSATED")
+            l.transition("op1","DISPATCHED"); l.transition("op1","CONFIRMED",receipt="receipt://op1")
+            l.transition("op1","COMPENSATION_PENDING"); l.transition("op1","COMPENSATED",receipt="receipt://compensation")
             self.assertEqual(l.get("op1")["status"],"COMPENSATED")
+
+    def test_unknown_requires_authoritative_reconciliation(self):
+        with tempfile.TemporaryDirectory() as d:
+            l=EffectLedger(Path(d)/"e.db"); l.intent("op1","t","svc","write","k")
+            l.transition("op1","DISPATCHED"); l.transition("op1","OUTCOME_UNKNOWN")
+            with self.assertRaises(ValueError): l.transition("op1","CONFIRMED")
+            with self.assertRaises(ValueError): l.reconcile("op1","CONFIRMED","")
+            l.reconcile("op1","CONFIRMED","receipt://authoritative/op1")
+            self.assertEqual(l.get("op1")["status"],"CONFIRMED")
+    def test_unknown_cannot_be_blindly_retried(self):
+        with tempfile.TemporaryDirectory() as d:
+            l=EffectLedger(Path(d)/"e.db"); l.intent("op1","t","svc","write","k")
+            l.transition("op1","DISPATCHED"); l.transition("op1","OUTCOME_UNKNOWN")
+            with self.assertRaises(ValueError): l.transition("op1","DISPATCHED")

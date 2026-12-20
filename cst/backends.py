@@ -25,7 +25,8 @@ class FileArtifactManager:
         self._record(ref,self.records[ref.state_id]["tenant"])
         token=uuid.uuid4().hex; self.leases[token]=(ref.state_id,ref.version,ref.generation,plan_id); return token
     def restore(self,ref,lease):
-        if self.leases.get(lease)!=(ref.state_id,ref.version,ref.generation,self.leases.get(lease,(None,None,None,None))[3]):
+        held=self.leases.get(lease)
+        if held is None or held[:3]!=(ref.state_id,ref.version,ref.generation):
             raise PermissionError("invalid or stale file lease")
         rec=self._record(ref,self.records[ref.state_id]["tenant"])
         return (self.root/rec["filename"]).read_bytes()

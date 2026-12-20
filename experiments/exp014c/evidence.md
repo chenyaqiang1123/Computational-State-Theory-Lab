@@ -54,3 +54,26 @@
 先把“可找到、已就绪、允许复用、实际消费、能观测到收益”分别记录。相同状态可以同时有不同视角。对模拟修复，收益只来自后续可省的降级开销。对前台时延，只计算未被其他执行掩盖的等待。对账单，要分开记录创建、读取、保留与未命中计费。对模型内部近似共享，先检查质量约束。不能把节省的词元、字节、金额和毫秒直接相加。
 
 对一项可选转换，优先比较同一批请求在执行与不执行两种路径下的实际代价差，并记录不确定性。缺少反事实的条目只能支持机制解释或算术核验。下一步仍须实测负载、设备及故障条件。
+
+### 独立复核预热计时边界
+
+在 Linux 与 Python 3.12.16 上，用下面的本地延时替身得到前台约 1.002 秒、提交到响应约 3.000 秒。具体值随调度波动。两个时钟读取同一个响应事件。此试验没有调用模型或量测厂商服务。
+
+```python
+import asyncio
+import time
+
+
+async def simulate():
+    warm = asyncio.create_task(asyncio.sleep(5))
+    await asyncio.sleep(3)
+    submit = time.monotonic()
+    await warm
+    call = time.monotonic()
+    await asyncio.sleep(1)
+    end = time.monotonic()
+    print(end - call, end - submit)
+
+
+asyncio.run(simulate())
+```

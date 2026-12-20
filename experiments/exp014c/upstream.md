@@ -27,7 +27,7 @@ Does the deployed V4.1-Flash path aggregate or pad blocks before EC, or does the
 
 The [PureLRU guide](https://github.com/MiniMax-AI/MFlashKV/blob/839b4521682330b5d88a4cdbbef593831fce250f/README.md#L58-L70) explains that reservations appear in the directory immediately. The [IoLink result contract](https://github.com/MiniMax-AI/MFlashKV/blob/839b4521682330b5d88a4cdbbef593831fce250f/API_IOLINK.md#L27-L35) permits partial success and requires checking each request. Could you add a short integration example for the failed-fill path?
 
-A minimal sequence to illustrate the boundary:
+This sequence illustrates the boundary.
 
 1. Seed an empty pool and reserve key K via `access_lru`. It misses and is assigned a slot.
 2. Its fill completes with `NvmeError` or `NotCompleted` while another key succeeds. Do not consume K.
@@ -49,6 +49,7 @@ In the published [config.json](https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash/b
 
 ```python
 import json
+
 with open("config.json") as f:
     cfg = json.load(f)
 p = cfg["hybrid_layer_pattern"]

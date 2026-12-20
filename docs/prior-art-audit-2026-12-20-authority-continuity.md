@@ -25,3 +25,7 @@ RFC-008's generic capability/evidence protocol is too broad to claim as a contri
 The next defensible experiment is a differential conformance test: use the same adapters and recovery scenarios under direct orchestration, an AICP-style generic lifecycle/evidence envelope, and CST's typed artifact/effect split plus version-fenced dependency closure. Measure which invalid compositions each catches, false blocks, integration complexity and overhead. If CST does not outperform the simpler protocol composition, retire the extra abstraction.
 
 Do not call these Internet-Drafts "IETF standards". Check author history, revisions, implementation and adoption independently before manuscript use.
+
+
+## Comparative experiment
+EXP-009 compares competent direct orchestration, an AICP-style generic lifecycle envelope, and CST's typed artifact/effect split with version-fenced dependency closure. The comparison must use the same managers and fault matrix. CST only earns a coordinator if it catches additional unsafe compositions or reduces duplicated integration without unacceptable overhead.

@@ -1,13 +1,18 @@
 # CST Lab — Computational State Theory / 计算状态理论实验室
 
-**研究计算状态何时应保留、压缩、移动或重新计算，并用可运行代码与反例验证。** 当前为 **v0.3 研究预览**，使用 Python 3.10+ 标准库；尚不是经验证的通用理论或生产运行时。
+**研究计算状态何时应保留、压缩、移动或重新计算，并用可运行代码与反例验证。** 主线为持续研究版本，使用 Python 3.10+。完整测试依赖见 requirements-dev.txt。
 
 运行状态说明“算到哪里”，任务轨迹记录“怎样到达”。本项目把状态的语义合法性、表示、位置、重建方式与外部效果的确认边界一起纳入研究。学术线明确模型、先行研究和可证伪假设；工程线先交付单进程参考实现和真实转换测量，再接入实际框架。
+
+## 最新实验发现
+
+[EXP-009 与 EXP-010](experiments/exp009.md) 比较手写编排和 CST 协调器。25 个应拒绝场景中，只做局部检查漏掉 16 个，只校验计划所声明的内容漏掉 2 个。给出独立工作流要求后，手写编排和 CST 都拦住了这 25 个。两者都漏掉了额外两个反例，分别是末次检查后失效和业务内容错配。3,000 条本地计时未证实 CST 的时延优势。当前保留协调器作为研究对照。
 
 ## 这一版可以运行什么
 
 | 能力 | 已实现行为 | 入口 |
 |---|---|---|
+| 跨管理器恢复 | 文件与 SQLite 状态、独立操作回执、按代次校验和故障注入 | [协调器](cst/federation.py)、[复现实验](experiments/exp009.md) |
 | 状态转换 | RAM（内存）、原始文件、zlib 无损压缩文件、确定性重建配方之间转换 | [tiered.py](csm/tiered.py)、[接口说明](docs/engine-v0.3.md) |
 | 状态合法性 | 版本/租户/依赖/有效期检查；借用保护；损坏和不一致重建拒绝 | [RFC-004](rfcs/004-state-transitions.md) |
 | 任务轨迹 | 事务性意图与回执、幂等冲突检查、未确认效果阻止检查点 | [trajectory.py](csm/trajectory.py)、[RFC-005](rfcs/005-state-and-trajectory.md) |
@@ -17,9 +22,10 @@
 
 ## 快速运行
 
-在仓库根目录执行，无需安装第三方依赖：
+在仓库根目录安装测试依赖后运行以下命令。
 
 ```bash
+python -m pip install -r requirements-dev.txt
 python -m unittest discover -s tests -v
 python examples/state_lifecycle.py
 python experiments/exp003.py --smoke
@@ -56,7 +62,7 @@ EXP-003 的 1 MiB 不易压缩数据，压缩后为 **1,048,902 字节**，比�
 ## 研究与下一轮
 
 - [研究定位和先行工作](docs/research-position-v0.3.md)：GDSF、Nectar、Checkmate、DTR、S-LoRA、Mooncake，以及 Arca、AgentSysBench、TensorCast、FlashStates 的关系和证据级别。
-- [下一轮验收计划](docs/roadmap-v0.4.md)：一个真实状态适配器、外部效果故障窗口验证、有界元数据下的策略比较。
+- [当前计划](docs/v1.0-workplan.md) 与 [早期验收计划](docs/roadmap-v0.4.md)：一个真实状态适配器、外部效果故障窗口验证、有界元数据下的策略比较。
 - 语义起点：[RFC-001](rfcs/001-state-semantics.md)、[RFC-002](rfcs/002-state-equivalence.md)、[RFC-003](rfcs/003-dynamic-value.md)。历史 [v0.2 计划](docs/roadmap-v0.2.md) 保留。
 - [版本记录](CHANGELOG.md) 与 [实验索引](experiments/README.md)。
 

@@ -1,0 +1,62 @@
+{
+  "conversation": {
+    "cst_earlier": {
+      "keys": 5.59375,
+      "no_later_reads": 0.0,
+      "extra_reads_delta": -11.5625,
+      "writes_delta": 0.0,
+      "cost_delta": -11.5625
+    },
+    "cst_only": {
+      "keys": 11.15625,
+      "no_later_reads": 9.875,
+      "extra_reads_delta": -1.40625,
+      "writes_delta": 11.15625,
+      "cost_delta": 32.0625
+    },
+    "freq8_only": {
+      "keys": 7.375,
+      "no_later_reads": 1.125,
+      "extra_reads_delta": 15.03125,
+      "writes_delta": -7.375,
+      "cost_delta": -7.09375
+    },
+    "same_batch": {
+      "keys": 8.84375,
+      "no_later_reads": 1.03125,
+      "extra_reads_delta": 0.0,
+      "writes_delta": 0.0,
+      "cost_delta": 0.0
+    }
+  },
+  "toolagent": {
+    "cst_only": {
+      "keys": 0.21875,
+      "no_later_reads": 0.0,
+      "extra_reads_delta": -0.875,
+      "writes_delta": 0.21875,
+      "cost_delta": -0.21875
+    },
+    "freq8_earlier": {
+      "keys": 1.0,
+      "no_later_reads": 0.0,
+      "extra_reads_delta": 1.28125,
+      "writes_delta": 0.0,
+      "cost_delta": 1.28125
+    },
+    "freq8_only": {
+      "keys": 10.5625,
+      "no_later_reads": 1.6875,
+      "extra_reads_delta": 22.59375,
+      "writes_delta": -10.5625,
+      "cost_delta": -9.09375
+    },
+    "same_batch": {
+      "keys": 14.78125,
+      "no_later_reads": 2.53125,
+      "extra_reads_delta": 0.0,
+      "writes_delta": 0.0,
+      "cost_delta": 0.0
+    }
+  }
+}

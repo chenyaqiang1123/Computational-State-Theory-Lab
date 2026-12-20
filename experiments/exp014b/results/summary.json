@@ -1,0 +1,1458 @@
+{
+  "conversation": {
+    "4096": {
+      "lru": {
+        "requests": 12031,
+        "batches": 1180,
+        "last_ms": 3536999,
+        "input_tokens": 144793823,
+        "full_blocks": 276491,
+        "usable_hit_tokens": 13997056,
+        "unusable_resident_tokens": 0,
+        "hit_percent": 9.6669,
+        "epochs": [
+          {
+            "requests": 1867,
+            "resident": 4096,
+            "hit_tokens": 2107392
+          },
+          {
+            "requests": 2072,
+            "resident": 4096,
+            "hit_tokens": 2475520
+          },
+          {
+            "requests": 2107,
+            "resident": 4096,
+            "hit_tokens": 2464768
+          },
+          {
+            "requests": 2191,
+            "resident": 4096,
+            "hit_tokens": 2576896
+          },
+          {
+            "requests": 2223,
+            "resident": 4096,
+            "hit_tokens": 2239488
+          }
+        ]
+      },
+      "repair": {
+        "8": {
+          "frozen": "freq2",
+          "best_test_control": "freq8",
+          "oracle_cost": 28.3125,
+          "reduction_pct_vs_frozen": {
+            "1": 2.2851,
+            "3": 17.4111,
+            "10": 45.6977
+          },
+          "reduction_pct_vs_best_test": 0.0,
+          "policies": {
+            "never": {
+              "extra_reads": 295.09375,
+              "writes": 0.0,
+              "cost": 295.09375,
+              "p99_extra_blocks": 1
+            },
+            "p10": {
+              "extra_reads": 45.859375,
+              "writes": 2.58203125,
+              "cost": 53.60546875,
+              "p99_extra_blocks": 1
+            },
+            "p25": {
+              "extra_reads": 31.48828125,
+              "writes": 4.6796875,
+              "cost": 45.52734375,
+              "p99_extra_blocks": 0
+            },
+            "p50": {
+              "extra_reads": 27.7265625,
+              "writes": 6.8125,
+              "cost": 48.1640625,
+              "p99_extra_blocks": 0
+            },
+            "always": {
+              "extra_reads": 26.28125,
+              "writes": 7.96875,
+              "cost": 50.1875,
+              "p99_extra_blocks": 0
+            },
+            "freq2": {
+              "extra_reads": 25.9375,
+              "writes": 2.78125,
+              "cost": 34.28125,
+              "p99_extra_blocks": 0
+            },
+            "freq4": {
+              "extra_reads": 27.46875,
+              "writes": 0.625,
+              "cost": 29.34375,
+              "p99_extra_blocks": 0
+            },
+            "freq8": {
+              "extra_reads": 27.9375,
+              "writes": 0.125,
+              "cost": 28.3125,
+              "p99_extra_blocks": 0
+            },
+            "cst": {
+              "extra_reads": 27.9375,
+              "writes": 0.125,
+              "cost": 28.3125,
+              "p99_extra_blocks": 0
+            }
+          }
+        },
+        "32": {
+          "frozen": "freq2",
+          "best_test_control": "freq8",
+          "oracle_cost": 28.3125,
+          "reduction_pct_vs_frozen": {
+            "1": -0.5599,
+            "3": 32.6394,
+            "10": 68.0902
+          },
+          "reduction_pct_vs_best_test": 0.0,
+          "policies": {
+            "never": {
+              "extra_reads": 295.09375,
+              "writes": 0.0,
+              "cost": 295.09375,
+              "p99_extra_blocks": 1
+            },
+            "p10": {
+              "extra_reads": 38.44921875,
+              "writes": 2.609375,
+              "cost": 46.27734375,
+              "p99_extra_blocks": 0
+            },
+            "p25": {
+              "extra_reads": 30.80859375,
+              "writes": 6.00390625,
+              "cost": 48.8203125,
+              "p99_extra_blocks": 0
+            },
+            "p50": {
+              "extra_reads": 24.7578125,
+              "writes": 10.83203125,
+              "cost": 57.25390625,
+              "p99_extra_blocks": 0
+            },
+            "always": {
+              "extra_reads": 19.15625,
+              "writes": 17.65625,
+              "cost": 72.125,
+              "p99_extra_blocks": 0
+            },
+            "freq2": {
+              "extra_reads": 20.84375,
+              "writes": 7.0625,
+              "cost": 42.03125,
+              "p99_extra_blocks": 0
+            },
+            "freq4": {
+              "extra_reads": 27.46875,
+              "writes": 0.625,
+              "cost": 29.34375,
+              "p99_extra_blocks": 0
+            },
+            "freq8": {
+              "extra_reads": 27.9375,
+              "writes": 0.125,
+              "cost": 28.3125,
+              "p99_extra_blocks": 0
+            },
+            "cst": {
+              "extra_reads": 27.9375,
+              "writes": 0.125,
+              "cost": 28.3125,
+              "p99_extra_blocks": 0
+            }
+          }
+        },
+        "unlimited": {
+          "frozen": "freq2",
+          "best_test_control": "freq8",
+          "oracle_cost": 28.3125,
+          "reduction_pct_vs_frozen": {
+            "1": -0.5599,
+            "3": 32.6394,
+            "10": 68.0902
+          },
+          "reduction_pct_vs_best_test": 0.0,
+          "policies": {
+            "never": {
+              "extra_reads": 295.09375,
+              "writes": 0.0,
+              "cost": 295.09375,
+              "p99_extra_blocks": 1
+            },
+            "p10": {
+              "extra_reads": 38.44921875,
+              "writes": 2.609375,
+              "cost": 46.27734375,
+              "p99_extra_blocks": 0
+            },
+            "p25": {
+              "extra_reads": 30.80859375,
+              "writes": 6.00390625,
+              "cost": 48.8203125,
+              "p99_extra_blocks": 0
+            },
+            "p50": {
+              "extra_reads": 24.7578125,
+              "writes": 10.83203125,
+              "cost": 57.25390625,
+              "p99_extra_blocks": 0
+            },
+            "always": {
+              "extra_reads": 19.0,
+              "writes": 17.75,
+              "cost": 72.25,
+              "p99_extra_blocks": 0
+            },
+            "freq2": {
+              "extra_reads": 20.84375,
+              "writes": 7.0625,
+              "cost": 42.03125,
+              "p99_extra_blocks": 0
+            },
+            "freq4": {
+              "extra_reads": 27.46875,
+              "writes": 0.625,
+              "cost": 29.34375,
+              "p99_extra_blocks": 0
+            },
+            "freq8": {
+              "extra_reads": 27.9375,
+              "writes": 0.125,
+              "cost": 28.3125,
+              "p99_extra_blocks": 0
+            },
+            "cst": {
+              "extra_reads": 27.9375,
+              "writes": 0.125,
+              "cost": 28.3125,
+              "p99_extra_blocks": 0
+            }
+          }
+        }
+      }
+    },
+    "16384": {
+      "lru": {
+        "requests": 12031,
+        "batches": 1180,
+        "last_ms": 3536999,
+        "input_tokens": 144793823,
+        "full_blocks": 276491,
+        "usable_hit_tokens": 40060416,
+        "unusable_resident_tokens": 0,
+        "hit_percent": 27.6672,
+        "epochs": [
+          {
+            "requests": 1867,
+            "resident": 16384,
+            "hit_tokens": 6692864
+          },
+          {
+            "requests": 2072,
+            "resident": 16384,
+            "hit_tokens": 6414848
+          },
+          {
+            "requests": 2107,
+            "resident": 16384,
+            "hit_tokens": 6879232
+          },
+          {
+            "requests": 2191,
+            "resident": 16384,
+            "hit_tokens": 6825472
+          },
+          {
+            "requests": 2223,
+            "resident": 16384,
+            "hit_tokens": 7671808
+          }
+        ]
+      },
+      "repair": {
+        "8": {
+          "frozen": "freq8",
+          "best_test_control": "freq8",
+          "oracle_cost": 469.8125,
+          "reduction_pct_vs_frozen": {
+            "1": -2.0612,
+            "3": -2.0459,
+            "10": -1.9993
+          },
+          "reduction_pct_vs_best_test": -2.0459,
+          "policies": {
+            "never": {
+              "extra_reads": 758.1875,
+              "writes": 0.0,
+              "cost": 758.1875,
+              "p99_extra_blocks": 6
+            },
+            "p10": {
+              "extra_reads": 591.85546875,
+              "writes": 8.0,
+              "cost": 615.85546875,
+              "p99_extra_blocks": 6
+            },
+            "p25": {
+              "extra_reads": 549.09765625,
+              "writes": 8.0,
+              "cost": 573.09765625,
+              "p99_extra_blocks": 6
+            },
+            "p50": {
+              "extra_reads": 515.69140625,
+              "writes": 8.0,
+              "cost": 539.69140625,
+              "p99_extra_blocks": 6
+            },
+            "always": {
+              "extra_reads": 482.46875,
+              "writes": 8.0,
+              "cost": 506.46875,
+              "p99_extra_blocks": 6
+            },
+            "freq2": {
+              "extra_reads": 477.53125,
+              "writes": 8.0,
+              "cost": 501.53125,
+              "p99_extra_blocks": 6
+            },
+            "freq4": {
+              "extra_reads": 477.59375,
+              "writes": 8.0,
+              "cost": 501.59375,
+              "p99_extra_blocks": 6
+            },
+            "freq8": {
+              "extra_reads": 463.625,
+              "writes": 7.875,
+              "cost": 487.25,
+              "p99_extra_blocks": 6
+            },
+            "cst": {
+              "extra_reads": 473.21875,
+              "writes": 8.0,
+              "cost": 497.21875,
+              "p99_extra_blocks": 6
+            }
+          }
+        },
+        "32": {
+          "frozen": "freq8",
+          "best_test_control": "freq8",
+          "oracle_cost": 454.5625,
+          "reduction_pct_vs_frozen": {
+            "1": -1.2653,
+            "3": -2.6522,
+            "10": -6.0586
+          },
+          "reduction_pct_vs_best_test": -2.6522,
+          "policies": {
+            "never": {
+              "extra_reads": 758.1875,
+              "writes": 0.0,
+              "cost": 758.1875,
+              "p99_extra_blocks": 6
+            },
+            "p10": {
+              "extra_reads": 463.0234375,
+              "writes": 31.46875,
+              "cost": 557.4296875,
+              "p99_extra_blocks": 5
+            },
+            "p25": {
+              "extra_reads": 451.75390625,
+              "writes": 32.0,
+              "cost": 547.75390625,
+              "p99_extra_blocks": 5
+            },
+            "p50": {
+              "extra_reads": 447.3359375,
+              "writes": 32.0,
+              "cost": 543.3359375,
+              "p99_extra_blocks": 6
+            },
+            "always": {
+              "extra_reads": 449.28125,
+              "writes": 32.0,
+              "cost": 545.28125,
+              "p99_extra_blocks": 6
+            },
+            "freq2": {
+              "extra_reads": 435.53125,
+              "writes": 32.0,
+              "cost": 531.53125,
+              "p99_extra_blocks": 5
+            },
+            "freq4": {
+              "extra_reads": 429.28125,
+              "writes": 32.0,
+              "cost": 525.28125,
+              "p99_extra_blocks": 5
+            },
+            "freq8": {
+              "extra_reads": 440.03125,
+              "writes": 21.8125,
+              "cost": 505.46875,
+              "p99_extra_blocks": 5
+            },
+            "cst": {
+              "extra_reads": 442.09375,
+              "writes": 25.59375,
+              "cost": 518.875,
+              "p99_extra_blocks": 5
+            }
+          }
+        },
+        "unlimited": {
+          "frozen": "freq8",
+          "best_test_control": "freq8",
+          "oracle_cost": 450.59375,
+          "reduction_pct_vs_frozen": {
+            "1": 1.3328,
+            "3": -2.093,
+            "10": -10.4713
+          },
+          "reduction_pct_vs_best_test": -2.093,
+          "policies": {
+            "never": {
+              "extra_reads": 758.1875,
+              "writes": 0.0,
+              "cost": 758.1875,
+              "p99_extra_blocks": 6
+            },
+            "p10": {
+              "extra_reads": 453.2265625,
+              "writes": 43.78125,
+              "cost": 584.5703125,
+              "p99_extra_blocks": 5
+            },
+            "p25": {
+              "extra_reads": 386.3828125,
+              "writes": 94.609375,
+              "cost": 670.2109375,
+              "p99_extra_blocks": 5
+            },
+            "p50": {
+              "extra_reads": 314.03515625,
+              "writes": 155.15234375,
+              "cost": 779.4921875,
+              "p99_extra_blocks": 4
+            },
+            "always": {
+              "extra_reads": 233.9375,
+              "writes": 232.6875,
+              "cost": 932.0,
+              "p99_extra_blocks": 4
+            },
+            "freq2": {
+              "extra_reads": 285.625,
+              "writes": 163.15625,
+              "cost": 775.09375,
+              "p99_extra_blocks": 4
+            },
+            "freq4": {
+              "extra_reads": 367.1875,
+              "writes": 83.53125,
+              "cost": 617.78125,
+              "p99_extra_blocks": 5
+            },
+            "freq8": {
+              "extra_reads": 439.78125,
+              "writes": 22.125,
+              "cost": 506.15625,
+              "p99_extra_blocks": 5
+            },
+            "cst": {
+              "extra_reads": 425.25,
+              "writes": 30.5,
+              "cost": 516.75,
+              "p99_extra_blocks": 5
+            }
+          }
+        }
+      }
+    },
+    "65536": {
+      "lru": {
+        "requests": 12031,
+        "batches": 1180,
+        "last_ms": 3536999,
+        "input_tokens": 144793823,
+        "full_blocks": 276491,
+        "usable_hit_tokens": 53133824,
+        "unusable_resident_tokens": 0,
+        "hit_percent": 36.6962,
+        "epochs": [
+          {
+            "requests": 1867,
+            "resident": 30258,
+            "hit_tokens": 8958976
+          },
+          {
+            "requests": 2072,
+            "resident": 59575,
+            "hit_tokens": 9396224
+          },
+          {
+            "requests": 2107,
+            "resident": 65536,
+            "hit_tokens": 9057792
+          },
+          {
+            "requests": 2191,
+            "resident": 65536,
+            "hit_tokens": 9313792
+          },
+          {
+            "requests": 2223,
+            "resident": 65536,
+            "hit_tokens": 10216960
+          }
+        ]
+      },
+      "repair": {
+        "8": {
+          "frozen": "freq4",
+          "best_test_control": "freq8",
+          "oracle_cost": 1196.8125,
+          "reduction_pct_vs_frozen": {
+            "1": 0.0388,
+            "3": 0.0383,
+            "10": 0.0366
+          },
+          "reduction_pct_vs_best_test": -0.1534,
+          "policies": {
+            "never": {
+              "extra_reads": 1486.59375,
+              "writes": 0.0,
+              "cost": 1486.59375,
+              "p99_extra_blocks": 10
+            },
+            "p10": {
+              "extra_reads": 1309.96875,
+              "writes": 8.0,
+              "cost": 1333.96875,
+              "p99_extra_blocks": 10
+            },
+            "p25": {
+              "extra_reads": 1325.4765625,
+              "writes": 8.0,
+              "cost": 1349.4765625,
+              "p99_extra_blocks": 10
+            },
+            "p50": {
+              "extra_reads": 1243.171875,
+              "writes": 8.0,
+              "cost": 1267.171875,
+              "p99_extra_blocks": 10
+            },
+            "always": {
+              "extra_reads": 1211.59375,
+              "writes": 8.0,
+              "cost": 1235.59375,
+              "p99_extra_blocks": 10
+            },
+            "freq2": {
+              "extra_reads": 1203.34375,
+              "writes": 8.0,
+              "cost": 1227.34375,
+              "p99_extra_blocks": 10
+            },
+            "freq4": {
+              "extra_reads": 1200.8125,
+              "writes": 8.0,
+              "cost": 1224.8125,
+              "p99_extra_blocks": 10
+            },
+            "freq8": {
+              "extra_reads": 1198.46875,
+              "writes": 8.0,
+              "cost": 1222.46875,
+              "p99_extra_blocks": 10
+            },
+            "cst": {
+              "extra_reads": 1200.34375,
+              "writes": 8.0,
+              "cost": 1224.34375,
+              "p99_extra_blocks": 10
+            }
+          }
+        },
+        "32": {
+          "frozen": "freq4",
+          "best_test_control": "freq2",
+          "oracle_cost": 1171.3125,
+          "reduction_pct_vs_frozen": {
+            "1": -0.2974,
+            "3": -0.2822,
+            "10": -0.2394
+          },
+          "reduction_pct_vs_best_test": -0.4905,
+          "policies": {
+            "never": {
+              "extra_reads": 1486.59375,
+              "writes": 0.0,
+              "cost": 1486.59375,
+              "p99_extra_blocks": 10
+            },
+            "p10": {
+              "extra_reads": 1189.953125,
+              "writes": 32.0,
+              "cost": 1285.953125,
+              "p99_extra_blocks": 10
+            },
+            "p25": {
+              "extra_reads": 1195.72265625,
+              "writes": 32.0,
+              "cost": 1291.72265625,
+              "p99_extra_blocks": 10
+            },
+            "p50": {
+              "extra_reads": 1172.87890625,
+              "writes": 32.0,
+              "cost": 1268.87890625,
+              "p99_extra_blocks": 10
+            },
+            "always": {
+              "extra_reads": 1173.78125,
+              "writes": 32.0,
+              "cost": 1269.78125,
+              "p99_extra_blocks": 10
+            },
+            "freq2": {
+              "extra_reads": 1152.65625,
+              "writes": 32.0,
+              "cost": 1248.65625,
+              "p99_extra_blocks": 10
+            },
+            "freq4": {
+              "extra_reads": 1155.25,
+              "writes": 32.0,
+              "cost": 1251.25,
+              "p99_extra_blocks": 10
+            },
+            "freq8": {
+              "extra_reads": 1158.71875,
+              "writes": 32.0,
+              "cost": 1254.71875,
+              "p99_extra_blocks": 10
+            },
+            "cst": {
+              "extra_reads": 1158.78125,
+              "writes": 32.0,
+              "cost": 1254.78125,
+              "p99_extra_blocks": 10
+            }
+          }
+        },
+        "unlimited": {
+          "frozen": "freq8",
+          "best_test_control": "freq8",
+          "oracle_cost": 1161.90625,
+          "reduction_pct_vs_frozen": {
+            "1": 3.3025,
+            "3": 2.4301,
+            "10": 0.6821
+          },
+          "reduction_pct_vs_best_test": 2.4301,
+          "policies": {
+            "never": {
+              "extra_reads": 1486.59375,
+              "writes": 0.0,
+              "cost": 1486.59375,
+              "p99_extra_blocks": 10
+            },
+            "p10": {
+              "extra_reads": 1138.8515625,
+              "writes": 112.03125,
+              "cost": 1474.9453125,
+              "p99_extra_blocks": 10
+            },
+            "p25": {
+              "extra_reads": 1023.91015625,
+              "writes": 252.734375,
+              "cost": 1782.11328125,
+              "p99_extra_blocks": 9
+            },
+            "p50": {
+              "extra_reads": 880.40234375,
+              "writes": 437.359375,
+              "cost": 2192.48046875,
+              "p99_extra_blocks": 8
+            },
+            "always": {
+              "extra_reads": 696.53125,
+              "writes": 695.28125,
+              "cost": 2782.375,
+              "p99_extra_blocks": 7
+            },
+            "freq2": {
+              "extra_reads": 787.59375,
+              "writes": 472.5,
+              "cost": 2205.09375,
+              "p99_extra_blocks": 8
+            },
+            "freq4": {
+              "extra_reads": 918.5625,
+              "writes": 231.125,
+              "cost": 1611.9375,
+              "p99_extra_blocks": 9
+            },
+            "freq8": {
+              "extra_reads": 1075.125,
+              "writes": 97.28125,
+              "cost": 1366.96875,
+              "p99_extra_blocks": 9
+            },
+            "cst": {
+              "extra_reads": 1033.65625,
+              "writes": 100.03125,
+              "cost": 1333.75,
+              "p99_extra_blocks": 9
+            }
+          }
+        }
+      }
+    }
+  },
+  "toolagent": {
+    "4096": {
+      "lru": {
+        "requests": 23608,
+        "batches": 1180,
+        "last_ms": 3536999,
+        "input_tokens": 202940084,
+        "full_blocks": 386041,
+        "usable_hit_tokens": 80098304,
+        "unusable_resident_tokens": 0,
+        "hit_percent": 39.4689,
+        "epochs": [
+          {
+            "requests": 3742,
+            "resident": 4096,
+            "hit_tokens": 12928000
+          },
+          {
+            "requests": 4106,
+            "resident": 4096,
+            "hit_tokens": 13880832
+          },
+          {
+            "requests": 4143,
+            "resident": 4096,
+            "hit_tokens": 13926400
+          },
+          {
+            "requests": 4210,
+            "resident": 4096,
+            "hit_tokens": 14272000
+          },
+          {
+            "requests": 4285,
+            "resident": 4096,
+            "hit_tokens": 14345216
+          }
+        ]
+      },
+      "repair": {
+        "8": {
+          "frozen": "freq4",
+          "best_test_control": "freq8",
+          "oracle_cost": 63.9375,
+          "reduction_pct_vs_frozen": {
+            "1": 1.4508,
+            "3": 5.2778,
+            "10": 13.9966
+          },
+          "reduction_pct_vs_best_test": 0.0,
+          "policies": {
+            "never": {
+              "extra_reads": 3099.5,
+              "writes": 0.0,
+              "cost": 3099.5,
+              "p99_extra_blocks": 3
+            },
+            "p10": {
+              "extra_reads": 357.76953125,
+              "writes": 5.62890625,
+              "cost": 374.65625,
+              "p99_extra_blocks": 2
+            },
+            "p25": {
+              "extra_reads": 446.91015625,
+              "writes": 7.3671875,
+              "cost": 469.01171875,
+              "p99_extra_blocks": 2
+            },
+            "p50": {
+              "extra_reads": 336.9453125,
+              "writes": 7.91796875,
+              "cost": 360.69921875,
+              "p99_extra_blocks": 1
+            },
+            "always": {
+              "extra_reads": 56.125,
+              "writes": 8.0,
+              "cost": 80.125,
+              "p99_extra_blocks": 0
+            },
+            "freq2": {
+              "extra_reads": 54.1875,
+              "writes": 6.125,
+              "cost": 72.5625,
+              "p99_extra_blocks": 0
+            },
+            "freq4": {
+              "extra_reads": 56.71875,
+              "writes": 3.59375,
+              "cost": 67.5,
+              "p99_extra_blocks": 0
+            },
+            "freq8": {
+              "extra_reads": 57.1875,
+              "writes": 2.25,
+              "cost": 63.9375,
+              "p99_extra_blocks": 0
+            },
+            "cst": {
+              "extra_reads": 57.1875,
+              "writes": 2.25,
+              "cost": 63.9375,
+              "p99_extra_blocks": 0
+            }
+          }
+        },
+        "32": {
+          "frozen": "freq4",
+          "best_test_control": "freq8",
+          "oracle_cost": 63.9375,
+          "reduction_pct_vs_frozen": {
+            "1": 1.4508,
+            "3": 5.2778,
+            "10": 13.9966
+          },
+          "reduction_pct_vs_best_test": 0.0,
+          "policies": {
+            "never": {
+              "extra_reads": 3099.5,
+              "writes": 0.0,
+              "cost": 3099.5,
+              "p99_extra_blocks": 3
+            },
+            "p10": {
+              "extra_reads": 189.1328125,
+              "writes": 6.1484375,
+              "cost": 207.578125,
+              "p99_extra_blocks": 1
+            },
+            "p25": {
+              "extra_reads": 101.97265625,
+              "writes": 11.59765625,
+              "cost": 136.765625,
+              "p99_extra_blocks": 1
+            },
+            "p50": {
+              "extra_reads": 65.9921875,
+              "writes": 19.4609375,
+              "cost": 124.375,
+              "p99_extra_blocks": 0
+            },
+            "always": {
+              "extra_reads": 49.65625,
+              "writes": 28.375,
+              "cost": 134.78125,
+              "p99_extra_blocks": 0
+            },
+            "freq2": {
+              "extra_reads": 48.46875,
+              "writes": 11.71875,
+              "cost": 83.625,
+              "p99_extra_blocks": 0
+            },
+            "freq4": {
+              "extra_reads": 56.71875,
+              "writes": 3.59375,
+              "cost": 67.5,
+              "p99_extra_blocks": 0
+            },
+            "freq8": {
+              "extra_reads": 57.1875,
+              "writes": 2.25,
+              "cost": 63.9375,
+              "p99_extra_blocks": 0
+            },
+            "cst": {
+              "extra_reads": 57.1875,
+              "writes": 2.25,
+              "cost": 63.9375,
+              "p99_extra_blocks": 0
+            }
+          }
+        },
+        "unlimited": {
+          "frozen": "freq4",
+          "best_test_control": "freq8",
+          "oracle_cost": 63.9375,
+          "reduction_pct_vs_frozen": {
+            "1": 1.4508,
+            "3": 5.2778,
+            "10": 13.9966
+          },
+          "reduction_pct_vs_best_test": 0.0,
+          "policies": {
+            "never": {
+              "extra_reads": 3099.5,
+              "writes": 0.0,
+              "cost": 3099.5,
+              "p99_extra_blocks": 3
+            },
+            "p10": {
+              "extra_reads": 189.1328125,
+              "writes": 6.1484375,
+              "cost": 207.578125,
+              "p99_extra_blocks": 1
+            },
+            "p25": {
+              "extra_reads": 101.97265625,
+              "writes": 11.59765625,
+              "cost": 136.765625,
+              "p99_extra_blocks": 1
+            },
+            "p50": {
+              "extra_reads": 65.87890625,
+              "writes": 19.60546875,
+              "cost": 124.6953125,
+              "p99_extra_blocks": 0
+            },
+            "always": {
+              "extra_reads": 46.4375,
+              "writes": 32.625,
+              "cost": 144.3125,
+              "p99_extra_blocks": 0
+            },
+            "freq2": {
+              "extra_reads": 48.34375,
+              "writes": 11.90625,
+              "cost": 84.0625,
+              "p99_extra_blocks": 0
+            },
+            "freq4": {
+              "extra_reads": 56.71875,
+              "writes": 3.59375,
+              "cost": 67.5,
+              "p99_extra_blocks": 0
+            },
+            "freq8": {
+              "extra_reads": 57.1875,
+              "writes": 2.25,
+              "cost": 63.9375,
+              "p99_extra_blocks": 0
+            },
+            "cst": {
+              "extra_reads": 57.1875,
+              "writes": 2.25,
+              "cost": 63.9375,
+              "p99_extra_blocks": 0
+            }
+          }
+        }
+      }
+    },
+    "16384": {
+      "lru": {
+        "requests": 23608,
+        "batches": 1180,
+        "last_ms": 3536999,
+        "input_tokens": 202940084,
+        "full_blocks": 386041,
+        "usable_hit_tokens": 106308096,
+        "unusable_resident_tokens": 0,
+        "hit_percent": 52.384,
+        "epochs": [
+          {
+            "requests": 3742,
+            "resident": 16384,
+            "hit_tokens": 17488384
+          },
+          {
+            "requests": 4106,
+            "resident": 16384,
+            "hit_tokens": 17818624
+          },
+          {
+            "requests": 4143,
+            "resident": 16384,
+            "hit_tokens": 18420736
+          },
+          {
+            "requests": 4210,
+            "resident": 16384,
+            "hit_tokens": 18500096
+          },
+          {
+            "requests": 4285,
+            "resident": 16384,
+            "hit_tokens": 19709952
+          }
+        ]
+      },
+      "repair": {
+        "8": {
+          "frozen": "freq8",
+          "best_test_control": "freq8",
+          "oracle_cost": 552.53125,
+          "reduction_pct_vs_frozen": {
+            "1": 0.3217,
+            "3": 0.6637,
+            "10": 1.7237
+          },
+          "reduction_pct_vs_best_test": 0.6637,
+          "policies": {
+            "never": {
+              "extra_reads": 3605.8125,
+              "writes": 0.0,
+              "cost": 3605.8125,
+              "p99_extra_blocks": 4
+            },
+            "p10": {
+              "extra_reads": 1805.53515625,
+              "writes": 8.0,
+              "cost": 1829.53515625,
+              "p99_extra_blocks": 4
+            },
+            "p25": {
+              "extra_reads": 1621.59765625,
+              "writes": 8.0,
+              "cost": 1645.59765625,
+              "p99_extra_blocks": 4
+            },
+            "p50": {
+              "extra_reads": 1139.7421875,
+              "writes": 8.0,
+              "cost": 1163.7421875,
+              "p99_extra_blocks": 4
+            },
+            "always": {
+              "extra_reads": 577.125,
+              "writes": 8.0,
+              "cost": 601.125,
+              "p99_extra_blocks": 4
+            },
+            "freq2": {
+              "extra_reads": 553.5,
+              "writes": 8.0,
+              "cost": 577.5,
+              "p99_extra_blocks": 4
+            },
+            "freq4": {
+              "extra_reads": 550.9375,
+              "writes": 8.0,
+              "cost": 574.9375,
+              "p99_extra_blocks": 4
+            },
+            "freq8": {
+              "extra_reads": 545.78125,
+              "writes": 7.96875,
+              "cost": 569.6875,
+              "p99_extra_blocks": 4
+            },
+            "cst": {
+              "extra_reads": 545.0,
+              "writes": 6.96875,
+              "cost": 565.90625,
+              "p99_extra_blocks": 4
+            }
+          }
+        },
+        "32": {
+          "frozen": "freq8",
+          "best_test_control": "freq8",
+          "oracle_cost": 530.65625,
+          "reduction_pct_vs_frozen": {
+            "1": -2.4043,
+            "3": 1.3869,
+            "10": 10.5354
+          },
+          "reduction_pct_vs_best_test": 1.3869,
+          "policies": {
+            "never": {
+              "extra_reads": 3605.8125,
+              "writes": 0.0,
+              "cost": 3605.8125,
+              "p99_extra_blocks": 4
+            },
+            "p10": {
+              "extra_reads": 673.84765625,
+              "writes": 31.95703125,
+              "cost": 769.71875,
+              "p99_extra_blocks": 4
+            },
+            "p25": {
+              "extra_reads": 606.6171875,
+              "writes": 32.0,
+              "cost": 702.6171875,
+              "p99_extra_blocks": 4
+            },
+            "p50": {
+              "extra_reads": 555.92578125,
+              "writes": 32.0,
+              "cost": 651.92578125,
+              "p99_extra_blocks": 4
+            },
+            "always": {
+              "extra_reads": 522.34375,
+              "writes": 32.0,
+              "cost": 618.34375,
+              "p99_extra_blocks": 4
+            },
+            "freq2": {
+              "extra_reads": 504.4375,
+              "writes": 32.0,
+              "cost": 600.4375,
+              "p99_extra_blocks": 4
+            },
+            "freq4": {
+              "extra_reads": 500.1875,
+              "writes": 32.0,
+              "cost": 596.1875,
+              "p99_extra_blocks": 4
+            },
+            "freq8": {
+              "extra_reads": 500.0625,
+              "writes": 26.34375,
+              "cost": 579.09375,
+              "p99_extra_blocks": 4
+            },
+            "cst": {
+              "extra_reads": 523.0625,
+              "writes": 16.0,
+              "cost": 571.0625,
+              "p99_extra_blocks": 4
+            }
+          }
+        },
+        "unlimited": {
+          "frozen": "freq8",
+          "best_test_control": "freq8",
+          "oracle_cost": 524.0,
+          "reduction_pct_vs_frozen": {
+            "1": -2.7758,
+            "3": 1.8568,
+            "10": 12.7037
+          },
+          "reduction_pct_vs_best_test": 1.8568,
+          "policies": {
+            "never": {
+              "extra_reads": 3605.8125,
+              "writes": 0.0,
+              "cost": 3605.8125,
+              "p99_extra_blocks": 4
+            },
+            "p10": {
+              "extra_reads": 640.17578125,
+              "writes": 51.09765625,
+              "cost": 793.46875,
+              "p99_extra_blocks": 4
+            },
+            "p25": {
+              "extra_reads": 485.49609375,
+              "writes": 107.19921875,
+              "cost": 807.09375,
+              "p99_extra_blocks": 3
+            },
+            "p50": {
+              "extra_reads": 376.59765625,
+              "writes": 174.03515625,
+              "cost": 898.703125,
+              "p99_extra_blocks": 3
+            },
+            "always": {
+              "extra_reads": 273.375,
+              "writes": 259.5625,
+              "cost": 1052.0625,
+              "p99_extra_blocks": 2
+            },
+            "freq2": {
+              "extra_reads": 326.0625,
+              "writes": 182.0,
+              "cost": 872.0625,
+              "p99_extra_blocks": 3
+            },
+            "freq4": {
+              "extra_reads": 417.28125,
+              "writes": 100.125,
+              "cost": 717.65625,
+              "p99_extra_blocks": 3
+            },
+            "freq8": {
+              "extra_reads": 495.78125,
+              "writes": 28.84375,
+              "cost": 582.3125,
+              "p99_extra_blocks": 4
+            },
+            "cst": {
+              "extra_reads": 523.03125,
+              "writes": 16.15625,
+              "cost": 571.5,
+              "p99_extra_blocks": 4
+            }
+          }
+        }
+      }
+    },
+    "65536": {
+      "lru": {
+        "requests": 23608,
+        "batches": 1180,
+        "last_ms": 3536999,
+        "input_tokens": 202940084,
+        "full_blocks": 386041,
+        "usable_hit_tokens": 115590144,
+        "unusable_resident_tokens": 0,
+        "hit_percent": 56.9578,
+        "epochs": [
+          {
+            "requests": 3742,
+            "resident": 28228,
+            "hit_tokens": 19141632
+          },
+          {
+            "requests": 4106,
+            "resident": 55348,
+            "hit_tokens": 20026880
+          },
+          {
+            "requests": 4143,
+            "resident": 65536,
+            "hit_tokens": 20000256
+          },
+          {
+            "requests": 4210,
+            "resident": 65536,
+            "hit_tokens": 20400128
+          },
+          {
+            "requests": 4285,
+            "resident": 65536,
+            "hit_tokens": 21289472
+          }
+        ]
+      },
+      "repair": {
+        "8": {
+          "frozen": "freq8",
+          "best_test_control": "freq8",
+          "oracle_cost": 1125.84375,
+          "reduction_pct_vs_frozen": {
+            "1": -0.1852,
+            "3": -0.1827,
+            "10": -0.1741
+          },
+          "reduction_pct_vs_best_test": -0.1827,
+          "policies": {
+            "never": {
+              "extra_reads": 4180.25,
+              "writes": 0.0,
+              "cost": 4180.25,
+              "p99_extra_blocks": 7
+            },
+            "p10": {
+              "extra_reads": 2552.734375,
+              "writes": 8.0,
+              "cost": 2576.734375,
+              "p99_extra_blocks": 7
+            },
+            "p25": {
+              "extra_reads": 2281.73046875,
+              "writes": 8.0,
+              "cost": 2305.73046875,
+              "p99_extra_blocks": 7
+            },
+            "p50": {
+              "extra_reads": 1836.69921875,
+              "writes": 8.0,
+              "cost": 1860.69921875,
+              "p99_extra_blocks": 7
+            },
+            "always": {
+              "extra_reads": 1152.21875,
+              "writes": 8.0,
+              "cost": 1176.21875,
+              "p99_extra_blocks": 7
+            },
+            "freq2": {
+              "extra_reads": 1128.65625,
+              "writes": 8.0,
+              "cost": 1152.65625,
+              "p99_extra_blocks": 7
+            },
+            "freq4": {
+              "extra_reads": 1124.96875,
+              "writes": 8.0,
+              "cost": 1148.96875,
+              "p99_extra_blocks": 7
+            },
+            "freq8": {
+              "extra_reads": 1122.3125,
+              "writes": 8.0,
+              "cost": 1146.3125,
+              "p99_extra_blocks": 7
+            },
+            "cst": {
+              "extra_reads": 1124.40625,
+              "writes": 8.0,
+              "cost": 1148.40625,
+              "p99_extra_blocks": 7
+            }
+          }
+        },
+        "32": {
+          "frozen": "freq4",
+          "best_test_control": "freq2",
+          "oracle_cost": 1097.40625,
+          "reduction_pct_vs_frozen": {
+            "1": -0.2056,
+            "3": -0.1944,
+            "10": -0.1632
+          },
+          "reduction_pct_vs_best_test": -0.2958,
+          "policies": {
+            "never": {
+              "extra_reads": 4180.25,
+              "writes": 0.0,
+              "cost": 4180.25,
+              "p99_extra_blocks": 7
+            },
+            "p10": {
+              "extra_reads": 1333.3828125,
+              "writes": 32.0,
+              "cost": 1429.3828125,
+              "p99_extra_blocks": 7
+            },
+            "p25": {
+              "extra_reads": 1244.82421875,
+              "writes": 32.0,
+              "cost": 1340.82421875,
+              "p99_extra_blocks": 7
+            },
+            "p50": {
+              "extra_reads": 1146.98828125,
+              "writes": 32.0,
+              "cost": 1242.98828125,
+              "p99_extra_blocks": 6
+            },
+            "always": {
+              "extra_reads": 1094.0,
+              "writes": 32.0,
+              "cost": 1190.0,
+              "p99_extra_blocks": 7
+            },
+            "freq2": {
+              "extra_reads": 1076.5625,
+              "writes": 32.0,
+              "cost": 1172.5625,
+              "p99_extra_blocks": 6
+            },
+            "freq4": {
+              "extra_reads": 1077.75,
+              "writes": 32.0,
+              "cost": 1173.75,
+              "p99_extra_blocks": 6
+            },
+            "freq8": {
+              "extra_reads": 1081.15625,
+              "writes": 32.0,
+              "cost": 1177.15625,
+              "p99_extra_blocks": 6
+            },
+            "cst": {
+              "extra_reads": 1080.03125,
+              "writes": 32.0,
+              "cost": 1176.03125,
+              "p99_extra_blocks": 7
+            }
+          }
+        },
+        "unlimited": {
+          "frozen": "freq8",
+          "best_test_control": "freq8",
+          "oracle_cost": 1086.6875,
+          "reduction_pct_vs_frozen": {
+            "1": 3.5463,
+            "3": 2.7976,
+            "10": 1.3634
+          },
+          "reduction_pct_vs_best_test": 2.7976,
+          "policies": {
+            "never": {
+              "extra_reads": 4180.25,
+              "writes": 0.0,
+              "cost": 4180.25,
+              "p99_extra_blocks": 7
+            },
+            "p10": {
+              "extra_reads": 1188.89453125,
+              "writes": 105.36328125,
+              "cost": 1504.984375,
+              "p99_extra_blocks": 6
+            },
+            "p25": {
+              "extra_reads": 983.4453125,
+              "writes": 231.4375,
+              "cost": 1677.7578125,
+              "p99_extra_blocks": 6
+            },
+            "p50": {
+              "extra_reads": 814.41015625,
+              "writes": 392.5703125,
+              "cost": 1992.12109375,
+              "p99_extra_blocks": 5
+            },
+            "always": {
+              "extra_reads": 618.25,
+              "writes": 604.4375,
+              "cost": 2431.5625,
+              "p99_extra_blocks": 4
+            },
+            "freq2": {
+              "extra_reads": 707.8125,
+              "writes": 442.3125,
+              "cost": 2034.75,
+              "p99_extra_blocks": 5
+            },
+            "freq4": {
+              "extra_reads": 837.5625,
+              "writes": 230.96875,
+              "cost": 1530.46875,
+              "p99_extra_blocks": 5
+            },
+            "freq8": {
+              "extra_reads": 992.28125,
+              "writes": 100.40625,
+              "cost": 1293.5,
+              "p99_extra_blocks": 6
+            },
+            "cst": {
+              "extra_reads": 952.25,
+              "writes": 101.6875,
+              "cost": 1257.3125,
+              "p99_extra_blocks": 6
+            }
+          }
+        }
+      }
+    }
+  }
+}

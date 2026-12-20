@@ -18,3 +18,16 @@ give opposite expected net benefits. Condition on the remaining count
 distribution, compatibility, deadline and the value of dependent prefixes.
 Only the conditional toy model is derived here. The public 3FS reuse gaps do
 not identify that distribution or a production-optimal repair probability.
+
+## Separating availability from repair value
+
+[EXP-014B](../experiments/exp014b/README.md) holds prefix availability fixed.
+For a decodable block, repairing after this batch saves only the surcharge D
+on subsequent eligible reads before eviction or the horizon. Against leaving
+the block degraded, the expected one-time benefit is
+`D × E[remaining reads | history] − W` for a successful repair costing W.
+Waiting preserves an option to repair later and a shared write budget has
+an opportunity cost. A positive score alone therefore cannot certify an
+optimal online action. The tested estimator failed its two-workload criterion.
+Its observed break-even ratio compares two fixed decision sequences and
+should not be used as a universal per-block threshold.

@@ -1,0 +1,106 @@
+{
+  "conversation": {
+    "14002": {
+      "frozen": "freq8",
+      "cost_reduction_pct": {
+        "1": -1.2653,
+        "3": -2.6522,
+        "10": -6.0586
+      },
+      "extra_reads_delta": 2.0625,
+      "writes_delta": 3.78125
+    },
+    "14003": {
+      "frozen": "freq8",
+      "cost_reduction_pct": {
+        "1": -1.1901,
+        "3": -2.737,
+        "10": -6.5666
+      },
+      "extra_reads_delta": 1.34375,
+      "writes_delta": 4.15625
+    },
+    "14004": {
+      "frozen": "freq8",
+      "cost_reduction_pct": {
+        "1": -1.1907,
+        "3": -2.6607,
+        "10": -6.2836
+      },
+      "extra_reads_delta": 1.53125,
+      "writes_delta": 3.96875
+    },
+    "14005": {
+      "frozen": "freq8",
+      "cost_reduction_pct": {
+        "1": -1.184,
+        "3": -2.7047,
+        "10": -6.4559
+      },
+      "extra_reads_delta": 1.375,
+      "writes_delta": 4.09375
+    },
+    "14006": {
+      "frozen": "freq8",
+      "cost_reduction_pct": {
+        "1": -0.9459,
+        "3": -2.5102,
+        "10": -6.3718
+      },
+      "extra_reads_delta": 0.21875,
+      "writes_delta": 4.15625
+    }
+  },
+  "toolagent": {
+    "14002": {
+      "frozen": "freq8",
+      "cost_reduction_pct": {
+        "1": -2.4043,
+        "3": 1.3869,
+        "10": 10.5354
+      },
+      "extra_reads_delta": 23.0,
+      "writes_delta": -10.34375
+    },
+    "14003": {
+      "frozen": "freq8",
+      "cost_reduction_pct": {
+        "1": -2.3137,
+        "3": 1.3929,
+        "10": 10.3724
+      },
+      "extra_reads_delta": 22.3125,
+      "writes_delta": -10.125
+    },
+    "14004": {
+      "frozen": "freq8",
+      "cost_reduction_pct": {
+        "1": -2.3985,
+        "3": 1.4139,
+        "10": 10.6136
+      },
+      "extra_reads_delta": 23.03125,
+      "writes_delta": -10.40625
+    },
+    "14005": {
+      "frozen": "freq8",
+      "cost_reduction_pct": {
+        "1": -2.2892,
+        "3": 1.4031,
+        "10": 10.3455
+      },
+      "extra_reads_delta": 22.15625,
+      "writes_delta": -10.09375
+    },
+    "14006": {
+      "frozen": "freq8",
+      "cost_reduction_pct": {
+        "1": -2.349,
+        "3": 1.3168,
+        "10": 10.1878
+      },
+      "extra_reads_delta": 22.375,
+      "writes_delta": -10.0
+    }
+  }
+}

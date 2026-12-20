@@ -1,0 +1,186 @@
+{
+  "deepseek": {
+    "smallpond_TiB_min": 3.6549,
+    "replicated_peak_GiB_s": 460.1,
+    "one_job_logical_checkpoint_MiB_s_at_5_and_20_min": [
+      34952.53,
+      8738.13
+    ],
+    "stored_window_B": 1415040,
+    "bounded_over_exact_decoder_replay_positions": 0.05,
+    "v41_nominal_fragment_KiB": 28.0
+  },
+  "minimax": {
+    "worst_layer_miss_drop_pct": 27.703,
+    "chained_submit_speedup": 3.407,
+    "batch_latency_drop_pct": 27.267,
+    "extrapolated_ms_at_66_layers": [
+      1.056,
+      4.9632
+    ]
+  },
+  "kimi": {
+    "conversation": {
+      "duplicate_references": 10851,
+      "duplicate_pct": 3.925,
+      "batch_minus_serial_hit_tokens": 59392
+    },
+    "toolagent": {
+      "duplicate_references": 117927,
+      "duplicate_pct": 30.548,
+      "batch_minus_serial_hit_tokens": 66560
+    }
+  },
+  "qwen": {
+    "main_compress_and_mock_pct": [
+      96.52,
+      92.822,
+      96.549
+    ],
+    "uncached_difference": 782
+  },
+  "glm": {
+    "context_k": [
+      10,
+      60,
+      120,
+      200
+    ],
+    "prefill_speedup": [
+      1.267,
+      1.305,
+      1.514,
+      1.822
+    ],
+    "decode_single_speedup_200k": 1.483,
+    "decode_full_speedup_200k": 1.508
+  },
+  "xiaomi": {
+    "128": {
+      "released": {
+        "global_layers": [
+          0,
+          5,
+          11,
+          17,
+          23,
+          29,
+          35,
+          41,
+          47
+        ],
+        "local_count": 39,
+        "kv_elements": 14254080
+      },
+      "schematic": {
+        "global_layers": [
+          5,
+          11,
+          17,
+          23,
+          29,
+          35,
+          41,
+          47
+        ],
+        "local_count": 40,
+        "kv_elements": 14417920
+      },
+      "relative_delta_pct": -1.1364
+    },
+    "4096": {
+      "released": {
+        "global_layers": [
+          0,
+          5,
+          11,
+          17,
+          23,
+          29,
+          35,
+          41,
+          47
+        ],
+        "local_count": 39,
+        "kv_elements": 59965440
+      },
+      "schematic": {
+        "global_layers": [
+          5,
+          11,
+          17,
+          23,
+          29,
+          35,
+          41,
+          47
+        ],
+        "local_count": 40,
+        "kv_elements": 55050240
+      },
+      "relative_delta_pct": 8.9286
+    },
+    "262144": {
+      "released": {
+        "global_layers": [
+          0,
+          5,
+          11,
+          17,
+          23,
+          29,
+          35,
+          41,
+          47
+        ],
+        "local_count": 39,
+        "kv_elements": 3032678400
+      },
+      "schematic": {
+        "global_layers": [
+          5,
+          11,
+          17,
+          23,
+          29,
+          35,
+          41,
+          47
+        ],
+        "local_count": 40,
+        "kv_elements": 2697461760
+      },
+      "relative_delta_pct": 12.4271
+    }
+  },
+  "google": {
+    "new_input": 9,
+    "prompt_plus_candidates": 322922,
+    "if_cached_excluded": 224,
+    "printed_total": 322922
+  },
+  "openai": {
+    "0.5": {
+      "break_even_token_share": 0.36364,
+      "input_saving_pct_at_50_70": [
+        8.3333,
+        20.5556
+      ]
+    },
+    "0.9": {
+      "break_even_token_share": 0.20202,
+      "input_saving_pct_at_50_70": [
+        32.7778,
+        54.7778
+      ]
+    }
+  },
+  "anthropic": {
+    "api_call_reduction_pct": 90.7,
+    "residual_wait_break_even_seconds_if_other_delays_equal": 18.93,
+    "synthetic_clock_example_s": {
+      "call": 1,
+      "submission": 3
+    }
+  }
+}

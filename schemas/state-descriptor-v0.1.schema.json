@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://cst-lab.example/schemas/state-descriptor-v0.1.schema.json",
+  "$id": "urn:cst-lab:state-descriptor:0.1",
   "title": "CST State Descriptor v0.1",
   "type": "object",
   "additionalProperties": false,

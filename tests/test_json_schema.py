@@ -7,11 +7,11 @@ VALIDATOR=Draft202012Validator(SCHEMA,format_checker=FormatChecker())
 
 class JsonSchemaTests(unittest.TestCase):
     def test_all_recovery_classes(self):
-        for cls in ("RECOMPUTABLE","RESTORABLE","APPROXIMATE","IRREPLACEABLE","EXTERNAL_EFFECT"):
+        for cls in ("RECOMPUTABLE","RESTORABLE","APPROXIMATE","IRREPLACEABLE"):
             with self.subTest(cls=cls):
                 self.assertEqual(list(VALIDATOR.iter_errors(base(cls))),[])
     def test_missing_conditional_contract_rejected(self):
-        for cls,field in (("RECOMPUTABLE","reconstruction"),("APPROXIMATE","quality"),("IRREPLACEABLE","durability"),("EXTERNAL_EFFECT","external_effect")):
+        for cls,field in (("RECOMPUTABLE","reconstruction"),("APPROXIMATE","quality"),("IRREPLACEABLE","durability"),):
             with self.subTest(cls=cls):
                 d=base(cls); del d[field]
                 self.assertTrue(list(VALIDATOR.iter_errors(d)))

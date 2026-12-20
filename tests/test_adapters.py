@@ -1,6 +1,6 @@
 import tempfile, unittest
 from pathlib import Path
-from cst.adapters import ByteArtifactAdapter, RecipeAdapter, ProtectedRecordAdapter
+from cst.adapters import ByteArtifactAdapter, RecipeAdapter, ApproximateAdapter, ProtectedRecordAdapter
 from cst.effect_ledger import EffectLedger
 
 class AdapterTests(unittest.TestCase):
@@ -16,6 +16,10 @@ class AdapterTests(unittest.TestCase):
     def test_missing_recipe_fails_closed(self):
         a=RecipeAdapter({"build":lambda:b"x"}).capture("s","build")
         with self.assertRaises(ValueError): RecipeAdapter({}).restore(a)
+    def test_approximate_restore_obeys_quality_budget(self):
+        a=ApproximateAdapter().capture("s",bytes([0,31,255]),"l1")
+        self.assertEqual(ApproximateAdapter().restore(a,bytes([0,31,255]),30),bytes([0,16,240]))
+        with self.assertRaises(ValueError): ApproximateAdapter().restore(a,bytes([0,31,255]),10)
     def test_protected_record_not_evictable(self):
         a=ProtectedRecordAdapter(); a.put("receipt",b"committed")
         with self.assertRaises(PermissionError): a.evict("receipt")

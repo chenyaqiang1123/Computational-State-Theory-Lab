@@ -47,3 +47,5 @@ jobs:
         run: python experiments/exp003.py --smoke
       - name: Exercise state and trajectory lifecycle
         run: python examples/state_lifecycle.py
+      - name: Reproduce EXP-007 conformance pilot
+        run: python experiments/exp007.py

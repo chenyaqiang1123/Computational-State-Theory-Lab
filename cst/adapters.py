@@ -35,9 +35,10 @@ class ApproximateAdapter:
     def capture(self,state_id,payload,validator):
         transformed=bytes((x//16)*16 for x in payload)
         return {"state_id":state_id,"payload":transformed,"validator":validator,"source_digest":hashlib.sha256(payload).hexdigest()}
-    def restore(self,artifact,quality_budget):
+    def restore(self,artifact,original,quality_budget):
         result=artifact["payload"]
-        error=sum(abs(a-b) for a,b in zip(result,artifact.get("original",result)))
+        if len(result)!=len(original): raise ValueError("shape mismatch")
+        error=sum(abs(a-b) for a,b in zip(result,original))
         if error>quality_budget: raise ValueError("quality budget exceeded")
         return result
 

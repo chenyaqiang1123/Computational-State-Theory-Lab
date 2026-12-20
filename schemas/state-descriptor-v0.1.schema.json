@@ -1,0 +1,292 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cst-lab:state-descriptor:0.1",
+  "title": "CST State Descriptor v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "state_id",
+    "state_type",
+    "producer",
+    "producer_version",
+    "tenant",
+    "recovery_class",
+    "created_at",
+    "dependencies",
+    "payload_ref",
+    "integrity",
+    "validity",
+    "security_domain"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "state_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "state_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "producer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "producer_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tenant": {
+      "type": "string",
+      "minLength": 1
+    },
+    "recovery_class": {
+      "enum": [
+        "RECOMPUTABLE",
+        "RESTORABLE",
+        "APPROXIMATE",
+        "IRREPLACEABLE"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "state_id",
+          "version",
+          "edge"
+        ],
+        "properties": {
+          "state_id": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "edge": {
+            "enum": [
+              "hard",
+              "soft",
+              "derived_from",
+              "invalidated_by"
+            ]
+          }
+        }
+      }
+    },
+    "payload_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "backend",
+        "uri"
+      ],
+      "properties": {
+        "backend": {
+          "type": "string"
+        },
+        "uri": {
+          "type": "string"
+        }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "digest"
+      ],
+      "properties": {
+        "algorithm": {
+          "enum": [
+            "sha256"
+          ]
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        }
+      }
+    },
+    "validity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "valid",
+            "expired",
+            "unknown"
+          ]
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "security_domain": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reconstruction": {
+      "type": "object"
+    },
+    "quality": {
+      "type": "object"
+    },
+    "restore_compatibility": {
+      "type": "object"
+    },
+    "durability": {
+      "type": "object"
+    },
+    "effect_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operation_id",
+          "ledger_ref"
+        ],
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ledger_ref": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "recovery_class": {
+            "const": "RECOMPUTABLE"
+          }
+        },
+        "required": [
+          "recovery_class"
+        ]
+      },
+      "then": {
+        "required": [
+          "reconstruction"
+        ],
+        "properties": {
+          "reconstruction": {
+            "type": "object",
+            "required": [
+              "recipe",
+              "version"
+            ],
+            "properties": {
+              "recipe": {
+                "type": "string",
+                "minLength": 1
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "recovery_class": {
+            "const": "APPROXIMATE"
+          }
+        },
+        "required": [
+          "recovery_class"
+        ]
+      },
+      "then": {
+        "required": [
+          "quality"
+        ],
+        "properties": {
+          "quality": {
+            "type": "object",
+            "required": [
+              "metric",
+              "epsilon",
+              "validator"
+            ],
+            "properties": {
+              "metric": {
+                "type": "string",
+                "minLength": 1
+              },
+              "epsilon": {
+                "type": "number",
+                "minimum": 0
+              },
+              "validator": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "recovery_class": {
+            "const": "IRREPLACEABLE"
+          }
+        },
+        "required": [
+          "recovery_class"
+        ]
+      },
+      "then": {
+        "required": [
+          "durability"
+        ],
+        "properties": {
+          "durability": {
+            "type": "object",
+            "required": [
+              "policy"
+            ],
+            "properties": {
+              "policy": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ]
+}

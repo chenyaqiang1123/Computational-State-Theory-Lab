@@ -1,0 +1,45 @@
+{
+  "writer_exit": 73,
+  "native_sequence": 6,
+  "snapshot_survived": true,
+  "alternate_locally_valid": true,
+  "same_identity_and_sequence": true,
+  "orphan_sqlite_leases": 1,
+  "cases": {
+    "normal": {
+      "restored": true,
+      "published": true,
+      "repeat_inserted": false,
+      "published_rows": 1,
+      "leases": 0
+    },
+    "wrong_checkpoint": {
+      "restored": false,
+      "published": false,
+      "repeat_inserted": false,
+      "published_rows": 0,
+      "leases": 0
+    },
+    "swap_after_acquire": {
+      "restored": false,
+      "published": false,
+      "repeat_inserted": false,
+      "published_rows": 0,
+      "leases": 0
+    },
+    "revoke_source": {
+      "restored": true,
+      "published": false,
+      "repeat_inserted": false,
+      "published_rows": 0,
+      "leases": 0
+    },
+    "revoke_effect": {
+      "restored": true,
+      "published": false,
+      "repeat_inserted": false,
+      "published_rows": 0,
+      "leases": 0
+    }
+  }
+}

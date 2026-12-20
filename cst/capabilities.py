@@ -46,3 +46,19 @@ def require_evidence(evidence: ValidationEvidence, *, manager_id: str, api_versi
     if not evidence.integrity_verified: raise ValueError("integrity not verified")
     if not dimensions.issubset(evidence.checked_dimensions): raise ValueError("required compatibility dimension not checked")
     return True
+
+def validate_plan_capabilities(requirements, capability_map):
+    """Validate all adapter requirements before any manager is invoked.
+
+    requirements: iterable of mappings with manager_id, artifact_type,
+    recovery_class, operations and dimensions.
+    """
+    seen=set()
+    for req in requirements:
+        mid=req["manager_id"]
+        if mid in seen: continue
+        seen.add(mid)
+        cap=capability_map.get(mid)
+        if cap is None: raise ValueError(f"manager capability missing: {mid}")
+        require_capabilities(cap,artifact_type=req["artifact_type"],recovery_class=req["recovery_class"],operations=set(req["operations"]),dimensions=set(req["dimensions"]))
+    return True

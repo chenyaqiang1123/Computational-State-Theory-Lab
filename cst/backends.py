@@ -2,10 +2,12 @@
 
 from contextlib import closing, contextmanager
 from datetime import datetime, timezone
+from dataclasses import replace
 from hashlib import sha256
 import json
 from pathlib import Path
 import sqlite3
+import time
 from threading import RLock
 import uuid
 
@@ -167,8 +169,19 @@ class FileArtifactManager(_LocalManager):
 
 
 class SQLiteArtifactManager(_LocalManager):
-    def __init__(self, path, manager_id="sqlite"):
+    def __init__(
+        self, path, manager_id="sqlite", *, lease_seconds=30, clock_ns=time.time_ns
+    ):
+        if type(lease_seconds) is not int or lease_seconds <= 0:
+            raise ValueError("lease_seconds must be a positive integer")
         super().__init__(manager_id, "local SQLite, persistent leases")
+        self.capabilities = replace(
+            self.capabilities,
+            lease_semantics=self.capabilities.lease_semantics
+            + f", read lease TTL {lease_seconds}s",
+        )
+        self._clock_ns = clock_ns
+        self._ttl_ns = lease_seconds * 1_000_000_000
         self.path = str(path)
         with self._db(write=True) as db:
             db.execute("""CREATE TABLE IF NOT EXISTS artifacts(state_id TEXT PRIMARY KEY,
@@ -178,12 +191,22 @@ class SQLiteArtifactManager(_LocalManager):
             # Old leases without a tenant/digest cannot pass the restore join.
             for table, columns in (
                 ("artifacts", {"generation": "TEXT NOT NULL DEFAULT '1'"}),
-                ("leases", {"generation": "TEXT", "tenant": "TEXT", "digest": "TEXT"}),
+                (
+                    "leases",
+                    {
+                        "generation": "TEXT",
+                        "tenant": "TEXT",
+                        "digest": "TEXT",
+                        "issued_ns": "INTEGER",
+                        "expires_ns": "INTEGER",
+                    },
+                ),
             ):
                 names = {r["name"] for r in db.execute(f"PRAGMA table_info({table})")}
                 for name, kind in columns.items():
                     if name not in names:
                         db.execute(f"ALTER TABLE {table} ADD COLUMN {name} {kind}")
+            db.execute("CREATE INDEX IF NOT EXISTS lease_expiry ON leases(expires_ns)")
             db.execute(
                 "CREATE TABLE IF NOT EXISTS generations(state_id TEXT, generation TEXT, PRIMARY KEY(state_id,generation))"
             )
@@ -231,6 +254,19 @@ class SQLiteArtifactManager(_LocalManager):
             _verify(row["payload"], row["digest"])
             return row["digest"]
 
+    @staticmethod
+    def _reap(db, now):
+        # Legacy tokens have no verifiable lifetime. They cannot be restored.
+        return db.execute(
+            "DELETE FROM leases WHERE expires_ns IS NULL OR issued_ns IS NULL OR expires_ns<=?",
+            (now,),
+        ).rowcount
+
+    def reap_expired(self):
+        """Explicit maintenance for an idle database. Never drops a live lease."""
+        with self._db(write=True) as db:
+            return self._reap(db, self._clock_ns())
+
     def acquire(self, ref, plan_id, *, tenant, digest):
         if ref.manager != self.manager_id:
             raise ValueError("wrong manager")
@@ -239,10 +275,12 @@ class SQLiteArtifactManager(_LocalManager):
                 "SELECT * FROM artifacts WHERE state_id=?", (ref.state_id,)
             ).fetchone()
             _check(ref, tenant, row, digest)
+            now = self._clock_ns()
+            self._reap(db, now)
             token = uuid.uuid4().hex
             db.execute(
-                """INSERT INTO leases(token,state_id,version,generation,plan_id,tenant,digest)
-                VALUES(?,?,?,?,?,?,?)""",
+                """INSERT INTO leases(token,state_id,version,generation,plan_id,tenant,digest,issued_ns,expires_ns)
+                VALUES(?,?,?,?,?,?,?,?,?)""",
                 (
                     token,
                     ref.state_id,
@@ -251,6 +289,8 @@ class SQLiteArtifactManager(_LocalManager):
                     plan_id,
                     tenant,
                     digest,
+                    now,
+                    now + self._ttl_ns,
                 ),
             )
             return token
@@ -260,15 +300,18 @@ class SQLiteArtifactManager(_LocalManager):
             raise ValueError("wrong manager")
         with self._db() as db:
             row = db.execute(
-                """SELECT a.payload,a.digest FROM artifacts a JOIN leases l
+                """SELECT a.payload,a.digest,l.issued_ns,l.expires_ns FROM artifacts a JOIN leases l
                 ON a.state_id=l.state_id AND a.version=l.version AND a.generation=l.generation
                 AND a.tenant=l.tenant AND a.digest=l.digest
                 WHERE l.token=? AND a.state_id=? AND a.version=? AND a.generation=?""",
                 (lease, ref.state_id, ref.version, ref.generation),
             ).fetchone()
-            if not row:
+            if not row or row["issued_ns"] is None or row["expires_ns"] is None:
                 raise PermissionError("invalid or stale SQLite lease")
-            return _verify(row["payload"], row["digest"])
+            payload = _verify(row["payload"], row["digest"])
+            if not row["issued_ns"] <= self._clock_ns() < row["expires_ns"]:
+                raise PermissionError("SQLite lease outside validity interval")
+            return payload
 
     def release(self, lease):
         with self._db(write=True) as db:

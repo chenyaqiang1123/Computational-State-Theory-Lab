@@ -1,0 +1,27 @@
+{
+  "run": "GitHub Actions run 50629473459",
+  "python310": {
+    "artifact_validation_ns_per_op": {
+      "RECOMPUTABLE": 6225,
+      "RESTORABLE": 5529.4,
+      "APPROXIMATE": 6138.9,
+      "IRREPLACEABLE": 5936.4
+    },
+    "sqlite_effect_intent_dispatch_unknown_ns_per_op": 4109869.9
+  },
+  "python312": {
+    "artifact_validation_ns_per_op": {
+      "RECOMPUTABLE": 4442.1,
+      "RESTORABLE": 3958.3,
+      "APPROXIMATE": 5291.9,
+      "IRREPLACEABLE": 4360.2
+    },
+    "sqlite_effect_intent_dispatch_unknown_ns_per_op": 1210542.3
+  },
+  "notes": [
+    "One CI run per interpreter; noisy microbenchmark, not statistically stable.",
+    "Temporary local filesystem and SQLite; no remote effect service or production storage.",
+    "SQLite cost includes separate connection/commit work per ledger transition; not directly comparable to a single database batch transaction.",
+    "Artifact validation cost is local Python CPU overhead only."
+  ]
+}

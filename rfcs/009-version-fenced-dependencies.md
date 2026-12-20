@@ -27,7 +27,12 @@ state IDs across managers. Generation IDs cannot be recycled for a state,
 even after a restart, from the point the history is first recorded. The
 JSON manifest assumes a single writer instance. SQLite uses a write
 transaction for the lease check and insert. Pre-migration unbound leases
-cannot restore. History and abandoned leases have no garbage collector.
+cannot restore. Generation history has no garbage collector. SQLite read leases are valid
+from issuance (inclusive) to expiry (exclusive), with a configurable 30 s
+default. Use one trusted host clock. Backward jumps inside an existing
+interval can extend its effective duration. The next successful acquisition
+or explicit reap_expired() removes expired and undated tokens. This is a
+local read grant, not an exclusive write fence or a background service.
 
 A workflow can supply independent `WorkflowRequirements` for its tenant,
 state names, directed edges and required operation IDs. Without that input,

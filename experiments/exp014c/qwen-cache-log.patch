@@ -1,0 +1,46 @@
+diff --git a/packages/core/src/services/chatCompressionService.test.ts b/packages/core/src/services/chatCompressionService.test.ts
+index f3bba58aa7e6fe6015de760f6e0e3380c597d912..3200ec67effd06f4400b710bc9e7abb543460fc5 100644
+--- a/packages/core/src/services/chatCompressionService.test.ts
++++ b/packages/core/src/services/chatCompressionService.test.ts
+@@ -1998,2 +1998,32 @@ describe('ChatCompressionService.compress cache sharing', () => {
+
++  it.each([
++    { name: 'absent usage', reported: undefined, expected: 'unknown' },
++    { name: 'absent field', reported: {}, expected: 'unknown' },
++    { name: 'zero', reported: { cachedContentTokenCount: 0 }, expected: '0' },
++    {
++      name: 'positive count',
++      reported: { cachedContentTokenCount: 18_944 },
++      expected: '18944',
++    },
++  ])('logs cached input for $name', async ({ reported, expected }) => {
++    const { config, generateText, run } = makeFixture({
++      history: turns('x'.repeat(40_000), 'y'.repeat(40_000)),
++    });
++    const logger = config.getDebugLogger();
++    vi.spyOn(config, 'getDebugLogger').mockReturnValue(logger);
++    const coldSpy = vi.spyOn(sideQueryModule, 'runSideQuery');
++    generateText.mockResolvedValue({
++      ...shared('<state_snapshot>shared summary</state_snapshot>'),
++      usage: reported,
++    });
++
++    expectCompressed(await run());
++    expect(coldSpy).not.toHaveBeenCalled();
++    expect(generateText).toHaveBeenCalledTimes(1);
++    expect(logger.debug).toHaveBeenCalledWith(
++      `[chat-compression] cache-sharing request succeeded; cachedContentTokenCount=${expected}`,
++    );
++    expectCacheLog(config, true, true);
++  });
++
+   it('accepts a complete shared summary when thinking reaches the output cap', async () => {
+diff --git a/packages/core/src/services/chatCompressionService.ts b/packages/core/src/services/chatCompressionService.ts
+index 0e31cbc37e8be89771781f5721182bce00b1fc86..7a7860c4ed7d573b7d8b8b2c1a2f62cd318f14e0 100644
+--- a/packages/core/src/services/chatCompressionService.ts
++++ b/packages/core/src/services/chatCompressionService.ts
+@@ -1496,3 +1496,3 @@ export class ChatCompressionService {
+                 `cachedContentTokenCount=` +
+-                `${sharedResult.usage?.cachedContentTokenCount ?? 0}`,
++                `${sharedResult.usage?.cachedContentTokenCount ?? 'unknown'}`,
+             );

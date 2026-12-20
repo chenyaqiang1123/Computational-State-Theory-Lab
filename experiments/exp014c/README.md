@@ -4,6 +4,8 @@
 
 [跨九家项目的证据和计算](evidence.md) · [预先记录的协议](protocol.md) · [执行前提交](https://github.com/chenyaqiang1123/Computational-State-Theory-Lab/commit/aab2f2debc6a52d0d4026dacc3df22a1a2e5e499) · [回放程序](__main__.py) · [汇总数据](results/summary.json) · [逐情景记录](results/pairs.json) · [回归测试](../../tests/test_exp014c.py)
 
+[后续验证 · Qwen Code 缺失观测、命中率范围与四种输入的候选修复](observation.md)
+
 ## 1　为什么增加一个条件
 
 [EXP-014B](../exp014b/README.md) 的对话样本中，旧版独有的 357 次修复有 316 次未再读。这是两策略差集。上文 349 和 58 统计各版全部修复，分母不同。零后续读取仅限驱逐或段末之前，无法推断终身价值。

@@ -1,0 +1,71 @@
+{
+  "source_commit": "1ef19c8e60e3f6f5efdaa95c640c5ca7969bfc03",
+  "pdf_sha256": "cb4eac527ab41f347bb55f63a93ed1ae3ee6718418e6ade718c9438fedd477f1",
+  "table2_seconds_p50_p90_p95_p99_p999": {
+    "F_api": [
+      8,
+      161,
+      163,
+      1553,
+      50130
+    ],
+    "P_api": [
+      13,
+      108,
+      243,
+      2323,
+      59938
+    ],
+    "F_chat": [
+      66,
+      1545,
+      8855,
+      80712,
+      198536
+    ],
+    "P_chat": [
+      37,
+      391,
+      1723,
+      45966,
+      166718
+    ]
+  },
+  "figure7_approx": {
+    "read_mean_TiB_s": 6.3039,
+    "read_peak_TiB_s": 10.7799,
+    "write_mean_GiB_s": 530.374,
+    "write_peak_GiB_s": 858.043,
+    "median_of_read_p50_ms": 14.7488
+  },
+  "paper": {
+    "pricing_hit_to_miss": 0.02,
+    "hit_pair": [
+      0.95,
+      0.99
+    ],
+    "observed_floor_days": {
+      "api": 2.7,
+      "chat": 7.7
+    },
+    "capacity_PiB": 100,
+    "avg_write_GiB_s": 530,
+    "blocks": {
+      "V4-Flash": [
+        440,
+        10,
+        2
+      ],
+      "V4-Pro": [
+        630,
+        10,
+        2
+      ],
+      "V4.1-Flash": [
+        112,
+        4,
+        2
+      ]
+    }
+  }
+}

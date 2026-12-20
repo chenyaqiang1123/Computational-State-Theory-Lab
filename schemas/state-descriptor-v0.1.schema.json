@@ -158,5 +158,169 @@
     "external_effect": {
       "type": "object"
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "recovery_class": {
+            "const": "RECOMPUTABLE"
+          }
+        },
+        "required": [
+          "recovery_class"
+        ]
+      },
+      "then": {
+        "required": [
+          "reconstruction"
+        ],
+        "properties": {
+          "reconstruction": {
+            "type": "object",
+            "required": [
+              "recipe",
+              "version"
+            ],
+            "properties": {
+              "recipe": {
+                "type": "string",
+                "minLength": 1
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "recovery_class": {
+            "const": "APPROXIMATE"
+          }
+        },
+        "required": [
+          "recovery_class"
+        ]
+      },
+      "then": {
+        "required": [
+          "quality"
+        ],
+        "properties": {
+          "quality": {
+            "type": "object",
+            "required": [
+              "metric",
+              "epsilon",
+              "validator"
+            ],
+            "properties": {
+              "metric": {
+                "type": "string",
+                "minLength": 1
+              },
+              "epsilon": {
+                "type": "number",
+                "minimum": 0
+              },
+              "validator": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "recovery_class": {
+            "const": "IRREPLACEABLE"
+          }
+        },
+        "required": [
+          "recovery_class"
+        ]
+      },
+      "then": {
+        "required": [
+          "durability"
+        ],
+        "properties": {
+          "durability": {
+            "type": "object",
+            "required": [
+              "policy"
+            ],
+            "properties": {
+              "policy": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "recovery_class": {
+            "const": "EXTERNAL_EFFECT"
+          }
+        },
+        "required": [
+          "recovery_class"
+        ]
+      },
+      "then": {
+        "required": [
+          "external_effect"
+        ],
+        "properties": {
+          "external_effect": {
+            "type": "object",
+            "required": [
+              "idempotency_key",
+              "target",
+              "operation"
+            ],
+            "properties": {
+              "idempotency_key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "target": {
+                "type": "string",
+                "minLength": 1
+              },
+              "operation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "receipt_state": {
+                "enum": [
+                  "INTENT_RECORDED",
+                  "DISPATCHED",
+                  "OUTCOME_UNKNOWN",
+                  "CONFIRMED",
+                  "COMPENSATED"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ]
 }

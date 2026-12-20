@@ -1,5 +1,5 @@
 import unittest
-from cst.capabilities import ManagerCapabilities, ValidationEvidence, require_capabilities, require_evidence
+from cst.capabilities import ManagerCapabilities, ValidationEvidence, require_capabilities, require_evidence, validate_plan_capabilities
 
 class CapabilityTests(unittest.TestCase):
     def cap(self,**kw):
@@ -18,3 +18,16 @@ class CapabilityTests(unittest.TestCase):
     def test_evidence_missing_dimension_rejected(self):
         e=ValidationEvidence("kv","1","p","s","g","t",True,frozenset({"model"}),(),True,"now")
         with self.assertRaises(ValueError): require_evidence(e,manager_id="kv",api_version="1",plan_id="p",state_id="s",generation="g",tenant="t",dimensions={"model","tokenizer"})
+
+    def test_plan_preflight_fails_before_manager_invocation(self):
+        cap=self.cap()
+        req=[{"manager_id":"kv","artifact_type":"kv","recovery_class":"RESTORABLE","operations":["validate","restore"],"dimensions":["model"]},
+             {"manager_id":"sandbox","artifact_type":"sandbox","recovery_class":"RESTORABLE","operations":["restore"],"dimensions":["kernel"]}]
+        with self.assertRaises(ValueError):
+            validate_plan_capabilities(req,{"kv":cap})
+    def test_plan_preflight_accepts_all_declared_managers(self):
+        kv=self.cap()
+        sandbox=self.cap(manager_id="sandbox",artifact_types=frozenset({"sandbox"}),compatibility_dimensions=frozenset({"kernel"}))
+        req=[{"manager_id":"kv","artifact_type":"kv","recovery_class":"RESTORABLE","operations":["restore"],"dimensions":["model"]},
+             {"manager_id":"sandbox","artifact_type":"sandbox","recovery_class":"RESTORABLE","operations":["restore"],"dimensions":["kernel"]}]
+        self.assertTrue(validate_plan_capabilities(req,{"kv":kv,"sandbox":sandbox}))

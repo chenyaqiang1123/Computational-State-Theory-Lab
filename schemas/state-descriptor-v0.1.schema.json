@@ -48,8 +48,7 @@
         "RECOMPUTABLE",
         "RESTORABLE",
         "APPROXIMATE",
-        "IRREPLACEABLE",
-        "EXTERNAL_EFFECT"
+        "IRREPLACEABLE"
       ]
     },
     "created_at": {
@@ -155,8 +154,26 @@
     "durability": {
       "type": "object"
     },
-    "external_effect": {
-      "type": "object"
+    "effect_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operation_id",
+          "ledger_ref"
+        ],
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ledger_ref": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
     }
   },
   "allOf": [
@@ -264,57 +281,6 @@
               "policy": {
                 "type": "string",
                 "minLength": 1
-              }
-            },
-            "additionalProperties": false
-          }
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "recovery_class": {
-            "const": "EXTERNAL_EFFECT"
-          }
-        },
-        "required": [
-          "recovery_class"
-        ]
-      },
-      "then": {
-        "required": [
-          "external_effect"
-        ],
-        "properties": {
-          "external_effect": {
-            "type": "object",
-            "required": [
-              "idempotency_key",
-              "target",
-              "operation"
-            ],
-            "properties": {
-              "idempotency_key": {
-                "type": "string",
-                "minLength": 1
-              },
-              "target": {
-                "type": "string",
-                "minLength": 1
-              },
-              "operation": {
-                "type": "string",
-                "minLength": 1
-              },
-              "receipt_state": {
-                "enum": [
-                  "INTENT_RECORDED",
-                  "DISPATCHED",
-                  "OUTCOME_UNKNOWN",
-                  "CONFIRMED",
-                  "COMPENSATED"
-                ]
               }
             },
             "additionalProperties": false

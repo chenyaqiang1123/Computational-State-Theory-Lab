@@ -73,6 +73,8 @@ EXP-003 的 1 MiB 不易压缩数据，压缩后为 **1,048,902 字节**，比�
 
 ## 研究与下一轮
 
+[EXP-018B 与 EXP-019B 独立复验](experiments/exp018b_019b/README.md) 回放 Gemini 和 Qwen 的 1,000 份公开轨迹。32 KiB 的分配规则未通过跨组检验。逐轮保护原查询通过，但与跳过未知轮的简单规则相比，收益有限。另有 CPU 训练检查点实测，44 次全量恢复一致，异步阻塞较短但保存完成更慢。
+
 - [研究定位和先行工作](docs/research-position-v0.3.md)：GDSF、Nectar、Checkmate、DTR、S-LoRA、Mooncake，以及 Arca、AgentSysBench、TensorCast、FlashStates 的关系和证据级别。
 - [当前计划](docs/v1.0-workplan.md) 与 [早期验收计划](docs/roadmap-v0.4.md)：一个真实状态适配器、外部效果故障窗口验证、有界元数据下的策略比较。
 - 语义起点：[RFC-001](rfcs/001-state-semantics.md)、[RFC-002](rfcs/002-state-equivalence.md)、[RFC-003](rfcs/003-dynamic-value.md)。历史 [v0.2 计划](docs/roadmap-v0.2.md) 保留。

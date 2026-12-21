@@ -1,0 +1,69 @@
+{
+  "post_hoc": true,
+  "panels": {
+    "gemini": {
+      "counts": {
+        "known_tail_hits": 217,
+        "known_tail_pairs": 2789,
+        "known_tail_lost": 0,
+        "guarded_hits": 235,
+        "guarded_pairs": 2239,
+        "extra_hits": 18,
+        "missed_hits": 0,
+        "more": 18,
+        "same": 482,
+        "less": 0,
+        "all_known_tail": 0
+      },
+      "same_count_other_questions": {
+        "task": "astropy__astropy-14096",
+        "tail": [
+          39,
+          42,
+          43,
+          44
+        ],
+        "transitions_first": [
+          3,
+          7,
+          10,
+          13
+        ]
+      }
+    },
+    "qwen": {
+      "counts": {
+        "known_tail_hits": 304,
+        "known_tail_pairs": 3457,
+        "known_tail_lost": 0,
+        "guarded_hits": 307,
+        "guarded_pairs": 3032,
+        "extra_hits": 3,
+        "missed_hits": 0,
+        "more": 3,
+        "same": 497,
+        "less": 0,
+        "all_known_tail": 18
+      },
+      "same_count_other_questions": {
+        "task": "astropy__astropy-13579",
+        "tail": [
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "transitions_first": [
+          5,
+          6,
+          7,
+          19,
+          20,
+          21
+        ]
+      }
+    }
+  }
+}

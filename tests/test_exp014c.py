@@ -14,6 +14,7 @@ from experiments.exp014c.crosschecks import (
     compute,
     mimic_config,
     prefix_price_saving,
+    request_mix,
 )
 
 
@@ -121,6 +122,25 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(clocks(3, 5, 1)["submission"], 3)
         self.assertGreater(prefix_price_saving(900, 1100, 0.3, 0.9), 0)
         self.assertLess(prefix_price_saving(900, 1100, 0.3, 0.5), 0)
+
+    def test_one_hit_can_raise_or_lower_input_cost(self):
+        mix = compute()["openai"]["request_mix"]
+        for key, saving in (("hit_1024", -8.0), ("hit_1792", 2.6667)):
+            self.assertEqual(mix[key]["hits_if_complete"], 1)
+            self.assertEqual(mix[key]["input_saving_pct"], [saving, saving])
+        boundary = request_mix((1600, 0, 0, 0))
+        self.assertEqual(boundary["break_even_cached_tokens"], 1600)
+        self.assertEqual(boundary["input_saving_pct"], [0, 0])
+
+    def test_missing_usage_can_reverse_the_decision(self):
+        unknown = request_mix((None, 0, 0, 0))
+        self.assertIsNone(unknown["hits_if_complete"])
+        self.assertEqual(unknown["cached_tokens"], [0, 1792])
+        self.assertEqual(unknown["input_saving_pct"], [-22.2222, 2.6667])
+        self.assertEqual(request_mix((0, 0, 0, 0))["hits_if_complete"], 0)
+        for bad in ((0, 1025, 0, 0), (-1, 0, 0, 0), (0, 0, 0)):
+            with self.assertRaises(ValueError):
+                request_mix(bad)
 
     def test_model_layout(self):
         actual = mimic_config(PATTERN, 262144)

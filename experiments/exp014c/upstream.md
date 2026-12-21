@@ -1,6 +1,31 @@
 # 上游问题的复核材料
 
-以下保留可以独立复核的说明。此页保存技术内容，不能据此判断是否已发帖。引用和跟进时以对应项目的实际问题编号为准。各例子只使用公开数据。
+2026-12-21 核对了八份公开问题单的作者、正文与编号。下表记录提交时的证据范围。最新处理情况以项目链接为准，发帖本身不能作为对方认可结论的证据。
+
+| 项目 | 公开问题单 | 可复核的事实与待确认项 |
+|---|---|---|
+| DeepSeek 3FS | [#507](https://github.com/deepseek-ai/3FS/issues/507) | 112 KiB 分至四个数据片得到 28 KiB。论文的 32 KiB 界限是否计入聚合或对齐，需作者确认。 |
+| MiniMax MFlashKV | [#38](https://github.com/MiniMax-AI/MFlashKV/issues/38) | 请求补充槽位已预留、读取部分失败时的就绪判定和重试示例。未在设备上注入故障。 |
+| Kimi Mooncake | [#6687](https://github.com/kvcache-ai/Mooncake/issues/6687) | 请求明确相同时间戳的可见顺序和不足整块的尾部处理，影响[轨迹回放](README.md)。 |
+| Qwen Code | [#21647](https://github.com/QwenLM/qwen-code/issues/21647) | [自动分诊](https://github.com/QwenLM/qwen-code/issues/21647#issuecomment-7889896010)确认诊断日志把缺失值显示为零。[候选补丁与测试](observation.md)保留在本项目。 |
+| 小米 MiMo | [#30](https://github.com/XiaomiMiMo/MiMo-V2-Flash/issues/30) | 配置有 9 个全局层，结构简图推算为 8 个。需确认首层例外。 |
+| Google Gemini | [#1691](https://github.com/google-gemini/cookbook/issues/1691) | 示例总量已包含缓存输入，建议更正相反的说明。 |
+| OpenAI Cookbook | [#3557](https://github.com/openai/openai-cookbook/issues/3557) | 请求区分用量字段，写明命中率分母与折扣。下文复算了社区给出的反例。 |
+| Anthropic Claude | [#1061](https://github.com/anthropics/claude-cookbooks/issues/1061) | 示例计时排除了提交后的预热等待，建议同时报告调用与端到端耗时。 |
+| 智谱 GLM | 未发帖 | [索引复用证据](evidence.md)来自不同模型与实验条件。未发现可独立定位的问题。 |
+
+## 相同的请求命中率，为什么成本方向相反
+
+[社区在 OpenAI #3557 的回复](https://github.com/openai/openai-cookbook/issues/3557#issuecomment-7896985317)给出两组合成请求。我们以四次 900 词元的无缓存输入为基线，成本为 3,600 个原价词元。改写后四次输入为 1,792、1,024、896、688，合计 4,400。若缓存输入半价，命中 H 个词元的成本为 4,400 − 0.5H。**要抵消新增的 800 个词元，必须命中 1,600 个词元，超过这一数值才省钱。**
+
+| 唯一命中的请求 | 请求命中率 | 命中词元占比 | 按原价折算的输入词元 | 相对基线的成本变化 |
+|---|---:|---:|---:|---:|
+| 1,024 个词元全部命中 | 25% | 23.27% | 3,888 | +8.00% |
+| 1,792 个词元全部命中 | 25% | 40.73% | 3,504 | −2.67% |
+
+进一步用 [Qwen 的缺失观测问题](observation.md)做敏感性检验。若最长请求的缓存量缺失，其余三次均明确为零，命中量范围为 0 至 1,792。节省率落在 −22.22% 至 +2.67%，跨过盈亏平衡点。把缺失静默补零会把最坏情况当成确定结果。此时应报告区间并补齐观测。
+
+该计算只检验合成输入成本，没有使用生产账单，也未计入输出、写入、存储和延迟。复算命令为 `python -m experiments.exp014c.crosschecks`，查看 [结果](results/crosschecks.json) 中的 `openai.request_mix`。下列五份保留本次新增问题的技术说明，实际帖文按各项目的表单组织。
 
 ## deepseek-ai/3FS
 

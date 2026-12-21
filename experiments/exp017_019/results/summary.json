@@ -414,6 +414,7 @@
       },
       "archive": {
         "4/tail": {
+          "wrong": 0,
           "mismatches": 0,
           "unknown_input": 530,
           "single": 9242,
@@ -424,6 +425,7 @@
           "changes_ok": 78
         },
         "4/ends": {
+          "wrong": 0,
           "mismatches": 0,
           "unknown_input": 530,
           "single": 9242,
@@ -434,6 +436,7 @@
           "changes_ok": 21
         },
         "4/reservoir": {
+          "wrong": 0,
           "mismatches": 0,
           "unknown_input": 530,
           "single": 9242,
@@ -444,6 +447,7 @@
           "changes_ok": 31
         },
         "4/nonzero": {
+          "wrong": 0,
           "mismatches": 0,
           "unknown_input": 530,
           "single": 9242,
@@ -454,6 +458,7 @@
           "changes_ok": 26
         },
         "4/transition": {
+          "wrong": 0,
           "mismatches": 0,
           "unknown_input": 530,
           "single": 9242,
@@ -464,6 +469,7 @@
           "changes_ok": 374
         },
         "8/tail": {
+          "wrong": 0,
           "mismatches": 0,
           "unknown_input": 530,
           "single": 9242,
@@ -474,6 +480,7 @@
           "changes_ok": 245
         },
         "8/ends": {
+          "wrong": 0,
           "mismatches": 0,
           "unknown_input": 530,
           "single": 9242,
@@ -484,6 +491,7 @@
           "changes_ok": 128
         },
         "8/reservoir": {
+          "wrong": 0,
           "mismatches": 0,
           "unknown_input": 530,
           "single": 9242,
@@ -494,6 +502,7 @@
           "changes_ok": 88
         },
         "8/nonzero": {
+          "wrong": 0,
           "mismatches": 0,
           "unknown_input": 530,
           "single": 9242,
@@ -504,6 +513,7 @@
           "changes_ok": 133
         },
         "8/transition": {
+          "wrong": 0,
           "mismatches": 0,
           "unknown_input": 530,
           "single": 9242,
@@ -514,6 +524,7 @@
           "changes_ok": 525
         },
         "32/tail": {
+          "wrong": 0,
           "mismatches": 0,
           "unknown_input": 530,
           "single": 9242,
@@ -524,6 +535,7 @@
           "changes_ok": 766
         },
         "32/ends": {
+          "wrong": 0,
           "mismatches": 0,
           "unknown_input": 530,
           "single": 9242,
@@ -534,6 +546,7 @@
           "changes_ok": 640
         },
         "32/reservoir": {
+          "wrong": 0,
           "mismatches": 0,
           "unknown_input": 530,
           "single": 9242,
@@ -544,6 +557,7 @@
           "changes_ok": 543
         },
         "32/nonzero": {
+          "wrong": 0,
           "mismatches": 0,
           "unknown_input": 530,
           "single": 9242,
@@ -554,6 +568,7 @@
           "changes_ok": 597
         },
         "32/transition": {
+          "wrong": 0,
           "mismatches": 0,
           "unknown_input": 530,
           "single": 9242,
@@ -979,6 +994,7 @@
       },
       "archive": {
         "4/tail": {
+          "wrong": 0,
           "mismatches": 0,
           "unknown_input": 510,
           "single": 18076,
@@ -989,6 +1005,7 @@
           "changes_ok": 66
         },
         "4/ends": {
+          "wrong": 0,
           "mismatches": 0,
           "unknown_input": 510,
           "single": 18076,
@@ -999,6 +1016,7 @@
           "changes_ok": 0
         },
         "4/reservoir": {
+          "wrong": 0,
           "mismatches": 0,
           "unknown_input": 510,
           "single": 18076,
@@ -1009,6 +1027,7 @@
           "changes_ok": 12
         },
         "4/nonzero": {
+          "wrong": 0,
           "mismatches": 0,
           "unknown_input": 510,
           "single": 18076,
@@ -1019,6 +1038,7 @@
           "changes_ok": 9
         },
         "4/transition": {
+          "wrong": 0,
           "mismatches": 0,
           "unknown_input": 510,
           "single": 18076,
@@ -1029,6 +1049,7 @@
           "changes_ok": 652
         },
         "8/tail": {
+          "wrong": 0,
           "mismatches": 0,
           "unknown_input": 510,
           "single": 18076,
@@ -1039,6 +1060,7 @@
           "changes_ok": 245
         },
         "8/ends": {
+          "wrong": 0,
           "mismatches": 0,
           "unknown_input": 510,
           "single": 18076,
@@ -1049,6 +1071,7 @@
           "changes_ok": 71
         },
         "8/reservoir": {
+          "wrong": 0,
           "mismatches": 0,
           "unknown_input": 510,
           "single": 18076,
@@ -1059,6 +1082,7 @@
           "changes_ok": 51
         },
         "8/nonzero": {
+          "wrong": 0,
           "mismatches": 0,
           "unknown_input": 510,
           "single": 18076,
@@ -1069,6 +1093,7 @@
           "changes_ok": 122
         },
         "8/transition": {
+          "wrong": 0,
           "mismatches": 0,
           "unknown_input": 510,
           "single": 18076,
@@ -1079,6 +1104,7 @@
           "changes_ok": 927
         },
         "32/tail": {
+          "wrong": 0,
           "mismatches": 0,
           "unknown_input": 510,
           "single": 18076,
@@ -1089,6 +1115,7 @@
           "changes_ok": 875
         },
         "32/ends": {
+          "wrong": 0,
           "mismatches": 0,
           "unknown_input": 510,
           "single": 18076,
@@ -1099,6 +1126,7 @@
           "changes_ok": 790
         },
         "32/reservoir": {
+          "wrong": 0,
           "mismatches": 0,
           "unknown_input": 510,
           "single": 18076,
@@ -1109,6 +1137,7 @@
           "changes_ok": 634
         },
         "32/nonzero": {
+          "wrong": 0,
           "mismatches": 0,
           "unknown_input": 510,
           "single": 18076,
@@ -1119,6 +1148,7 @@
           "changes_ok": 842
         },
         "32/transition": {
+          "wrong": 0,
           "mismatches": 0,
           "unknown_input": 510,
           "single": 18076,

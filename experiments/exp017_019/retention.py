@@ -123,7 +123,7 @@ def audit(session, store):
     # Reference values are used only by this offline scorer, never for admission.
     known = set()
     answered = set()
-    row = Counter()
+    row = Counter(wrong=0)
     codes = [t.status for t in session.turns]
     for i, t in enumerate(session.turns):
         state, code = verify(store.get(i), session.digest, i, t.start, t.end)

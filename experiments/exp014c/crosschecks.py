@@ -12,6 +12,35 @@ def prefix_price_saving(base, expanded, share, discount):
     return round(100 * (1 - expanded * (1 - share * discount) / base), 4)
 
 
+def request_mix(cached):
+    """Four synthetic requests from OpenAI Cookbook #3557, at half price.
+
+    A missing count permits any cached prefix from zero to the request length.
+    Bounds are input-only savings relative to four uncached 900-token prompts.
+    """
+    lengths = (1792, 1024, 896, 688)
+    base, expanded = 4 * 900, sum(lengths)
+    pairs = list(zip(lengths, cached, strict=True))
+    if any(
+        h is not None and (type(h) is not int or not 0 <= h <= n)
+        for n, h in pairs
+    ):
+        raise ValueError("invalid cached token count")
+    lower = sum(h for _, h in pairs if h is not None)
+    upper = lower + sum(n for n, h in pairs if h is None)
+    return {
+        "break_even_cached_tokens": 2 * (expanded - base),
+        "hits_if_complete": (
+            sum(h > 0 for _, h in pairs) if lower == upper else None
+        ),
+        "cached_tokens": [lower, upper],
+        "input_saving_pct": [
+            prefix_price_saving(base, expanded, h / expanded, 0.5)
+            for h in (lower, upper)
+        ],
+    }
+
+
 def mimic_config(pattern, context):
     """Logical KV elements in a single sequence, assuming a bounded SWA ring."""
     global_layers = [i for i, value in enumerate(pattern) if value == "0"]
@@ -94,6 +123,11 @@ def compute():
             ),
             "synthetic_clock_example_s": clocks(3, 5, 1),
         },
+    }
+    measured["openai"]["request_mix"] = {
+        "hit_1024": request_mix((0, 1024, 0, 0)),
+        "hit_1792": request_mix((1792, 0, 0, 0)),
+        "unknown_longest": request_mix((None, 0, 0, 0)),
     }
     for name in ("conversation", "toolagent"):
         d = summaries[name]["visibility"]

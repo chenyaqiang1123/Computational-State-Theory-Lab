@@ -4,6 +4,8 @@
 
 [跨九家项目的证据和计算](evidence.md) · [预先记录的协议](protocol.md) · [执行前提交](https://github.com/chenyaqiang1123/Computational-State-Theory-Lab/commit/aab2f2debc6a52d0d4026dacc3df22a1a2e5e499) · [回放程序](__main__.py) · [汇总数据](results/summary.json) · [逐情景记录](results/pairs.json) · [回归测试](../../tests/test_exp014c.py)
 
+[八份上游问题与成本反例 · 同样命中四分之一的请求，输入成本一升一降](upstream.md)
+
 [后续验证 · Qwen Code 缺失观测、命中率范围与四种输入的候选修复](observation.md)
 
 ## 1　为什么增加一个条件

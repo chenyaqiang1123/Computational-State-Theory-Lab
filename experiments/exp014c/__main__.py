@@ -34,7 +34,7 @@ def synthetic(root):
     return batches
 
 
-def decide(events, arm, model):
+def decide(events, arm, model, *, gate_price=PRICE):
     ticks = {}
     if arm in ("freq8", "cst"):
         run_arm(events, arm, LIMIT, model, repair_ticks=ticks)
@@ -56,7 +56,7 @@ def decide(events, arm, model):
                 ok = e.key in previous and tick - previous[e.key] <= 8
             else:
                 score = model.get(e.bucket(), 0)
-                ok = score > PRICE and (e.frequency >= 8 or e.exposures >= 2)
+                ok = score > gate_price and (e.frequency >= 8 or e.exposures >= 2)
             previous[e.key] = tick
             if ok:
                 choices.append((e.key, score))

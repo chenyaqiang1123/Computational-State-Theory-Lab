@@ -71,7 +71,7 @@ def run_arm(events, policy, budget, model, seed=0, *, repair_ticks=None):
     return extra, len(repaired)
 
 
-def offline_cost(events, budget):
+def offline_cost(events, budget, *, price=PRICE):
     """Clairvoyant minimum under the same write cap, strictly after first read."""
     after = Counter()
     seen = set()
@@ -81,7 +81,7 @@ def offline_cost(events, budget):
             after[e.key] += len(e.requests)
         seen.add(e.key)
         reads += len(e.requests)
-    savings = sorted((n - PRICE for n in after.values() if n > PRICE), reverse=True)
+    savings = sorted((n - price for n in after.values() if n > price), reverse=True)
     return reads - sum(savings[:budget])
 
 

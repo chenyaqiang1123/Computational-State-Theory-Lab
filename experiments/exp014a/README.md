@@ -79,7 +79,11 @@
 | V4-Pro | 630 | 10 + 2 | 63 | 756 | 40% |
 | V4.1-Flash | 112 | 4 + 2 | **28** | 168 | 25% |
 
-若一个 112 KiB 逻辑块对应一个编码对象，28 KiB 与原文所述单片大于 32 KiB 对不上。需核对实际编码输入长度、聚合与填充、部署版本和设备 I/O 粒度。[DeepInfer 问答](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/doc/inference_deployment_qa.md#L107-L115) 另有一般性的 10+2 说明，本表按 3FS 论文区分具体模型。该疑点不证明实现错误。不同冗余方案的故障模型也未必等价。
+**上游澄清（2026-12-21）**　[3FS 协作者 SF-Zhou 在 #507 的回复](https://github.com/deepseek-ai/3FS/issues/507#issuecomment-7898857581)确认，V4.1-Flash 的实际块略大于 112 KiB。编码前不聚合。单片逻辑载荷略大于 28 KiB，直接读写时按 4 KiB 对齐到 32 KiB。协作者表示会澄清论文第 6.2 节的措辞。上表保留原始名义复算，**168 KiB 和 25% 不能当作物理用量和实测节省**。
+
+对一个 4+2 编码对象，设输入为整数 L 字节，单片逻辑长度为 ⌈L/4⌉，分配长度为 4,096 × ⌈⌈L/4⌉ / 4,096⌉。若 L 恰为 112 KiB，28 KiB 已对齐。若只多一个字节，六片合计分配从 168 KiB 跳到 192 KiB。加一字节只用于验证边界，实际超出的字节数尚未披露。192 KiB 是六个分片的合计分配，不代表每次读都传输六片，也不能推导整个设备的写放大。对齐规则见[复算程序](../exp014c/crosschecks.py)和[边界测试](../../tests/test_exp014c.py)。
+
+[DeepInfer 问答](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/doc/inference_deployment_qa.md#L107-L115) 另有一般性的 10+2 说明，本表按 3FS 论文区分具体模型。不同冗余方案的故障模型也未必等价。
 
 ## 5　对 CST 的修订建议
 

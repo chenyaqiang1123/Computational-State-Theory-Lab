@@ -4,14 +4,14 @@
 
 | 项目 | 公开问题单 | 可复核的事实与待确认项 |
 |---|---|---|
-| DeepSeek 3FS | [#507](https://github.com/deepseek-ai/3FS/issues/507) | 112 KiB 分至四个数据片得到 28 KiB。论文的 32 KiB 界限是否计入聚合或对齐，需作者确认。 |
+| DeepSeek 3FS | [#507](https://github.com/deepseek-ai/3FS/issues/507) | [项目协作者确认](https://github.com/deepseek-ai/3FS/issues/507#issuecomment-7898857581)实际块略大于 112 KiB，无聚合。逻辑片略大于 28 KiB，直接读写对齐后为 32 KiB。[边界复算](../exp014a/README.md)。 |
 | MiniMax MFlashKV | [#38](https://github.com/MiniMax-AI/MFlashKV/issues/38) | 请求补充槽位已预留、读取部分失败时的就绪判定和重试示例。未在设备上注入故障。 |
 | Kimi Mooncake | [#6687](https://github.com/kvcache-ai/Mooncake/issues/6687) | 请求明确相同时间戳的可见顺序和不足整块的尾部处理，影响[轨迹回放](README.md)。 |
 | Qwen Code | [#21647](https://github.com/QwenLM/qwen-code/issues/21647) | [自动分诊](https://github.com/QwenLM/qwen-code/issues/21647#issuecomment-7889896010)确认诊断日志把缺失值显示为零。[候选补丁与测试](observation.md)保留在本项目。 |
 | 小米 MiMo | [#30](https://github.com/XiaomiMiMo/MiMo-V2-Flash/issues/30) | 配置有 9 个全局层，结构简图推算为 8 个。需确认首层例外。 |
 | Google Gemini | [#1691](https://github.com/google-gemini/cookbook/issues/1691) | 示例总量已包含缓存输入，建议更正相反的说明。 |
 | OpenAI Cookbook | [#3557](https://github.com/openai/openai-cookbook/issues/3557) | 请求区分用量字段，写明命中率分母与折扣。下文复算了社区给出的反例。 |
-| Anthropic Claude | [#1061](https://github.com/anthropics/claude-cookbooks/issues/1061) | 示例计时排除了提交后的预热等待，建议同时报告调用与端到端耗时。 |
+| Anthropic Claude | [#1061](https://github.com/anthropics/claude-cookbooks/issues/1061) | [社区 PR #1062](https://github.com/anthropics/claude-cookbooks/pull/1062)分开计时，核对时尚未合入。原示例已用当前时间区分前缀，撤回预热串用的推测。 |
 | 智谱 GLM | 未发帖 | [索引复用证据](evidence.md)来自不同模型与实验条件。未发现可独立定位的问题。 |
 
 ## 相同的请求命中率，为什么成本方向相反
@@ -112,12 +112,12 @@ This can be checked directly against the committed notebook output without makin
 
 ### Bug Description
 
-In the speculative demo, the user submits a question, the coroutine waits for `cache_task`, and only then starts the timer. The displayed 20.87 s vs 1.94 s comparison measures the foreground API call. It omits any wait after submission that the user actually experiences. The baseline also runs first with the same SQLite prefix, so it may already have primed the speculative run.
+In the speculative demo, the user submits a question, the coroutine waits for `cache_task`, and only then starts the timer. The displayed 20.87 s vs 1.94 s comparison measures the foreground API call. It omits any wait after submission that the user actually experiences. Correction after [the follow-up](https://github.com/anthropics/claude-cookbooks/issues/1061#issuecomment-7898936084). Each demo embeds a timestamp before the SQLite source. The prefixes normally differ. The measurement issue is independent of prefix reuse.
 
 ### Steps to Reproduce
 
 1. Inspect the order of the submission message, `await cache_task`, and `start_time` in the speculative function.
 2. In a local timing test, replace the warm-up with a 5 s sleep, keep the 3 s typing delay and simulate a 1 s foreground response. The current timing reports about 1 s, whereas submit-to-first-text is about 3 s.
-3. Record a monotonic timestamp immediately at submission in both demos. Keep another just before the foreground call. Report both durations and the residual warm-up wait. Use separate cold prefixes of comparable lengths or show the warm-up request's cache creation/read counters to distinguish pre-existing hits.
+3. Record a monotonic timestamp immediately at submission in both demos. Keep another just before the foreground call. Report both durations and the residual warm-up wait. Show the warm-up request's cache creation/read counters to distinguish pre-existing hits.
 
 The saved 90.7% API-call improvement is arithmetically consistent. The residual wait cannot be recovered from the saved output. This report concerns the measurement boundary, independent of the SDK version.

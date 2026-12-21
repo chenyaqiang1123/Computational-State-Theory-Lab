@@ -8,7 +8,21 @@
     ],
     "stored_window_B": 1415040,
     "bounded_over_exact_decoder_replay_positions": 0.05,
-    "v41_nominal_fragment_KiB": 28.0
+    "v41_nominal_fragment_KiB": 28.0,
+    "v41_alignment_boundary_examples_not_measured": [
+      {
+        "logical_B": 114688,
+        "fragment_B": 28672,
+        "chunk_B": 28672,
+        "six_chunks_B": 172032
+      },
+      {
+        "logical_B": 114689,
+        "fragment_B": 28673,
+        "chunk_B": 32768,
+        "six_chunks_B": 196608
+      }
+    ]
   },
   "minimax": {
     "worst_layer_miss_drop_pct": 27.703,

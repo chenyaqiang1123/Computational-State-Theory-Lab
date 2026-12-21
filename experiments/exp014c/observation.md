@@ -53,7 +53,7 @@ node experiments/exp014c/check-qwen.mjs "$work"
 
 ### 复现步骤
 
-本轮采用 Linux x86-64、Node.js 24.24.0、pnpm 11.24.0、TypeScript 7.0.2 和 Vitest 3.2.7。以下命令从本项目根目录执行，只修改新建的临时检出。安装时限定工作区并跳过自动脚本，单独执行补丁和依赖构建。单次清理后全量构建遇到内存限制，进程以 137 退出。两个对照阶段先生成构建产物，单独运行核心包类型检查。修补后的类型检查和两个修改文件的 Prettier 格式检查均通过。
+本轮采用 Linux x86-64、Node.js 24.24.0、pnpm 11.24.0、TypeScript 7.0.2 和 Vitest 3.2.7。以下命令从本项目根目录执行，只修改新建的临时检出。安装时限定工作区并跳过自动脚本，单独执行补丁和依赖构建。单次清理后全量构建遇到内存限制，进程以 137 退出。两个对照阶段先生成构建产物，单独运行核心包类型检查。修补后的类型检查和两个修改文件的 Prettier 格式检查均通过。分步增量构建在常规类型检查开启时也完成，构建后复跑同一批 311 项，全部通过。
 
 ```bash
 set -eu
@@ -102,4 +102,7 @@ assert before == after and not remaining
 PY
 (cd packages/core && npm run typecheck)
 node_modules/.bin/prettier --check packages/core/src/services/chatCompressionService.ts packages/core/src/services/chatCompressionService.test.ts
+export GOMEMLIMIT=3200MiB
+(cd packages/core && ../../node_modules/.bin/tsc --build --noCheck && ../../node_modules/.bin/tsc --build && node ../../scripts/copy_files.js)
+run_pair
 ```

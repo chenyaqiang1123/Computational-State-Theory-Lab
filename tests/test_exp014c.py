@@ -12,6 +12,7 @@ from experiments.exp014c.crosschecks import (
     ROOT,
     clocks,
     compute,
+    flash_chunk,
     mimic_config,
     prefix_price_saving,
     request_mix,
@@ -141,6 +142,21 @@ class EvidenceTests(unittest.TestCase):
         for bad in ((0, 1025, 0, 0), (-1, 0, 0, 0), (0, 0, 0)):
             with self.assertRaises(ValueError):
                 request_mix(bad)
+
+    def test_3fs_4_plus_2_alignment_boundary(self):
+        kib = 1024
+        exact = flash_chunk(112 * kib)
+        self.assertEqual(exact["chunk_B"], 28 * kib)
+        self.assertEqual(exact["six_chunks_B"], 168 * kib)
+        above = flash_chunk(112 * kib + 1)
+        self.assertEqual(above["fragment_B"], 28 * kib + 1)
+        self.assertEqual(above["chunk_B"], 32 * kib)
+        self.assertEqual(above["six_chunks_B"], 192 * kib)
+        self.assertEqual(flash_chunk(128 * kib)["chunk_B"], 32 * kib)
+        self.assertEqual(flash_chunk(128 * kib + 1)["chunk_B"], 36 * kib)
+        for bad in (0, -1, 1.5, True):
+            with self.assertRaises(ValueError):
+                flash_chunk(bad)
 
     def test_model_layout(self):
         actual = mimic_config(PATTERN, 262144)

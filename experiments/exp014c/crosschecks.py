@@ -41,6 +41,20 @@ def request_mix(cached):
     }
 
 
+def flash_chunk(logical_bytes):
+    """3FS #507. One 4+2 EC object, 4 KiB direct I/O per-fragment alignment."""
+    if type(logical_bytes) is not int or logical_bytes <= 0:
+        raise ValueError("expected positive integer bytes")
+    fragment = (logical_bytes + 3) // 4
+    chunk = (fragment + 4095) // 4096 * 4096
+    return {
+        "logical_B": logical_bytes,
+        "fragment_B": fragment,
+        "chunk_B": chunk,
+        "six_chunks_B": 6 * chunk,
+    }
+
+
 def mimic_config(pattern, context):
     """Logical KV elements in a single sequence, assuming a bounded SWA ring."""
     global_layers = [i for i, value in enumerate(pattern) if value == "0"]
@@ -72,6 +86,9 @@ def compute():
             "stored_window_B": 20 * 134 * 528,
             "bounded_over_exact_decoder_replay_positions": 128 / 2560,
             "v41_nominal_fragment_KiB": nominal["V4.1-Flash"]["fragment_KiB"],
+            "v41_alignment_boundary_examples_not_measured": [
+                flash_chunk(112 * 1024 + delta) for delta in (0, 1)
+            ],
         },
         "minimax": {
             "worst_layer_miss_drop_pct": round(

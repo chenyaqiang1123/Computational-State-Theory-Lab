@@ -6,6 +6,8 @@
 
 ## 最新实验发现
 
+[DeepSeek 3FS #507 回复](https://github.com/deepseek-ai/3FS/issues/507#issuecomment-7898857581)确认 V4.1-Flash 的单片逻辑载荷略大于 28 KiB，按 4 KiB 对齐后占 32 KiB。六片合计分配 192 KiB。见[名义值与物理分配的差异](experiments/exp014a/README.md)及[上游问题跟进](experiments/exp014c/upstream.md)。
+
 [EXP-014D · 百炼四种负载的修复检验](experiments/exp014d/README.md) 用 267,520 次测试请求模拟可解码块的读写取舍。逐窗更新在三类负载上优于固定等待，但对比相邻命中间隔不超过 8 批就修的规则，仅在代码生成上低 1.85%。两项跨负载检验均未通过。[Qwen Code 诊断缺陷验证](experiments/exp014c/observation.md) 给出了修补前后的服务测试结果。
 
 [EXP-014C · 等待与修复](experiments/exp014c/README.md) 的对话回归样本中，修后未再读次数从 349 降至 58，额外成本下降 4.97%。合成留出集没能区分新旧策略，未通过推广判据。[九家项目的证据核验](experiments/exp014c/evidence.md) 区分就绪、复用、计费和实际等待时间。

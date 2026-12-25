@@ -1,0 +1,1069 @@
+{
+  "python": "3.12.16",
+  "arch": "x86_64",
+  "kernel": "6.18.64",
+  "fs": "ext4",
+  "faults": {
+    "corrupt": true,
+    "interrupt": true,
+    "damaged_load": true
+  },
+  "rows": [
+    {
+      "width": 16384,
+      "seed": 1800,
+      "plain_ns": 663899,
+      "ablation": {
+        "momentum": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "cursor": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "rng": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "weights_only": {
+          "loss_equal": false,
+          "state_equal": false
+        }
+      },
+      "snapshot_bytes": 268931,
+      "snapshot_sha256": "ec92b07c8d33c90a75744035f18da68539a07767957fa432039c35ff0a1da090",
+      "loss_sha256": "2f7522583e2be178c3915c433cbb395dbac8d690dedeadbc4b65d42d13486e08",
+      "state_sha256": "7c0f53ea0a68c540e16934f759387bc3c136de9871ef358291dfc29736358939",
+      "first": "sync",
+      "sync": {
+        "stall_ns": 9050372,
+        "save_ns": 9022662,
+        "load_ns": 2049083,
+        "both_ns": 11142165,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      },
+      "async": {
+        "stall_ns": 115041,
+        "save_ns": 9864529,
+        "load_ns": 661496,
+        "both_ns": 10500343,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      }
+    },
+    {
+      "width": 16384,
+      "seed": 1801,
+      "plain_ns": 1210994,
+      "ablation": {
+        "momentum": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "cursor": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "rng": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "weights_only": {
+          "loss_equal": false,
+          "state_equal": false
+        }
+      },
+      "snapshot_bytes": 268940,
+      "snapshot_sha256": "425d23e69e5402d49edea59b8e5c9027e8f92b25b53e8aa56b255ee611bfaef7",
+      "loss_sha256": "f5717cacfab741fa097aacbac1db0572af821692c31c79104a8a8f66f28a4e5c",
+      "state_sha256": "8493bcb9549379f720d6af572c479a0d214633a814ea2c9783b670f6b8a63fcb",
+      "first": "async",
+      "async": {
+        "stall_ns": 156975,
+        "save_ns": 16265112,
+        "load_ns": 1026273,
+        "both_ns": 16819298,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      },
+      "sync": {
+        "stall_ns": 8276412,
+        "save_ns": 8268816,
+        "load_ns": 671788,
+        "both_ns": 11210728,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      }
+    },
+    {
+      "width": 16384,
+      "seed": 1802,
+      "plain_ns": 1351161,
+      "ablation": {
+        "momentum": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "cursor": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "rng": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "weights_only": {
+          "loss_equal": false,
+          "state_equal": false
+        }
+      },
+      "snapshot_bytes": 268928,
+      "snapshot_sha256": "35ab978d034dd62ffeaff3660deb7f578fd3f3fe8fbc30d5649b3cc6b76bfdd4",
+      "loss_sha256": "7796536ede756803e192dc45452bd9883fdfd3a96058d33ca42a958c1aaf8580",
+      "state_sha256": "8bb2e0cf3b447d551128a2ccc57ff48b86c748465fe61b069f09704e10787145",
+      "first": "sync",
+      "sync": {
+        "stall_ns": 5549384,
+        "save_ns": 5505455,
+        "load_ns": 743127,
+        "both_ns": 8058819,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      },
+      "async": {
+        "stall_ns": 113086,
+        "save_ns": 5386219,
+        "load_ns": 746135,
+        "both_ns": 5485238,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      }
+    },
+    {
+      "width": 16384,
+      "seed": 1803,
+      "plain_ns": 1411645,
+      "ablation": {
+        "momentum": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "cursor": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "rng": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "weights_only": {
+          "loss_equal": false,
+          "state_equal": false
+        }
+      },
+      "snapshot_bytes": 268945,
+      "snapshot_sha256": "81ce8e46a7dda025cc76d2a89347e92f87d22160ff9a812729c58d3f09180790",
+      "loss_sha256": "1698fb6e60c021bcfc5bbc3d8bb4e3529fe4f7bbb314a77a06c3d65fa6b7a149",
+      "state_sha256": "d6342c7f5daf207f974f37ef20995b9a5e7439a36707b6155b0a873fa89a1a81",
+      "first": "async",
+      "async": {
+        "stall_ns": 356213,
+        "save_ns": 12113136,
+        "load_ns": 915489,
+        "both_ns": 12222590,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      },
+      "sync": {
+        "stall_ns": 3942173,
+        "save_ns": 3936026,
+        "load_ns": 687436,
+        "both_ns": 4722383,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      }
+    },
+    {
+      "width": 16384,
+      "seed": 1804,
+      "plain_ns": 658099,
+      "ablation": {
+        "momentum": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "cursor": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "rng": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "weights_only": {
+          "loss_equal": false,
+          "state_equal": false
+        }
+      },
+      "snapshot_bytes": 268933,
+      "snapshot_sha256": "ec399259fc6480f9415be069ece30345e9cc6e126657cb6738ebec7ddf46b3c1",
+      "loss_sha256": "5f9e3cccf2b52db54abcb936b54b468eb993c31ef335ea3537e7c203b4f282c2",
+      "state_sha256": "a4985c0ed5036712849e953f11b40a965ad3a163be7a1c2085d69651e264be14",
+      "first": "sync",
+      "sync": {
+        "stall_ns": 4925494,
+        "save_ns": 4899841,
+        "load_ns": 882269,
+        "both_ns": 5734469,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      },
+      "async": {
+        "stall_ns": 111970,
+        "save_ns": 4133160,
+        "load_ns": 598136,
+        "both_ns": 4213240,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      }
+    },
+    {
+      "width": 16384,
+      "seed": 1805,
+      "plain_ns": 1363835,
+      "ablation": {
+        "momentum": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "cursor": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "rng": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "weights_only": {
+          "loss_equal": false,
+          "state_equal": false
+        }
+      },
+      "snapshot_bytes": 268927,
+      "snapshot_sha256": "5fd9dc2d4b93b5d60038cb7af04dcf6a9ffaf10511ed7428603b10a06979be85",
+      "loss_sha256": "adfd4efdc3ab048975c35f04b0fe820edf065afac3a96d274d110e5e85509c6d",
+      "state_sha256": "fb9620364cdd05699f45097116dac2bbf3b0c9fd3f7c28a83e660661c8726c9c",
+      "first": "async",
+      "async": {
+        "stall_ns": 181258,
+        "save_ns": 6305702,
+        "load_ns": 881179,
+        "both_ns": 6433157,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      },
+      "sync": {
+        "stall_ns": 3099223,
+        "save_ns": 3093974,
+        "load_ns": 573988,
+        "both_ns": 3817572,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      }
+    },
+    {
+      "width": 16384,
+      "seed": 1806,
+      "plain_ns": 784598,
+      "ablation": {
+        "momentum": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "cursor": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "rng": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "weights_only": {
+          "loss_equal": false,
+          "state_equal": false
+        }
+      },
+      "snapshot_bytes": 268928,
+      "snapshot_sha256": "5d7442c8db8ebb8592d2c3e9e4374e91a2b31cc76129366538944253c5b426d5",
+      "loss_sha256": "9e100a0966167831682b312cdf43d83413437005d8c317745062b3c3d81b4d84",
+      "state_sha256": "8c0daf00f74c8d5543a1efd2ac5cbc55519b45028ada0633298113c6013c9770",
+      "first": "sync",
+      "sync": {
+        "stall_ns": 3968691,
+        "save_ns": 3940435,
+        "load_ns": 726372,
+        "both_ns": 4644687,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      },
+      "async": {
+        "stall_ns": 109273,
+        "save_ns": 7815284,
+        "load_ns": 1139585,
+        "both_ns": 7913757,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      }
+    },
+    {
+      "width": 16384,
+      "seed": 1807,
+      "plain_ns": 4479447,
+      "ablation": {
+        "momentum": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "cursor": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "rng": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "weights_only": {
+          "loss_equal": false,
+          "state_equal": false
+        }
+      },
+      "snapshot_bytes": 268934,
+      "snapshot_sha256": "d2e388539320ec417ba11d9ce72558a4ea1380af8bfc3a51bbe32a5721540a38",
+      "loss_sha256": "81b227b43e2905e7c8354dd489bf6c5f43464a03131eb50c3d6723e923802859",
+      "state_sha256": "47ef6d82c8d1bdf46740929dd940fd4ad8707b500a3347e2f4086d8f49dd6cd0",
+      "first": "async",
+      "async": {
+        "stall_ns": 226149,
+        "save_ns": 17067748,
+        "load_ns": 1151663,
+        "both_ns": 17296594,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      },
+      "sync": {
+        "stall_ns": 6188690,
+        "save_ns": 6181184,
+        "load_ns": 1220977,
+        "both_ns": 6919794,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      }
+    },
+    {
+      "width": 16384,
+      "seed": 1808,
+      "plain_ns": 1434407,
+      "ablation": {
+        "momentum": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "cursor": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "rng": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "weights_only": {
+          "loss_equal": false,
+          "state_equal": false
+        }
+      },
+      "snapshot_bytes": 268937,
+      "snapshot_sha256": "aca9b8b55f62ed735054b38757e4f4271dc52cc8745ccbaafd092781cdf62929",
+      "loss_sha256": "a744496b03fd29f401143152152600c195b9bccdd6c34f5a371b4d233c57796e",
+      "state_sha256": "e11bcaa8811a5d749e996bc8c825c98477129d7de86029cb497acbd0b011628a",
+      "first": "sync",
+      "sync": {
+        "stall_ns": 10791310,
+        "save_ns": 10761383,
+        "load_ns": 2754700,
+        "both_ns": 11658947,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      },
+      "async": {
+        "stall_ns": 653181,
+        "save_ns": 14965193,
+        "load_ns": 2615979,
+        "both_ns": 15156921,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      }
+    },
+    {
+      "width": 16384,
+      "seed": 1809,
+      "plain_ns": 2715644,
+      "ablation": {
+        "momentum": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "cursor": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "rng": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "weights_only": {
+          "loss_equal": false,
+          "state_equal": false
+        }
+      },
+      "snapshot_bytes": 268929,
+      "snapshot_sha256": "af02b8d31de473fd5c9365d33ec2a4f59fa2621bd0d105d41da72f95f166cfd2",
+      "loss_sha256": "597673c393ee5d57c0bf57d68fb48e3f4bf5953e5ac0e4799faf46726430f62c",
+      "state_sha256": "1b47967fffde8605122371caf6aa8c7a578fbcf499a7ad8ad8730188835e21ae",
+      "first": "async",
+      "async": {
+        "stall_ns": 199048,
+        "save_ns": 5968183,
+        "load_ns": 2989457,
+        "both_ns": 6061980,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      },
+      "sync": {
+        "stall_ns": 8719423,
+        "save_ns": 8713220,
+        "load_ns": 794128,
+        "both_ns": 9481667,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      }
+    },
+    {
+      "width": 16384,
+      "seed": 1810,
+      "plain_ns": 739067,
+      "ablation": {
+        "momentum": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "cursor": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "rng": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "weights_only": {
+          "loss_equal": false,
+          "state_equal": false
+        }
+      },
+      "snapshot_bytes": 268934,
+      "snapshot_sha256": "f52025ffaf26cbc66f36e8211a440773854dc4343130f2ba9932708d3ffc9f84",
+      "loss_sha256": "be954fe175588e23cd2782ea7ba3d4822b569252320c0de04d903bda96576322",
+      "state_sha256": "da6408ebd148c385ccbd18af51cc5897a176ccad4b8226976ad409d5b54b26c6",
+      "first": "sync",
+      "sync": {
+        "stall_ns": 6351261,
+        "save_ns": 6325240,
+        "load_ns": 807873,
+        "both_ns": 7240231,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      },
+      "async": {
+        "stall_ns": 1317931,
+        "save_ns": 135465758,
+        "load_ns": 736370,
+        "both_ns": 135615802,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      }
+    },
+    {
+      "width": 262144,
+      "seed": 1800,
+      "plain_ns": 670877,
+      "ablation": {
+        "momentum": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "cursor": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "rng": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "weights_only": {
+          "loss_equal": false,
+          "state_equal": false
+        }
+      },
+      "snapshot_bytes": 4201092,
+      "snapshot_sha256": "702b9fd9f0b2f700c1dbb9dd93d45e8e6795a54f82f9f4ba83726f61b7005c3d",
+      "loss_sha256": "10a2dbba1d782e11497d7c79d9f9f56acea6336d350af15b946edca2a13f0557",
+      "state_sha256": "293d62f660f46d63598be2f43d9a7f0afd70dd8e0ed3617e5e5280b89c69bd1b",
+      "first": "sync",
+      "sync": {
+        "stall_ns": 48011536,
+        "save_ns": 48004371,
+        "load_ns": 17797140,
+        "both_ns": 49399167,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      },
+      "async": {
+        "stall_ns": 1478056,
+        "save_ns": 33481168,
+        "load_ns": 11998223,
+        "both_ns": 33970599,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      }
+    },
+    {
+      "width": 262144,
+      "seed": 1801,
+      "plain_ns": 692138,
+      "ablation": {
+        "momentum": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "cursor": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "rng": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "weights_only": {
+          "loss_equal": false,
+          "state_equal": false
+        }
+      },
+      "snapshot_bytes": 4201101,
+      "snapshot_sha256": "842a6541eb5296713acd8f8485fd1c9656929ac32bb2f8485ec81d27eb38d668",
+      "loss_sha256": "f80ef096370781a882854da5fe44b1fab364f1c0346c673d267bd0e431c002de",
+      "state_sha256": "5f9c675533c88ca9058a8f765effba51527005e14875e11e29c26b971d0982dd",
+      "first": "async",
+      "async": {
+        "stall_ns": 5536856,
+        "save_ns": 34551891,
+        "load_ns": 22064595,
+        "both_ns": 35037013,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      },
+      "sync": {
+        "stall_ns": 17733245,
+        "save_ns": 17716665,
+        "load_ns": 13013682,
+        "both_ns": 18631040,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      }
+    },
+    {
+      "width": 262144,
+      "seed": 1802,
+      "plain_ns": 1301997,
+      "ablation": {
+        "momentum": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "cursor": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "rng": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "weights_only": {
+          "loss_equal": false,
+          "state_equal": false
+        }
+      },
+      "snapshot_bytes": 4201089,
+      "snapshot_sha256": "ef2e6a4d772d54b3a3f3995c437e1543edd310c702ebabc1734c17e58e3119f8",
+      "loss_sha256": "8693eca226d090d865942d9c9954f12baf0184ee59a2b0df5c222786f449a4b9",
+      "state_sha256": "5ec6a0d0a2ed6702f3886290e8092ef0cd2e5ea0aba3aec9b9d2be5cf18edae8",
+      "first": "sync",
+      "sync": {
+        "stall_ns": 25029413,
+        "save_ns": 25022067,
+        "load_ns": 18338921,
+        "both_ns": 26493653,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      },
+      "async": {
+        "stall_ns": 1170125,
+        "save_ns": 26282234,
+        "load_ns": 11759587,
+        "both_ns": 26906272,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      }
+    },
+    {
+      "width": 262144,
+      "seed": 1803,
+      "plain_ns": 1148618,
+      "ablation": {
+        "momentum": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "cursor": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "rng": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "weights_only": {
+          "loss_equal": false,
+          "state_equal": false
+        }
+      },
+      "snapshot_bytes": 4201106,
+      "snapshot_sha256": "7e67e821e887164d09932687adeac62a44912378bc2b5a138967e3d19e75cb33",
+      "loss_sha256": "18002f470d440588f7fad19fa22b4e691429ee5baacc68af4e556588474bd80b",
+      "state_sha256": "c9287972c5a2ffa1c243874238f0f87ff9694f9b5cc8d88cd3624348d75f581f",
+      "first": "async",
+      "async": {
+        "stall_ns": 10072783,
+        "save_ns": 51649721,
+        "load_ns": 25901891,
+        "both_ns": 52832768,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      },
+      "sync": {
+        "stall_ns": 27998592,
+        "save_ns": 27857758,
+        "load_ns": 11424683,
+        "both_ns": 28801858,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      }
+    },
+    {
+      "width": 262144,
+      "seed": 1804,
+      "plain_ns": 987972,
+      "ablation": {
+        "momentum": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "cursor": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "rng": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "weights_only": {
+          "loss_equal": false,
+          "state_equal": false
+        }
+      },
+      "snapshot_bytes": 4201094,
+      "snapshot_sha256": "3547c4bba1cf7fabc81fd19e8537b52dd2178b807e92503cb21aeaf2c83c6c21",
+      "loss_sha256": "2be726fd00e288e79f20f5ec1232e9309900290c7058973eabc08785cb0510fd",
+      "state_sha256": "82c8c870f1b1f2b47f679b63731f23d6b7cec35f214e71d5e38b1d3570cd36c0",
+      "first": "sync",
+      "sync": {
+        "stall_ns": 21329471,
+        "save_ns": 21079525,
+        "load_ns": 12973941,
+        "both_ns": 22318592,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      },
+      "async": {
+        "stall_ns": 1109646,
+        "save_ns": 19305350,
+        "load_ns": 10244892,
+        "both_ns": 19716376,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      }
+    },
+    {
+      "width": 262144,
+      "seed": 1805,
+      "plain_ns": 668849,
+      "ablation": {
+        "momentum": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "cursor": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "rng": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "weights_only": {
+          "loss_equal": false,
+          "state_equal": false
+        }
+      },
+      "snapshot_bytes": 4201088,
+      "snapshot_sha256": "a846d20297e662116be2d1167a2c9ae884085a5639c3f03a9e1a60ed3835a48d",
+      "loss_sha256": "d4a1b0442d8a4510d4749761c453de005322e7dad2c39f60a0dbb244ada90794",
+      "state_sha256": "6e24bdeccaf745a36c51ea2722f62a4fb638ac483b9c576591619c064a1c1f66",
+      "first": "async",
+      "async": {
+        "stall_ns": 4036889,
+        "save_ns": 22954907,
+        "load_ns": 12479781,
+        "both_ns": 23460992,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      },
+      "sync": {
+        "stall_ns": 14053834,
+        "save_ns": 14045013,
+        "load_ns": 11860294,
+        "both_ns": 15696379,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      }
+    },
+    {
+      "width": 262144,
+      "seed": 1806,
+      "plain_ns": 801509,
+      "ablation": {
+        "momentum": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "cursor": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "rng": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "weights_only": {
+          "loss_equal": false,
+          "state_equal": false
+        }
+      },
+      "snapshot_bytes": 4201089,
+      "snapshot_sha256": "8fafaf3e9819ded6d742fe5fc678a1aec32a51674a4f57cd556b071024197ce4",
+      "loss_sha256": "4c5d7607a994244de4debbe3ca9ac089ef8bd62d015897c56a4edf1075bafedc",
+      "state_sha256": "a5eeb295a50749393ba07e49acf7dd135beced1b929a51a46a43dc2274eec75b",
+      "first": "sync",
+      "sync": {
+        "stall_ns": 17138947,
+        "save_ns": 17134701,
+        "load_ns": 13331723,
+        "both_ns": 17824756,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      },
+      "async": {
+        "stall_ns": 902886,
+        "save_ns": 22857709,
+        "load_ns": 10608213,
+        "both_ns": 23525149,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      }
+    },
+    {
+      "width": 262144,
+      "seed": 1807,
+      "plain_ns": 788614,
+      "ablation": {
+        "momentum": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "cursor": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "rng": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "weights_only": {
+          "loss_equal": false,
+          "state_equal": false
+        }
+      },
+      "snapshot_bytes": 4201095,
+      "snapshot_sha256": "31f9e509896bd3a529c7c2322c976d5a4f550120ca45b224d695f3468c209bdc",
+      "loss_sha256": "862b8587389fed9216eb5dcb4f62f4a90aa519f769606e7c28f779ca511e856f",
+      "state_sha256": "6b2f6e0f3c9633c1ad87dde16f87500f4cc38b2b47e1d7db8d802b160c459442",
+      "first": "async",
+      "async": {
+        "stall_ns": 3430777,
+        "save_ns": 33462023,
+        "load_ns": 19609351,
+        "both_ns": 33892715,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      },
+      "sync": {
+        "stall_ns": 18690514,
+        "save_ns": 18682657,
+        "load_ns": 10341272,
+        "both_ns": 19592533,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      }
+    },
+    {
+      "width": 262144,
+      "seed": 1808,
+      "plain_ns": 860852,
+      "ablation": {
+        "momentum": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "cursor": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "rng": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "weights_only": {
+          "loss_equal": false,
+          "state_equal": false
+        }
+      },
+      "snapshot_bytes": 4201098,
+      "snapshot_sha256": "7b7f3958ad9da02f0fc3593d787021308f33cebfc716785f8f88c8637f6c319b",
+      "loss_sha256": "983ceda63aedbf983f5cb6ae8fe1a2ce98353c96286620b3311e0e0fafa0f5cf",
+      "state_sha256": "3b6bbded0a21e140c83663ad8e522fac8e33d03625ae5c659575cf529f716c6f",
+      "first": "sync",
+      "sync": {
+        "stall_ns": 24084399,
+        "save_ns": 24077680,
+        "load_ns": 15539272,
+        "both_ns": 25483021,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      },
+      "async": {
+        "stall_ns": 1546443,
+        "save_ns": 47551457,
+        "load_ns": 11269725,
+        "both_ns": 48018361,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      }
+    },
+    {
+      "width": 262144,
+      "seed": 1809,
+      "plain_ns": 3776665,
+      "ablation": {
+        "momentum": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "cursor": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "rng": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "weights_only": {
+          "loss_equal": false,
+          "state_equal": false
+        }
+      },
+      "snapshot_bytes": 4201090,
+      "snapshot_sha256": "6071dbe4b43f86850618c0dd3a7f6e2492ec0b2bcb71ca247d6937e5cce58f0f",
+      "loss_sha256": "105a5630a25aac6e5dbce6a6d8ab4619dd66b22b019cc38cf0c1b1d92f9b70b0",
+      "state_sha256": "bb4abdd14c2caf9b0ade08506c585a4f65acf3544ed17fa19602aef835c85709",
+      "first": "async",
+      "async": {
+        "stall_ns": 1537651,
+        "save_ns": 52595406,
+        "load_ns": 17489199,
+        "both_ns": 53041772,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      },
+      "sync": {
+        "stall_ns": 46652373,
+        "save_ns": 46616448,
+        "load_ns": 34267643,
+        "both_ns": 48709229,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      }
+    },
+    {
+      "width": 262144,
+      "seed": 1810,
+      "plain_ns": 808890,
+      "ablation": {
+        "momentum": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "cursor": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "rng": {
+          "loss_equal": false,
+          "state_equal": false
+        },
+        "weights_only": {
+          "loss_equal": false,
+          "state_equal": false
+        }
+      },
+      "snapshot_bytes": 4201095,
+      "snapshot_sha256": "babe0e91b622b5c4f83d33f3e746d4030592c72c00279569719f294848f01c68",
+      "loss_sha256": "896fcdeb5bf141c666e2f33fd867838fc2162d9be8d848ddb760f8d78048f509",
+      "state_sha256": "31569e4bb70266b5e1f983b1060b6830fb92a3707806992da8ed6c15058623f2",
+      "first": "sync",
+      "sync": {
+        "stall_ns": 43068616,
+        "save_ns": 43062410,
+        "load_ns": 22763255,
+        "both_ns": 44050891,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      },
+      "async": {
+        "stall_ns": 1605021,
+        "save_ns": 77678684,
+        "load_ns": 9750932,
+        "both_ns": 78164322,
+        "unchanged": true,
+        "continued": true,
+        "loss_equal": true,
+        "state_equal": true
+      }
+    }
+  ]
+}

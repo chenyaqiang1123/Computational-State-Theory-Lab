@@ -161,7 +161,19 @@ Phase A 任一正确性约束失败，不进入性能实验。
 
 这使 Phase A 的测试顺序更明确：先做槽位复用和 generation 污染反例，再做并发请求的 prefix 顺序、失败 store、retention 和原子淘汰。只有这些通过，才值得实现价值评分。
 
-## 9. 本阶段结论
+## 9. 需求事件覆盖审计：自定义策略看不到所有 demand
+
+进一步追踪 v0.35.0 的调用链，发现一个影响模型选择的关键边界：
+
+- 普通 CPU cache load 路径在 `_prepare_load` 中调用 `_mark_demand`，随后通过 `_record_request_cache_access` 调用 `CachePolicy.on_request_access`。
+- 但 manager 还暴露独立的 `on_demand(keys, at)` 路径，只更新 `ChunkStatus.ever_used / last_demand_time`，**不会回调 CachePolicy**。
+- 该路径被 KVCR pin request 和 P2P session demand 使用。也就是说，外部 peer / KVCR 需求可以更新 ChunkStatus，却不会进入自定义策略的逐次访问计数。
+
+因此，out-of-tree CachePolicy 不能假设 `on_request_access` 是所有 demand 的完整事件流。第一阶段必须明确限定为普通单机 CPU offload request load；不能把结果外推到 KVCR / P2P / 跨节点需求。模型可直接读取 `ever_used` 与 `last_demand_time`，但若要用完整访问次数或间隔分布，则需要上游增加 `CachePolicy.on_demand` 回调，或在独立的 manager adapter 中显式转发该事件。不能通过 monkey patch 或私有字段旁路来假装接口完整。
+
+源码锚点：[CPU manager 的 on_demand](https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/kv_offload/cpu/manager.py)、[Tiering manager 转发](https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/kv_offload/tiering/manager.py)、[KVCR pin demand](https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/kv_offload/tiering/kvcr/manager.py)、[P2P session demand](https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/kv_offload/tiering/p2p/session/server.py)。
+
+## 10. 本阶段结论
 
 vLLM v0.35.0 已提供一个足够窄的原生接入点，允许 CST 在不 fork 推理引擎的情况下替换 CPU KV offload 的淘汰策略。更重要的是，`ChunkStatus` 已显式暴露 readiness、传输引用、retention lease、首次可读时间、最近需求时间和是否曾被需求等状态变量；这为验证“状态价值决策是否能进入真实引擎生命周期”提供了实际接口。
 

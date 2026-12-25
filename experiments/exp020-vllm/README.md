@@ -129,8 +129,8 @@ Phase A 任一正确性约束失败，不进入性能实验。
 1. **自定义 CachePolicy 是实验性扩展接口。** vLLM 文档明确提示接口可能变化。必须 pin v0.35.0，不能把 latest preview API 当作稳定承诺。
 2. **淘汰策略不等于状态治理。** 它不能判断模型版本、租户权限、KV layout 是否语义兼容，也不提供外部副作用的 exactly-once。
 3. **物理成本需要实测。** `ChunkStatus` 给出 chunk_id 与生命周期时间，但没有把每个块的真实字节数、每次迁移的端到端代价直接交给策略。首轮固定 block size、单 group，成本通过独立测量校准。
-4. **可观测性有缺口。** FSOffloadingSpec 可以发布 BlockStored，但不发布 BlockRemoved；不能仅凭 KV event stream 重建完整状态生命周期。
-5. **多层访问有条件分母。** Tiering 的后层查询只统计未命中前层的请求；必须逐层报告 queries、hits、bytes、time。
+4. **可观测性是有条件且不完整的。** v0.35.0 的 `self_describing_kv_events` 是 opt-in；Tiering 的 CPU promotion 只有在本地请求先观察到 primary-tier HIT 时才保证 self-describing，pending-removal / re-promotion race、外部 promotion 仍可能产生 placeholder。FS / object-store secondary tier 文档只承诺 BlockStored 事件。不能只靠 KV event stream 重建跨 tier 的完整状态生命周期；消费者必须处理未知 hash 的 removal，并对 chunk mode 的重叠块引用计数。
+5. **多层访问有条件分母，生命周期指标也有采样边界。** Tiering 的后层查询只统计未命中前层的请求；必须逐层报告 queries、hits、bytes、time。vLLM 的 chunk lifetime / idle-before-evict 等指标只在 capacity eviction 时记录；failed / partial store 与 cache reset 不会形成同样的生命周期记录，因此需用独立故障轨迹补齐。
 6. **缓存正确性优先于策略收益。** 对任何 load failure、代次不匹配、未完成 store 或 reset 后旧结果，必须沿用 vLLM 自身错误恢复路径；CST 不得“猜测命中”。
 
 ## 7. vLLM v0.35.0 上游测试覆盖审计

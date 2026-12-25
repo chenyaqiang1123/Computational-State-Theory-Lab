@@ -133,7 +133,21 @@ Phase A 任一正确性约束失败，不进入性能实验。
 5. **多层访问有条件分母。** Tiering 的后层查询只统计未命中前层的请求；必须逐层报告 queries、hits、bytes、time。
 6. **缓存正确性优先于策略收益。** 对任何 load failure、代次不匹配、未完成 store 或 reset 后旧结果，必须沿用 vLLM 自身错误恢复路径；CST 不得“猜测命中”。
 
-## 7. 本阶段结论
+## 7. vLLM v0.35.0 上游测试覆盖审计
+
+已只读检查固定 tag 下的测试文件和测试名称；没有运行这些测试。
+
+| 上游测试文件 | 已覆盖内容 | CST 适配器仍需补充 |
+|---|---|---|
+| [test_factory.py](https://github.com/vllm-project/vllm/blob/v0.35.0/tests/v1/kv_offload/cpu/policies/test_factory.py) | 注册、动态模块路径加载、manager 实例化；明确展示外部策略可以忽略 retention | 验证 CST 模块在独立 server worker 进程可加载；导入失败必须明确报错 |
+| [test_lru.py](https://github.com/vllm-project/vllm/blob/v0.35.0/tests/v1/kv_offload/cpu/policies/test_lru.py) | 24 个随机种子，对照旧 heap reference，逐操作比较淘汰结果与内部状态；包含 pin、lease、请求顺序和 reset | 将相同操作流用于 CST 与独立参考模型，增加失败写入和不完整候选反例 |
+| [test_manager.py](https://github.com/vllm-project/vllm/blob/v0.35.0/tests/v1/kv_offload/cpu/test_manager.py) | retention 优先级、全 retained 时的回退、淘汰原子性、重复 pin、请求结束顺序、旧完成事件、跨 KV group 顺序、unfinished prefix、ARC ghost 命中、reset 后旧请求等 | 为 CST 的候选索引、预测状态、并发交错和清理后 generation 增加相同强度的反例 |
+
+**重要发现：** 上游 `test_factory.py` 中的 `test_external_policy_can_ignore_retention` 明确证明，外部 CachePolicy 可以选择不实现 retention 优先级。这不是 API 强制约束。CST 本轮主动选择与内置 LRU / ARC 一致的 best-effort 语义：先淘汰未 retained 块，候选不足时才回退 retained 块；不能把这个策略选择误写成 vLLM 对所有插件的硬性保证。
+
+固定 tag 的 `tests/v1/kv_offload/cpu/policies/` 目录只包含 `test_factory.py` 和 `test_lru.py`，没有独立 `test_arc.py`。ARC 的关键行为由 `test_manager.py` 中的参数化及专门测试覆盖。后续 CST 对照必须以实际测试函数为准，不以文件名推断覆盖范围。
+
+## 8. 本阶段结论
 
 vLLM v0.35.0 已提供一个足够窄的原生接入点，允许 CST 在不 fork 推理引擎的情况下替换 CPU KV offload 的淘汰策略。更重要的是，`ChunkStatus` 已显式暴露 readiness、传输引用、retention lease、首次可读时间、最近需求时间和是否曾被需求等状态变量；这为验证“状态价值决策是否能进入真实引擎生命周期”提供了实际接口。
 

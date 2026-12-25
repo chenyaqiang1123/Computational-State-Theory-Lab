@@ -147,7 +147,21 @@ Phase A 任一正确性约束失败，不进入性能实验。
 
 固定 tag 的 `tests/v1/kv_offload/cpu/policies/` 目录只包含 `test_factory.py` 和 `test_lru.py`，没有独立 `test_arc.py`。ARC 的关键行为由 `test_manager.py` 中的参数化及专门测试覆盖。后续 CST 对照必须以实际测试函数为准，不以文件名推断覆盖范围。
 
-## 8. 本阶段结论
+## 8. CPUOffloadingManager 源码审计：实现策略时不可忽略的细节
+
+固定 v0.35.0 的 `cpu/manager.py` 后，发现几个直接影响 CST 适配器设计的事实：
+
+1. **chunk_id 是有界物理槽位，不是永久对象 ID。** 新槽位按 `0..num_chunks-1` 分配；淘汰或失败 store 后槽位进入 free list，后续会分配给另一个 key。因此 per-key 历史不能只按 `chunk_id` 永久累积，否则会把旧 key 的热度继承给新 key。
+2. **可以用槽位数组把额外元数据限制在 O(cache_capacity)。** 适配器可按 `chunk_id` 存储有限状态，并在每次 `insert` 时重置该槽位的统计；`remove` / `clear` 同步清理。建议用紧凑数组或 packed struct，而不是为每个历史 key 保留无界 Python dict。该设计仍需测量实际 RSS，不能只用理论字段大小替代。
+3. **访问观测与请求提交是两个阶段。** `on_request_access` 在请求进行中观察新出现的 key；`on_request_finished` 在请求所有 prepare_store 完成后按 KV group 和 token position 归并提交。请求可能分批执行；不能把每次 batch 观察都当作一次独立命中。
+4. **内部搬运不等于外部复用。** manager 会从 `reused_keys` 中排除本请求刚插入的 key，避免 tiering cascade 等内部传输被算成第二次缓存命中。CST 的训练标签必须遵循 `reused_keys` / `insertion_only_keys`，不能只按回调次数计频。
+5. **prepare_store 会把原始输入 keys 全部传给 protected。** 即使某些 key 已经驻留，也必须避免在同一次 prepare_store 中将其淘汰。自定义 `evict` 不能只保护 ref_cnt 非零的 key。
+6. **失败 store 会走 remove + free-slot；reset 会清空策略并增加 generation。** 旧请求上下文的完成事件会由 manager 的 generation 检查拒绝；CST 自身的槽位统计和请求状态也必须防止旧代次污染。
+7. **mark_evictable / mark_non_evictable 的顺序由 manager 控制。** load 开始时 0→1 先调用 mark_non_evictable；load 完成后 1→0 调用 mark_evictable；store 完成时 -1→0 也调用 mark_evictable。策略不能把“已分配”误判为“可读”或“可淘汰”。
+
+这使 Phase A 的测试顺序更明确：先做槽位复用和 generation 污染反例，再做并发请求的 prefix 顺序、失败 store、retention 和原子淘汰。只有这些通过，才值得实现价值评分。
+
+## 9. 本阶段结论
 
 vLLM v0.35.0 已提供一个足够窄的原生接入点，允许 CST 在不 fork 推理引擎的情况下替换 CPU KV offload 的淘汰策略。更重要的是，`ChunkStatus` 已显式暴露 readiness、传输引用、retention lease、首次可读时间、最近需求时间和是否曾被需求等状态变量；这为验证“状态价值决策是否能进入真实引擎生命周期”提供了实际接口。
 

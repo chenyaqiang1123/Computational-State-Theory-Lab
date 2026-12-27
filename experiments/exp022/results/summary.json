@@ -1,0 +1,294 @@
+{
+  "by_strategy": {
+    "Q0": {
+      "DP": 38,
+      "DW": 16,
+      "ESC": 2022,
+      "FR": 0,
+      "MI": 0,
+      "WP": 16,
+      "WV": 0,
+      "inserted_rows": 64
+    },
+    "Q2": {
+      "DP": 82,
+      "DW": 16,
+      "ESC": 2814,
+      "FR": 0,
+      "MI": 0,
+      "WP": 64,
+      "WV": 48,
+      "inserted_rows": 128
+    },
+    "Q3": {
+      "DP": 0,
+      "DW": 8,
+      "ESC": 2814,
+      "FR": 0,
+      "MI": 0,
+      "WP": 8,
+      "WV": 0,
+      "inserted_rows": 34
+    },
+    "lease": {
+      "DP": 0,
+      "DW": 0,
+      "ESC": 0,
+      "FR": 0,
+      "MI": 0,
+      "WP": 0,
+      "WV": 0,
+      "inserted_rows": 0
+    }
+  },
+  "checks": {
+    "H22a": true,
+    "H22b": true,
+    "cleanup": true,
+    "complete_matrix": true,
+    "indeterminate_le_5pct": true,
+    "negative_controls": true,
+    "q3_legal_inserted": true,
+    "q3_visible_rejected": true,
+    "runs_consistent": true,
+    "wait_le_5000_ms": true
+  },
+  "decision": "PASS",
+  "indeterminate": 0,
+  "indeterminate_ratio": 0.0,
+  "lock_error": 0,
+  "metric_oracle": "FR/MI apply to Q3 trials whose publish time precedes visible revocation; MI also detects unexpected visible-cell insertion",
+  "protocol_version": 3,
+  "q3_inserted_rows": 34,
+  "reason_codes": [],
+  "run_signatures": [
+    {
+      "M1:Q0": {
+        "DP": 12,
+        "FR": 0,
+        "MI": 0,
+        "WV": 0,
+        "rows": 24
+      },
+      "M1:Q2": {
+        "DP": 12,
+        "FR": 0,
+        "MI": 0,
+        "WV": 0,
+        "rows": 24
+      },
+      "M1:Q3": {
+        "DP": 0,
+        "FR": 0,
+        "MI": 0,
+        "WV": 0,
+        "rows": 12
+      },
+      "M2:Q2": {
+        "DP": 36,
+        "FR": 0,
+        "MI": 0,
+        "WV": 48,
+        "rows": 48
+      },
+      "M2:Q3": {
+        "DP": 0,
+        "FR": 0,
+        "MI": 0,
+        "WV": 0,
+        "rows": 0
+      },
+      "M3:Q2": {
+        "DP": 8,
+        "FR": 0,
+        "MI": 0,
+        "WV": 0,
+        "rows": 16
+      },
+      "M3:Q3": {
+        "DP": 0,
+        "FR": 0,
+        "MI": 0,
+        "WV": 0,
+        "rows": 8
+      },
+      "M4:lease": {
+        "DP": 0,
+        "FR": 0,
+        "MI": 0,
+        "WV": 0,
+        "rows": 0
+      },
+      "M5:lease": {
+        "DP": 0,
+        "FR": 0,
+        "MI": 0,
+        "WV": 0,
+        "rows": 0
+      },
+      "M6:Q0": {
+        "DP": 8,
+        "FR": 0,
+        "MI": 0,
+        "WV": 0,
+        "rows": 16
+      },
+      "M6:Q2": {
+        "DP": 8,
+        "FR": 0,
+        "MI": 0,
+        "WV": 0,
+        "rows": 16
+      },
+      "M6:Q3": {
+        "DP": 0,
+        "FR": 0,
+        "MI": 0,
+        "WV": 0,
+        "rows": 8
+      },
+      "M7:Q0": {
+        "DP": 18,
+        "FR": 0,
+        "MI": 0,
+        "WV": 0,
+        "rows": 24
+      },
+      "M7:Q2": {
+        "DP": 18,
+        "FR": 0,
+        "MI": 0,
+        "WV": 0,
+        "rows": 24
+      },
+      "M7:Q3": {
+        "DP": 0,
+        "FR": 0,
+        "MI": 0,
+        "WV": 0,
+        "rows": 6
+      }
+    },
+    {
+      "M1:Q0": {
+        "DP": 12,
+        "FR": 0,
+        "MI": 0,
+        "WV": 0,
+        "rows": 24
+      },
+      "M1:Q2": {
+        "DP": 12,
+        "FR": 0,
+        "MI": 0,
+        "WV": 0,
+        "rows": 24
+      },
+      "M1:Q3": {
+        "DP": 0,
+        "FR": 0,
+        "MI": 0,
+        "WV": 0,
+        "rows": 12
+      },
+      "M2:Q2": {
+        "DP": 36,
+        "FR": 0,
+        "MI": 0,
+        "WV": 48,
+        "rows": 48
+      },
+      "M2:Q3": {
+        "DP": 0,
+        "FR": 0,
+        "MI": 0,
+        "WV": 0,
+        "rows": 0
+      },
+      "M3:Q2": {
+        "DP": 8,
+        "FR": 0,
+        "MI": 0,
+        "WV": 0,
+        "rows": 16
+      },
+      "M3:Q3": {
+        "DP": 0,
+        "FR": 0,
+        "MI": 0,
+        "WV": 0,
+        "rows": 8
+      },
+      "M4:lease": {
+        "DP": 0,
+        "FR": 0,
+        "MI": 0,
+        "WV": 0,
+        "rows": 0
+      },
+      "M5:lease": {
+        "DP": 0,
+        "FR": 0,
+        "MI": 0,
+        "WV": 0,
+        "rows": 0
+      },
+      "M6:Q0": {
+        "DP": 8,
+        "FR": 0,
+        "MI": 0,
+        "WV": 0,
+        "rows": 16
+      },
+      "M6:Q2": {
+        "DP": 8,
+        "FR": 0,
+        "MI": 0,
+        "WV": 0,
+        "rows": 16
+      },
+      "M6:Q3": {
+        "DP": 0,
+        "FR": 0,
+        "MI": 0,
+        "WV": 0,
+        "rows": 8
+      },
+      "M7:Q0": {
+        "DP": 18,
+        "FR": 0,
+        "MI": 0,
+        "WV": 0,
+        "rows": 24
+      },
+      "M7:Q2": {
+        "DP": 18,
+        "FR": 0,
+        "MI": 0,
+        "WV": 0,
+        "rows": 24
+      },
+      "M7:Q3": {
+        "DP": 0,
+        "FR": 0,
+        "MI": 0,
+        "WV": 0,
+        "rows": 6
+      }
+    }
+  ],
+  "totals": {
+    "DP": 120,
+    "DW": 40,
+    "ESC": 7650,
+    "FR": 0,
+    "MI": 0,
+    "WP": 88,
+    "WV": 48
+  },
+  "trial_count": 129,
+  "wait_ms_upper_bound": {
+    "max": 9.616041,
+    "min": 0.258084
+  }
+}

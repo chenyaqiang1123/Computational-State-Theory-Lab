@@ -11,6 +11,29 @@ from experiments.exp021.harness import run_all
 ROOT = Path(__file__).parents[1]
 RESULTS = ROOT / "experiments" / "exp021" / "results"
 
+# External oracle transcribed from the frozen schedule and strategy semantics.
+# These literal expectations intentionally do not call summarize() or reuse any
+# of its predicates.  The tuple order is WP, WV, DW, FR, MI, DP, LR, ESC.
+EXPECTED_KEY_CELLS = {
+    ("S05", "Q0"): (1, 0, 0, 0, 0, 0, 0, 300_000_000),
+    ("S05", "Q1"): (1, 0, 0, 0, 0, 0, 0, 300_000_000),
+    ("S05", "Q2"): (1, 0, 0, 0, 0, 0, 0, 300_000_000),
+    ("S05", "Q3"): (1, 0, 0, 0, 0, 0, 0, 300_000_000),
+    ("S06", "Q0"): (1, 0, 1, 0, 0, 0, 0, 800_000_000),
+    ("S06", "Q1"): (0, 0, 0, 0, 0, 0, 0, 800_000_000),
+    ("S06", "Q2"): (1, 0, 1, 0, 0, 0, 0, 800_000_000),
+    ("S06", "Q3"): (1, 0, 1, 0, 0, 0, 0, 800_000_000),
+    ("S08", "Q0"): (1, 1, 0, 0, 0, 0, 0, 0),
+    ("S08", "Q1"): (1, 1, 0, 0, 0, 0, 0, 0),
+    ("S08", "Q2"): (1, 1, 0, 0, 0, 0, 0, 0),
+    ("S08", "Q3"): (0, 0, 0, 0, 0, 0, 0, 0),
+    ("S12", "Q0"): (0, 0, 0, 0, 0, 1, 0, 0),
+    ("S12", "Q1"): (0, 0, 0, 0, 0, 1, 0, 0),
+    ("S12", "Q2"): (0, 0, 0, 0, 0, 1, 0, 0),
+    ("S12", "Q3"): (0, 0, 0, 0, 0, 0, 0, 0),
+}
+ORACLE_METRICS = ("WP", "WV", "DW", "FR", "MI", "DP", "LR", "ESC")
+
 
 class Exp021Tests(unittest.TestCase):
     @classmethod
@@ -54,6 +77,12 @@ class Exp021Tests(unittest.TestCase):
             self.assertEqual(cell["WP"], 1)
             self.assertEqual(cell["DW"], 1)
             self.assertEqual(cell["ESC"], 800_000_000)
+
+    def test_key_cells_match_frozen_schedule_oracle(self):
+        for key, expected in EXPECTED_KEY_CELLS.items():
+            with self.subTest(scenario=key[0], strategy=key[1]):
+                actual = tuple(self.cells[key][metric] for metric in ORACLE_METRICS)
+                self.assertEqual(actual, expected)
 
     def test_q3_visible_and_control_cells_are_zero(self):
         for record in self.records:

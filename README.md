@@ -20,7 +20,7 @@
 
 [EXP-014A · 核对 DeepSeek 3FS 论文与实践](experiments/exp014a/README.md) 复算图 7、图 8 和输入计费示例。公开曲线中，昨日同期命中率预测优于仅用保留时长的预测。另一个合成反例表明，在按读取机会修复的策略下，即使平均复用次数相同，修复净收益也可能一正一负。
 
-[EXP-009 与 EXP-010](experiments/exp009.md) 比较手写编排和 CST 协调器。25 个应拒绝场景中，只做局部检查漏掉 16 个，只校验计划所声明的内容漏掉 2 个。给出独立工作流要求后，手写编排和 CST 都拦住了这 25 个。两者都漏掉了额外两个反例，分别是末次检查后失效和业务内容错配。3,000 条本地计时未证实 CST 的时延优势。当前保留协调器作为研究对照。
+[EXP-009 与 EXP-010](experiments/exp009.md) 比较手写编排和 CST 协调器。25 个应拒绝场景中，只做局部检查漏掉 16 个，只校验计划所声明的内容漏掉 2 个。给出独立工作流要求后，手写编排和 CST 都拦住了这 25 个。两者都漏掉了额外两个反例，分别是末次检查后失效和业务内容错配。3,000 条本地计时未证实 CST 的时延优势。当前保留协调器作为研究对照；[P3 决策](docs/p3-federation-decision.md)仅发布 conformance profile，并将 `cst/federation.py` 冻结为参考 oracle。
 
 [EXP-011](experiments/exp011.md) 接入 RocksDB 原生检查点。独立清单拦住了相同版本和序列号下的内容错配。恢复后授权被撤销或操作转入待补偿时，消费端阻止了本地结果提交。异常退出后观察到的一份残留读取租约，在到期后由下一次申请清理。
 
@@ -82,6 +82,7 @@ EXP-003 的 1 MiB 不易压缩数据，压缩后为 **1,048,902 字节**，比�
 [EXP-018B 与 EXP-019B 独立复验](experiments/exp018b_019b/README.md) 回放 Gemini 和 Qwen 的 1,000 份公开轨迹。32 KiB 的分配规则未通过跨组检验。逐轮保护原查询通过，但与跳过未知轮的简单规则相比，收益有限。另有 CPU 训练检查点实测，44 次全量恢复一致，异步阻塞较短但保存完成更慢。
 
 - [研究定位和先行工作](docs/research-position-v0.3.md)：GDSF、Nectar、Checkmate、DTR、S-LoRA、Mooncake，以及 Arca、AgentSysBench、TensorCast、FlashStates 的关系和证据级别。
+- [P3 federation layer 决策](docs/p3-federation-decision.md)：只发布 conformance profile，冻结协调器为参考 oracle。
 - [当前计划](docs/v1.0-workplan.md) 与 [早期验收计划](docs/roadmap-v0.4.md)：一个真实状态适配器、外部效果故障窗口验证、有界元数据下的策略比较。
 - 语义起点：[RFC-001](rfcs/001-state-semantics.md)、[RFC-002](rfcs/002-state-equivalence.md)、[RFC-003](rfcs/003-dynamic-value.md)。历史 [v0.2 计划](docs/roadmap-v0.2.md) 保留。
 - [版本记录](CHANGELOG.md) 与 [实验索引](experiments/README.md)。

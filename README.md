@@ -28,7 +28,7 @@
 
 | 能力 | 已实现行为 | 入口 |
 |---|---|---|
-| 跨管理器恢复 | 文件与 SQLite 状态、独立操作回执、按代次校验和故障注入 | [协调器](cst/federation.py)、[复现实验](experiments/exp009.md) |
+| 跨管理器恢复 | 文件与 SQLite 状态、独立操作回执、按代次校验和故障注入；参考实现，非生产协调器 | [协调器](cst/federation.py)、[复现实验](experiments/exp009.md) |
 | 状态转换 | RAM（内存）、原始文件、zlib 无损压缩文件、确定性重建配方之间转换 | [tiered.py](csm/tiered.py)、[接口说明](docs/engine-v0.3.md) |
 | 状态合法性 | 版本/租户/依赖/有效期检查；借用保护；损坏和不一致重建拒绝 | [RFC-004](rfcs/004-state-transitions.md) |
 | 任务轨迹 | 事务性意图与回执、幂等冲突检查、未确认效果阻止检查点 | [trajectory.py](csm/trajectory.py)、[RFC-005](rfcs/005-state-and-trajectory.md) |

@@ -10,7 +10,7 @@
 
 federation layer 是薄控制面组合层，不是数据面。各 artifact manager 继续拥有字节、身份、版本、兼容性、租约、完整性和 restore；effect authority 拥有外部效果结果；workflow manager 拥有执行顺序与 checkpoint 边界。CST 只校验复合计划和依赖闭包，检查能力、新鲜证据与未决效果，按序取得租约并调用 manager-owned restore，最后报告部分失败（[RFC-007:5-11](../rfcs/007-federated-recovery-contract.md#L5)；[RFC-008:5](../rfcs/008-manager-capability-and-evidence.md#L5)）。
 
-`DependencyRef`、`ArtifactRef` 和 `RecoveryPlan` 描述带 manager/version/generation 栅栏的计划；`ArtifactManager` 保持 `validate/acquire/restore/release` 的窄接口；`WorkflowRequirements` 必须独立于待审计划；`ManagerCapabilities` 与 `ValidationEvidence` 明示能力和证据；lease 限定读取有效期；`EffectLedger` 记录但不执行外部效果。协调器不是任何 payload 或外部效果的真相源，也不能把 manager 的断言提升为全局保证。实现开头即声明无 distributed commit、persistent progress 或 consensus（[cst/federation.py:1-8](../cst/federation.py#L1)）；RFC 同样限定它不是分布式原子事务（[RFC-007:29](../rfcs/007-federated-recovery-contract.md#L29)）。
+`DependencyRef`、`ArtifactRef` 和 `RecoveryPlan` 描述带 manager/version/generation 栅栏的计划；`ArtifactManager` 保持 `validate/acquire/restore/release` 的窄接口；`WorkflowRequirements` 必须独立于待审计划；`ManagerCapabilities` 与 `ValidationEvidence` 明示能力和证据；lease 限定读取有效期；`EffectLedger` 记录但不执行外部效果。协调器不是任何 payload 或外部效果的真相源，也不能把 manager 的断言提升为全局保证。实现开头声明无 distributed commit（[cst/federation.py:1](../cst/federation.py#L1)）；RFC 进一步指出无持久计划进度与分布式共识，并限定它不是分布式原子事务（[RFC-007:29](../rfcs/007-federated-recovery-contract.md#L29)）。
 
 ## 证据盘点
 
@@ -19,7 +19,7 @@ federation layer 是薄控制面组合层，不是数据面。各 artifact manag
 | EXP-008 | 文件 JSON manifest 与 SQLite BLOB 两个本地数据面；错误 tenant/version、损坏文件、未决 effect、环、缺 manager、restore 失败 6 类故障 fail closed（[结果:1-6](exp008-results.md#L1)）。 | 展示本地单进程 API composition，不是跨产品互操作；未测分布式租约、网络分区、并发 mutation 或 atomic commit。 |
 | EXP-009/010 | 32 场景 × 5 组：25 个应拒绝、5 个应成功、2 个边界反例；A/G/C0 分别漏 16/6/2，B/C 漏 0，但五组都漏 2/2，且释放故障各残留 1 个持久租约（[exp009:29-45](../experiments/exp009.md#L29)）。3,000 条单线程计时中，C−B 在 4 KiB 为 +60.8 µs（+3.60%，95% CI −19.2…+106.4），1 MiB 为 +282.0 µs（+2.43%，95% CI −64.4…+522.7）；区间均含 0，未检验等效性（[exp009:47-71](../experiments/exp009.md#L47)）。C 为 338 行，B/G 共用 117 行（[exp009:73-75](../experiments/exp009.md#L73)）。 | 独立 requirements 有价值，但当前协调器相对同信息的手写 B 无额外检出收益，也无已证实时延优势。代码量不能外推多项目维护成本。 |
 | EXP-011 | 5 个恢复场景：正常为 1 行且重复不新增，其余 4 个为 0 行；异常退出留下 1 个 SQLite 持久租约（[exp011:12-22](../experiments/exp011.md#L12)）。1 s TTL 回归验证到期前 1 ns 可读、到期拒绝、下次申请同事务清理、旧 token 不影响新读者，最终残留 0（[测试:37-72](../tests/test_sqlite_lease_expiry.py#L37)）。 | 独立清单与消费端单事务条件写入分别处理内容错配和提交时授权；未解决远端撤销、跨库原子提交或 exactly-once。 |
-| EXP-021 | 两个本地 SQLite 域、13 个固定场景、49 条预注册判定 PASS。S05 的四策略窗口为 `ESC=300000000 ns`；S06 为 `800000000 ns`；另观察租约门控、非原子检查和重复发布（[README:3-14](../experiments/exp021/README.md#L3)）。 | 可见前窗口由 Δ 决定。Q3 的 `WV=FR=MI=DP=0` 依赖单事务谓词、预置 fence 和部分唯一索引，是构造/定义保证，不是独立测得收益（[README:16-26](../experiments/exp021/README.md#L16)）。 |
+| EXP-021 | 两个本地 SQLite 域、13 个固定场景、49 条预注册判定 PASS。S05 的四策略窗口为 `ESC=300000000 ns`；S06 为 `800000000 ns`；另观察租约门控、非原子检查和重复发布（[README:3-14](../experiments/exp021/README.md#L3)）。 | 可见前窗口由 Δ 决定。Q3 的 `WV=FR=MI=DP=0` 依赖单事务谓词、预置 fence 和部分唯一索引，是构造/定义保证，不是独立测得收益（[README:16-26](../experiments/exp021/README.md#L16)）。`ESC` 按名义 `publish_ns`（协议 U 时点）计算；`WP` 未注入 requirements 违规分支（[README:43-50](../experiments/exp021/README.md#L43)）。 |
 
 这些结果满足“保留可复现 oracle”的理由，却没有满足“通用协调器的安全或维护收益超过复杂度”的判据（[RFC-007:39-40](../rfcs/007-federated-recovery-contract.md#L39)；[RFC-008:41-46](../rfcs/008-manager-capability-and-evidence.md#L41)）。
 
@@ -31,6 +31,8 @@ federation layer 是薄控制面组合层，不是数据面。各 artifact manag
 - 真实并发、多写者、网络分区/丢包、远端撤销延迟、时钟漂移/反跳、崩溃与断电。
 - adapter 身份认证、跨 tenant 授权和恶意/错误 authority；`tenant` 字段不是身份认证（[README:76](../README.md#L76)）。
 - 相对先行工作的学术净收益与外部复用收益；H3 未验证，H4 只覆盖本地协议子集（[研究定位:45-50](research-position-v0.3.md#L45)）。
+
+conformance profile 的候选差异仍属暂定，不构成原创性结论或被采纳标准。代码采用 [MIT](../LICENSE)，原创研究文档采用 [CC BY 4.0](../LICENSE-DOCS.md)，第三方论文与代码仍适用其各自许可。
 
 ## 选项对比
 

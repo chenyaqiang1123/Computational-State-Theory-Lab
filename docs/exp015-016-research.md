@@ -14,7 +14,7 @@ $$
 
 其中信息集仅含决策时已知内容。若写入完成前读取已经到达，该次收益为零。D 与后续请求密度可能相关，通常不能直接用两个均值相乘。EXP-016 只测 D 固定、下一批起生效、写预算等大的特例。上一窗报价是一种启发式近似，实验没有证明它给出最优机会成本。
 
-实验也给出了约束。EXP-015 的内存路径出现负截距，说明不能无条件把固定开销加带宽项解释为物理定律。EXP-016 的预测误差在主场下降 10.07%，相对短间隔规则选块损失增加 19,358.410 个等价读单位。要把“更准”推进到“更省”，需要检验预算边缘候选的相对顺序和错过成本。
+实验也给出了约束。EXP-015 的内存路径出现负截距，说明不能无条件把固定开销加带宽项解释为物理定律。其主价 0.549 只来自虚拟化 ext4、O_DIRECT、队列深度 1，并假设一次降级恰好多付一次同尺寸读；测量不含持久化屏障、网络或设备内部写。EXP-016 在 `p=0.549, B=8, 16` 并发主场的事件级 MSE 下降 10.07%，但 976 个组窗中只有 6 个动作不同，旧预测与完整预测成本同为 726,667.455；预留少花的 322 来自配额启发式。H16a 没有窗口级置信区间。相对短间隔规则选块损失增加 19,358.410 个等价读单位。要把“更准”推进到“更省”，需要检验预算边缘候选的相对顺序和错过成本。
 
 ## 2　厂商实践与理论匹配到哪一层
 
@@ -22,7 +22,7 @@ $$
 |---|---|---|
 | 训练 · [DeepSeek 3FS](https://github.com/deepseek-ai/3FS#performance) 与 [Google 的 Orbax](https://docs.cloud.google.com/tpu/docs/jax-ai-stack) | 3FS 报告检查点写入突发。Orbax 支持异步及多层检查点，恢复涉及权重、优化器与数据加载状态。物理写价与训练停顿须分开 | 在相同故障时间表下比较仅远端、仅本地和分层写入。记录同步停顿、最后可恢复步、遗失步数、恢复耗时、有效训练步每小时。没有训练任务故障日志，本轮只能核对机制 |
 | 推理 · [3FS 修复](https://github.com/deepseek-ai/3FS/blob/1ef19c8e60e3f6f5efdaa95c640c5ca7969bfc03/src/client/kvcache/KvCacheRead.cc#L1003-L1045) 与 [MiniMax MFlashKV](https://github.com/MiniMax-AI/MFlashKV) | 3FS 分片对齐有上游确认。MFlashKV 的加速器发起读写路径与主机系统调用路径不同。015 检验分配与调用耗时，016 隔离修复取舍 | 匹配同一块的正常读与降级读，分别采集传输量、解码和未被并行掩盖的等待。把预留、完成和消费拆开。没有在真实加速器上复现性能 |
-| 推理 · [Kimi 的 Mooncake](https://github.com/kvcache-ai/Mooncake/tree/250852ef483f08e80e26610ca5cf0bcff9287b87/FAST25-release) 与 [Qwen 百炼](https://github.com/alibaba-edu/qwen-bailian-usagetraces-anon/tree/5f7439c51ec248a0c585f7d90a41a6f57773b912) | 六条直接回放。主价下都赢短间隔。把写价换到 3，百炼的对话、接口自动化和深度推理反转 | 故障与价格为模拟。固定批次数的间隔会随请求并发变化。需要用同一新样本比较墙钟间隔、会话内间隔和批次间隔 |
+| 推理 · [Kimi 的 Mooncake](https://github.com/kvcache-ai/Mooncake/tree/250852ef483f08e80e26610ca5cf0bcff9287b87/FAST25-release) 与 [Qwen 百炼](https://github.com/alibaba-edu/qwen-bailian-usagetraces-anon/tree/5f7439c51ec248a0c585f7d90a41a6f57773b912) | 六条直接回放仅在 `p=0.549, B=8` 下都赢 gap8；对 `full` 为 1 胜 5 负。写价换到 3 或 10 时，百炼多面板反转 | 故障与价格为模拟。不同并发或来源面板中的“8 批”不是同一墙钟间隔；智能体用 2048 字节块，旧轨迹用 512 词元块。需要用同一新样本比较墙钟间隔、会话内间隔和批次间隔 |
 | 推理 · [智谱 GLM-5.2](https://huggingface.co/blog/zai-org/glm-52-blog) 与 [小米 MiMo-V2-Flash](https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash/blob/2f5a22fe08d2c3ecad8fcaf119d47c8fc848bcd1/config.json) | 跨层共享索引与混合局部、全局注意力改变状态的复用范围和寿命。当前缓存模拟没有跨层等价关系 | 对真实配置逐层记账，区分逻辑位置、驻留页与分配量。近似共享还须同时检查任务质量，不能由容量推断 |
 | 智能体 · [OpenAI 上下文压缩](https://developers.openai.com/api/docs/guides/compaction) 与 [Anthropic 长程智能体](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents) | 对话压缩保留后续执行所需信息，进度文件与版本历史帮助跨会话衔接。两者均不能单凭长度证明前缀相同。016 用第三方会话发现 8 处反例 | 比较只保留摘要、增加检查点、再保留可定位证据三种方案。指标为恢复成功率、误复用、未确认效果重试次数、证据定位正确率。没有调用两家公司服务 |
 

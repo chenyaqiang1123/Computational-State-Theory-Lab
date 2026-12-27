@@ -1,0 +1,70 @@
+{
+  "panels": {
+    "16384": {
+      "paired_ratios": {
+        "stall_ns": 0.02753376365154153,
+        "save_ns": 1.9670424399333593,
+        "load_ns": 1.004047760342445,
+        "both_ns": 1.5002859760757732
+      },
+      "median_ns": {
+        "sync": {
+          "stall_ns": 6188690,
+          "save_ns": 6181184,
+          "load_ns": 794128,
+          "both_ns": 7240231
+        },
+        "async": {
+          "stall_ns": 181258,
+          "save_ns": 9864529,
+          "load_ns": 915489,
+          "both_ns": 10500343
+        }
+      },
+      "no_save_ns": 1351161,
+      "matches": 22,
+      "divergent_loss_runs": {
+        "momentum": 11,
+        "cursor": 11,
+        "rng": 11,
+        "weights_only": 11
+      },
+      "performance": false,
+      "recovery": true
+    },
+    "262144": {
+      "paired_ratios": {
+        "stall_ns": 0.052680365952470706,
+        "save_ns": 1.6343813280913304,
+        "load_ns": 0.7896515021919708,
+        "both_ns": 1.4946754280079502
+      },
+      "median_ns": {
+        "sync": {
+          "stall_ns": 24084399,
+          "save_ns": 24077680,
+          "load_ns": 13331723,
+          "both_ns": 25483021
+        },
+        "async": {
+          "stall_ns": 1546443,
+          "save_ns": 33481168,
+          "load_ns": 11998223,
+          "both_ns": 33970599
+        }
+      },
+      "no_save_ns": 808890,
+      "matches": 22,
+      "divergent_loss_runs": {
+        "momentum": 11,
+        "cursor": 11,
+        "rng": 11,
+        "weights_only": 11
+      },
+      "performance": false,
+      "recovery": true
+    }
+  },
+  "H18T_R": true,
+  "H18T_P": false
+}

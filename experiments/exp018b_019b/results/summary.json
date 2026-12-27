@@ -1,0 +1,354 @@
+{
+  "passed": {
+    "H18B": false,
+    "H19B": true
+  },
+  "panels": {
+    "gemini": {
+      "calls": 10239,
+      "known": 8793,
+      "targets": 627,
+      "tasks": 500,
+      "empty": 0,
+      "unknown": 1446,
+      "upper": {
+        "4": 126,
+        "8": 289,
+        "32": 561
+      },
+      "pages": {
+        "8/prefix": {
+          "reusable": 38727,
+          "redo": 169658,
+          "answered": 229,
+          "gaps": 0
+        },
+        "8/fixed": {
+          "reusable": 29217,
+          "redo": 174165,
+          "answered": 7627,
+          "gaps": 3152
+        },
+        "8/conditional": {
+          "reusable": 31976,
+          "redo": 169658,
+          "answered": 5452,
+          "gaps": 0
+        },
+        "32/prefix": {
+          "reusable": 133117,
+          "redo": 108389,
+          "answered": 3341,
+          "gaps": 0
+        },
+        "32/fixed": {
+          "reusable": 126832,
+          "redo": 113404,
+          "answered": 8061,
+          "gaps": 3501
+        },
+        "32/conditional": {
+          "reusable": 129881,
+          "redo": 108389,
+          "answered": 5887,
+          "gaps": 0
+        },
+        "128/prefix": {
+          "reusable": 245465,
+          "redo": 6722,
+          "answered": 8387,
+          "gaps": 0
+        },
+        "128/fixed": {
+          "reusable": 244981,
+          "redo": 7388,
+          "answered": 8749,
+          "gaps": 339
+        },
+        "128/conditional": {
+          "reusable": 245263,
+          "redo": 6722,
+          "answered": 8550,
+          "gaps": 0
+        }
+      },
+      "receipts": {
+        "4/tail": {
+          "queries": 21881,
+          "lost": 0,
+          "wrong": 0,
+          "pairs": 825,
+          "tail_lost": 0,
+          "hits": 38
+        },
+        "4/nonzero": {
+          "queries": 21881,
+          "lost": 6463,
+          "wrong": 0,
+          "pairs": 568,
+          "tail_lost": 320,
+          "hits": 15
+        },
+        "4/transitions": {
+          "queries": 21881,
+          "lost": 7134,
+          "wrong": 0,
+          "pairs": 823,
+          "tail_lost": 364,
+          "hits": 356
+        },
+        "4/guarded": {
+          "queries": 21881,
+          "lost": 0,
+          "wrong": 0,
+          "pairs": 877,
+          "tail_lost": 0,
+          "hits": 88
+        },
+        "8/tail": {
+          "queries": 46380,
+          "lost": 0,
+          "wrong": 0,
+          "pairs": 2150,
+          "tail_lost": 0,
+          "hits": 161
+        },
+        "8/nonzero": {
+          "queries": 46380,
+          "lost": 7797,
+          "wrong": 0,
+          "pairs": 1826,
+          "tail_lost": 403,
+          "hits": 95
+        },
+        "8/transitions": {
+          "queries": 46380,
+          "lost": 9223,
+          "wrong": 0,
+          "pairs": 2052,
+          "tail_lost": 488,
+          "hits": 477
+        },
+        "8/guarded": {
+          "queries": 46380,
+          "lost": 0,
+          "wrong": 0,
+          "pairs": 2239,
+          "tail_lost": 0,
+          "hits": 235
+        },
+        "32/tail": {
+          "queries": 111469,
+          "lost": 0,
+          "wrong": 0,
+          "pairs": 6358,
+          "tail_lost": 0,
+          "hits": 504
+        },
+        "32/nonzero": {
+          "queries": 111469,
+          "lost": 4965,
+          "wrong": 0,
+          "pairs": 6251,
+          "tail_lost": 121,
+          "hits": 485
+        },
+        "32/transitions": {
+          "queries": 111469,
+          "lost": 6010,
+          "wrong": 0,
+          "pairs": 6300,
+          "tail_lost": 159,
+          "hits": 595
+        },
+        "32/guarded": {
+          "queries": 111469,
+          "lost": 0,
+          "wrong": 0,
+          "pairs": 6413,
+          "tail_lost": 0,
+          "hits": 550
+        }
+      },
+      "more_evidence_tasks": 237,
+      "passed": {
+        "H18B": false,
+        "H19B": true
+      },
+      "input_sha256": "02083bdfbd72b2b3c08d8fe2a5be10b459293723e4d80830b158a47462132497"
+    },
+    "qwen": {
+      "calls": 32396,
+      "known": 31529,
+      "targets": 2537,
+      "tasks": 500,
+      "empty": 0,
+      "unknown": 867,
+      "upper": {
+        "4": 112,
+        "8": 318,
+        "32": 1187
+      },
+      "pages": {
+        "8/prefix": {
+          "reusable": 127316,
+          "redo": 1801001,
+          "answered": 265,
+          "gaps": 0
+        },
+        "8/fixed": {
+          "reusable": 95685,
+          "redo": 1815758,
+          "answered": 13942,
+          "gaps": 12456
+        },
+        "8/conditional": {
+          "reusable": 107665,
+          "redo": 1801001,
+          "answered": 8485,
+          "gaps": 0
+        },
+        "32/prefix": {
+          "reusable": 459882,
+          "redo": 1354924,
+          "answered": 7989,
+          "gaps": 0
+        },
+        "32/fixed": {
+          "reusable": 436014,
+          "redo": 1396492,
+          "answered": 18123,
+          "gaps": 20748
+        },
+        "32/conditional": {
+          "reusable": 455611,
+          "redo": 1354924,
+          "answered": 10059,
+          "gaps": 0
+        },
+        "128/prefix": {
+          "reusable": 1017899,
+          "redo": 238454,
+          "answered": 26938,
+          "gaps": 0
+        },
+        "128/fixed": {
+          "reusable": 1013120,
+          "redo": 246642,
+          "answered": 28872,
+          "gaps": 3399
+        },
+        "128/conditional": {
+          "reusable": 1016303,
+          "redo": 238454,
+          "answered": 27531,
+          "gaps": 0
+        }
+      },
+      "receipts": {
+        "4/tail": {
+          "queries": 91694,
+          "lost": 0,
+          "wrong": 0,
+          "pairs": 1003,
+          "tail_lost": 0,
+          "hits": 61
+        },
+        "4/nonzero": {
+          "queries": 91694,
+          "lost": 53068,
+          "wrong": 0,
+          "pairs": 371,
+          "tail_lost": 774,
+          "hits": 8
+        },
+        "4/transitions": {
+          "queries": 91694,
+          "lost": 59787,
+          "wrong": 0,
+          "pairs": 968,
+          "tail_lost": 836,
+          "hits": 777
+        },
+        "4/guarded": {
+          "queries": 91694,
+          "lost": 0,
+          "wrong": 0,
+          "pairs": 1045,
+          "tail_lost": 0,
+          "hits": 103
+        },
+        "8/tail": {
+          "queries": 207689,
+          "lost": 0,
+          "wrong": 0,
+          "pairs": 2971,
+          "tail_lost": 0,
+          "hits": 249
+        },
+        "8/nonzero": {
+          "queries": 207689,
+          "lost": 85141,
+          "wrong": 0,
+          "pairs": 1574,
+          "tail_lost": 1606,
+          "hits": 79
+        },
+        "8/transitions": {
+          "queries": 207689,
+          "lost": 106661,
+          "wrong": 0,
+          "pairs": 2321,
+          "tail_lost": 1927,
+          "hits": 1293
+        },
+        "8/guarded": {
+          "queries": 207689,
+          "lost": 0,
+          "wrong": 0,
+          "pairs": 3032,
+          "tail_lost": 0,
+          "hits": 307
+        },
+        "32/tail": {
+          "queries": 747903,
+          "lost": 0,
+          "wrong": 0,
+          "pairs": 13340,
+          "tail_lost": 0,
+          "hits": 1125
+        },
+        "32/nonzero": {
+          "queries": 747903,
+          "lost": 93239,
+          "wrong": 0,
+          "pairs": 11926,
+          "tail_lost": 1572,
+          "hits": 914
+        },
+        "32/transitions": {
+          "queries": 747903,
+          "lost": 142458,
+          "wrong": 0,
+          "pairs": 12204,
+          "tail_lost": 2476,
+          "hits": 2204
+        },
+        "32/guarded": {
+          "queries": 747903,
+          "lost": 0,
+          "wrong": 0,
+          "pairs": 13401,
+          "tail_lost": 0,
+          "hits": 1168
+        }
+      },
+      "more_evidence_tasks": 82,
+      "passed": {
+        "H18B": true,
+        "H19B": true
+      },
+      "input_sha256": "82e3048f9de896d4b21419e5355109870550f495e52431b1e697db1ee4960472"
+    }
+  }
+}

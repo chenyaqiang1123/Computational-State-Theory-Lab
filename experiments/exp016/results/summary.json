@@ -1,0 +1,3943 @@
+{
+  "milli_reads": 549,
+  "passed": {
+    "H16a": true,
+    "H16b": false,
+    "transfer": true
+  },
+  "traces": {
+    "agent16": {
+      "warm": 197,
+      "calibration": 200,
+      "test": 24417,
+      "tail": 66,
+      "tail_batches": 66,
+      "windows": 122,
+      "events": 796293,
+      "loss": {
+        "old": {
+          "mse": 20.483271,
+          "mae": 3.543145
+        },
+        "no_gap": {
+          "mse": 18.614168,
+          "mae": 3.266086
+        },
+        "no_life": {
+          "mse": 19.875981,
+          "mae": 3.46854
+        },
+        "full": {
+          "mse": 18.421562,
+          "mae": 3.239862
+        }
+      },
+      "grid": {
+        "8/549": {
+          "lower_milli": 658199259,
+          "never": {
+            "reads": 796293,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 796293000
+          },
+          "gap8": {
+            "reads": 710839,
+            "writes": 7705,
+            "no_later": 216,
+            "cost_milli": 715069045
+          },
+          "freq8": {
+            "reads": 723343,
+            "writes": 7784,
+            "no_later": 357,
+            "cost_milli": 727616416
+          },
+          "old": {
+            "reads": 722388,
+            "writes": 7795,
+            "no_later": 322,
+            "cost_milli": 726667455
+          },
+          "no_gap": {
+            "reads": 722388,
+            "writes": 7795,
+            "no_later": 322,
+            "cost_milli": 726667455
+          },
+          "no_life": {
+            "reads": 722388,
+            "writes": 7795,
+            "no_later": 322,
+            "cost_milli": 726667455
+          },
+          "full": {
+            "reads": 722388,
+            "writes": 7795,
+            "no_later": 322,
+            "cost_milli": 726667455
+          },
+          "reserve": {
+            "reads": 722066,
+            "writes": 7795,
+            "no_later": 312,
+            "cost_milli": 726345455
+          }
+        },
+        "8/1000": {
+          "lower_milli": 661713000,
+          "never": {
+            "reads": 796293,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 796293000
+          },
+          "gap8": {
+            "reads": 710839,
+            "writes": 7705,
+            "no_later": 216,
+            "cost_milli": 718544000
+          },
+          "freq8": {
+            "reads": 723343,
+            "writes": 7784,
+            "no_later": 357,
+            "cost_milli": 731127000
+          },
+          "old": {
+            "reads": 722388,
+            "writes": 7795,
+            "no_later": 322,
+            "cost_milli": 730183000
+          },
+          "no_gap": {
+            "reads": 722388,
+            "writes": 7795,
+            "no_later": 322,
+            "cost_milli": 730183000
+          },
+          "no_life": {
+            "reads": 722388,
+            "writes": 7795,
+            "no_later": 322,
+            "cost_milli": 730183000
+          },
+          "full": {
+            "reads": 722388,
+            "writes": 7795,
+            "no_later": 322,
+            "cost_milli": 730183000
+          },
+          "reserve": {
+            "reads": 721996,
+            "writes": 7795,
+            "no_later": 312,
+            "cost_milli": 729791000
+          }
+        },
+        "8/3000": {
+          "lower_milli": 677291000,
+          "never": {
+            "reads": 796293,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 796293000
+          },
+          "gap8": {
+            "reads": 710839,
+            "writes": 7705,
+            "no_later": 216,
+            "cost_milli": 733954000
+          },
+          "freq8": {
+            "reads": 723343,
+            "writes": 7784,
+            "no_later": 357,
+            "cost_milli": 746695000
+          },
+          "old": {
+            "reads": 722388,
+            "writes": 7795,
+            "no_later": 322,
+            "cost_milli": 745773000
+          },
+          "no_gap": {
+            "reads": 722388,
+            "writes": 7795,
+            "no_later": 322,
+            "cost_milli": 745773000
+          },
+          "no_life": {
+            "reads": 722388,
+            "writes": 7795,
+            "no_later": 322,
+            "cost_milli": 745773000
+          },
+          "full": {
+            "reads": 722388,
+            "writes": 7795,
+            "no_later": 322,
+            "cost_milli": 745773000
+          },
+          "reserve": {
+            "reads": 719925,
+            "writes": 7795,
+            "no_later": 286,
+            "cost_milli": 743310000
+          }
+        },
+        "8/10000": {
+          "lower_milli": 730378000,
+          "never": {
+            "reads": 796293,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 796293000
+          },
+          "gap8": {
+            "reads": 710839,
+            "writes": 7705,
+            "no_later": 216,
+            "cost_milli": 787889000
+          },
+          "freq8": {
+            "reads": 723343,
+            "writes": 7784,
+            "no_later": 357,
+            "cost_milli": 801183000
+          },
+          "old": {
+            "reads": 735990,
+            "writes": 5417,
+            "no_later": 175,
+            "cost_milli": 790160000
+          },
+          "no_gap": {
+            "reads": 710136,
+            "writes": 7665,
+            "no_later": 228,
+            "cost_milli": 786786000
+          },
+          "no_life": {
+            "reads": 711948,
+            "writes": 7559,
+            "no_later": 278,
+            "cost_milli": 787538000
+          },
+          "full": {
+            "reads": 711522,
+            "writes": 7595,
+            "no_later": 285,
+            "cost_milli": 787472000
+          },
+          "reserve": {
+            "reads": 711406,
+            "writes": 7440,
+            "no_later": 215,
+            "cost_milli": 785806000
+          }
+        },
+        "32/549": {
+          "lower_milli": 387089558,
+          "never": {
+            "reads": 796293,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 796293000
+          },
+          "gap8": {
+            "reads": 501719,
+            "writes": 29801,
+            "no_later": 1375,
+            "cost_milli": 518079749
+          },
+          "freq8": {
+            "reads": 531953,
+            "writes": 30228,
+            "no_later": 2023,
+            "cost_milli": 548548172
+          },
+          "old": {
+            "reads": 521356,
+            "writes": 30623,
+            "no_later": 1946,
+            "cost_milli": 538168027
+          },
+          "no_gap": {
+            "reads": 521356,
+            "writes": 30623,
+            "no_later": 1946,
+            "cost_milli": 538168027
+          },
+          "no_life": {
+            "reads": 521356,
+            "writes": 30623,
+            "no_later": 1946,
+            "cost_milli": 538168027
+          },
+          "full": {
+            "reads": 521356,
+            "writes": 30623,
+            "no_later": 1946,
+            "cost_milli": 538168027
+          },
+          "reserve": {
+            "reads": 520947,
+            "writes": 30618,
+            "no_later": 1945,
+            "cost_milli": 537756282
+          }
+        },
+        "32/1000": {
+          "lower_milli": 400864000,
+          "never": {
+            "reads": 796293,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 796293000
+          },
+          "gap8": {
+            "reads": 501719,
+            "writes": 29801,
+            "no_later": 1375,
+            "cost_milli": 531520000
+          },
+          "freq8": {
+            "reads": 531953,
+            "writes": 30228,
+            "no_later": 2023,
+            "cost_milli": 562181000
+          },
+          "old": {
+            "reads": 521356,
+            "writes": 30623,
+            "no_later": 1946,
+            "cost_milli": 551979000
+          },
+          "no_gap": {
+            "reads": 521356,
+            "writes": 30623,
+            "no_later": 1946,
+            "cost_milli": 551979000
+          },
+          "no_life": {
+            "reads": 521356,
+            "writes": 30623,
+            "no_later": 1946,
+            "cost_milli": 551979000
+          },
+          "full": {
+            "reads": 521356,
+            "writes": 30623,
+            "no_later": 1946,
+            "cost_milli": 551979000
+          },
+          "reserve": {
+            "reads": 520919,
+            "writes": 30618,
+            "no_later": 1944,
+            "cost_milli": 551537000
+          }
+        },
+        "32/3000": {
+          "lower_milli": 461408000,
+          "never": {
+            "reads": 796293,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 796293000
+          },
+          "gap8": {
+            "reads": 501719,
+            "writes": 29801,
+            "no_later": 1375,
+            "cost_milli": 591122000
+          },
+          "freq8": {
+            "reads": 531953,
+            "writes": 30228,
+            "no_later": 2023,
+            "cost_milli": 622637000
+          },
+          "old": {
+            "reads": 521390,
+            "writes": 30589,
+            "no_later": 1946,
+            "cost_milli": 613157000
+          },
+          "no_gap": {
+            "reads": 521390,
+            "writes": 30589,
+            "no_later": 1946,
+            "cost_milli": 613157000
+          },
+          "no_life": {
+            "reads": 521390,
+            "writes": 30589,
+            "no_later": 1946,
+            "cost_milli": 613157000
+          },
+          "full": {
+            "reads": 521390,
+            "writes": 30589,
+            "no_later": 1946,
+            "cost_milli": 613157000
+          },
+          "reserve": {
+            "reads": 518422,
+            "writes": 30584,
+            "no_later": 1868,
+            "cost_milli": 610174000
+          }
+        },
+        "32/10000": {
+          "lower_milli": 657630000,
+          "never": {
+            "reads": 796293,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 796293000
+          },
+          "gap8": {
+            "reads": 501719,
+            "writes": 29801,
+            "no_later": 1375,
+            "cost_milli": 799729000
+          },
+          "freq8": {
+            "reads": 531953,
+            "writes": 30228,
+            "no_later": 2023,
+            "cost_milli": 834233000
+          },
+          "old": {
+            "reads": 692490,
+            "writes": 10451,
+            "no_later": 332,
+            "cost_milli": 797000000
+          },
+          "no_gap": {
+            "reads": 593508,
+            "writes": 19871,
+            "no_later": 756,
+            "cost_milli": 792218000
+          },
+          "no_life": {
+            "reads": 584460,
+            "writes": 20935,
+            "no_later": 852,
+            "cost_milli": 793810000
+          },
+          "full": {
+            "reads": 576707,
+            "writes": 21448,
+            "no_later": 953,
+            "cost_milli": 791187000
+          },
+          "reserve": {
+            "reads": 576401,
+            "writes": 20842,
+            "no_later": 839,
+            "cost_milli": 784821000
+          }
+        }
+      }
+    },
+    "agent4": {
+      "warm": 183,
+      "calibration": 200,
+      "test": 24406,
+      "tail": 91,
+      "tail_batches": 91,
+      "windows": 122,
+      "events": 363650,
+      "loss": {
+        "old": {
+          "mse": 79.389846,
+          "mae": 7.207771
+        },
+        "no_gap": {
+          "mse": 78.019262,
+          "mae": 7.092158
+        },
+        "no_life": {
+          "mse": 78.94998,
+          "mae": 7.134698
+        },
+        "full": {
+          "mse": 78.091721,
+          "mae": 7.059391
+        }
+      },
+      "grid": {
+        "8/549": {
+          "lower_milli": 192386107,
+          "never": {
+            "reads": 363650,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 363650000
+          },
+          "gap8": {
+            "reads": 242768,
+            "writes": 7509,
+            "no_later": 340,
+            "cost_milli": 246890441
+          },
+          "freq8": {
+            "reads": 259025,
+            "writes": 7545,
+            "no_later": 269,
+            "cost_milli": 263167205
+          },
+          "old": {
+            "reads": 251831,
+            "writes": 7624,
+            "no_later": 240,
+            "cost_milli": 256016576
+          },
+          "no_gap": {
+            "reads": 251831,
+            "writes": 7624,
+            "no_later": 240,
+            "cost_milli": 256016576
+          },
+          "no_life": {
+            "reads": 251831,
+            "writes": 7624,
+            "no_later": 240,
+            "cost_milli": 256016576
+          },
+          "full": {
+            "reads": 251831,
+            "writes": 7624,
+            "no_later": 240,
+            "cost_milli": 256016576
+          },
+          "reserve": {
+            "reads": 252201,
+            "writes": 7624,
+            "no_later": 247,
+            "cost_milli": 256386576
+          }
+        },
+        "8/1000": {
+          "lower_milli": 195788000,
+          "never": {
+            "reads": 363650,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 363650000
+          },
+          "gap8": {
+            "reads": 242768,
+            "writes": 7509,
+            "no_later": 340,
+            "cost_milli": 250277000
+          },
+          "freq8": {
+            "reads": 259025,
+            "writes": 7545,
+            "no_later": 269,
+            "cost_milli": 266570000
+          },
+          "old": {
+            "reads": 251831,
+            "writes": 7624,
+            "no_later": 240,
+            "cost_milli": 259455000
+          },
+          "no_gap": {
+            "reads": 251831,
+            "writes": 7624,
+            "no_later": 240,
+            "cost_milli": 259455000
+          },
+          "no_life": {
+            "reads": 251831,
+            "writes": 7624,
+            "no_later": 240,
+            "cost_milli": 259455000
+          },
+          "full": {
+            "reads": 251831,
+            "writes": 7624,
+            "no_later": 240,
+            "cost_milli": 259455000
+          },
+          "reserve": {
+            "reads": 252103,
+            "writes": 7623,
+            "no_later": 247,
+            "cost_milli": 259726000
+          }
+        },
+        "8/3000": {
+          "lower_milli": 210662000,
+          "never": {
+            "reads": 363650,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 363650000
+          },
+          "gap8": {
+            "reads": 242768,
+            "writes": 7509,
+            "no_later": 340,
+            "cost_milli": 265295000
+          },
+          "freq8": {
+            "reads": 259025,
+            "writes": 7545,
+            "no_later": 269,
+            "cost_milli": 281660000
+          },
+          "old": {
+            "reads": 251831,
+            "writes": 7624,
+            "no_later": 240,
+            "cost_milli": 274703000
+          },
+          "no_gap": {
+            "reads": 251831,
+            "writes": 7624,
+            "no_later": 240,
+            "cost_milli": 274703000
+          },
+          "no_life": {
+            "reads": 251831,
+            "writes": 7624,
+            "no_later": 240,
+            "cost_milli": 274703000
+          },
+          "full": {
+            "reads": 251831,
+            "writes": 7624,
+            "no_later": 240,
+            "cost_milli": 274703000
+          },
+          "reserve": {
+            "reads": 250434,
+            "writes": 7621,
+            "no_later": 247,
+            "cost_milli": 273297000
+          }
+        },
+        "8/10000": {
+          "lower_milli": 259116000,
+          "never": {
+            "reads": 363650,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 363650000
+          },
+          "gap8": {
+            "reads": 242768,
+            "writes": 7509,
+            "no_later": 340,
+            "cost_milli": 317858000
+          },
+          "freq8": {
+            "reads": 259025,
+            "writes": 7545,
+            "no_later": 269,
+            "cost_milli": 334475000
+          },
+          "old": {
+            "reads": 251831,
+            "writes": 7624,
+            "no_later": 240,
+            "cost_milli": 328071000
+          },
+          "no_gap": {
+            "reads": 251831,
+            "writes": 7624,
+            "no_later": 240,
+            "cost_milli": 328071000
+          },
+          "no_life": {
+            "reads": 251831,
+            "writes": 7624,
+            "no_later": 240,
+            "cost_milli": 328071000
+          },
+          "full": {
+            "reads": 251831,
+            "writes": 7624,
+            "no_later": 240,
+            "cost_milli": 328071000
+          },
+          "reserve": {
+            "reads": 252132,
+            "writes": 7333,
+            "no_later": 271,
+            "cost_milli": 325462000
+          }
+        },
+        "32/549": {
+          "lower_milli": 44682191,
+          "never": {
+            "reads": 363650,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 363650000
+          },
+          "gap8": {
+            "reads": 67353,
+            "writes": 22644,
+            "no_later": 1389,
+            "cost_milli": 79784556
+          },
+          "freq8": {
+            "reads": 58393,
+            "writes": 23634,
+            "no_later": 1387,
+            "cost_milli": 71368066
+          },
+          "old": {
+            "reads": 44785,
+            "writes": 24278,
+            "no_later": 1250,
+            "cost_milli": 58113622
+          },
+          "no_gap": {
+            "reads": 44785,
+            "writes": 24278,
+            "no_later": 1250,
+            "cost_milli": 58113622
+          },
+          "no_life": {
+            "reads": 44785,
+            "writes": 24278,
+            "no_later": 1250,
+            "cost_milli": 58113622
+          },
+          "full": {
+            "reads": 44785,
+            "writes": 24278,
+            "no_later": 1250,
+            "cost_milli": 58113622
+          },
+          "reserve": {
+            "reads": 44860,
+            "writes": 24277,
+            "no_later": 1257,
+            "cost_milli": 58188073
+          }
+        },
+        "32/1000": {
+          "lower_milli": 55172000,
+          "never": {
+            "reads": 363650,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 363650000
+          },
+          "gap8": {
+            "reads": 67353,
+            "writes": 22644,
+            "no_later": 1389,
+            "cost_milli": 89997000
+          },
+          "freq8": {
+            "reads": 58393,
+            "writes": 23634,
+            "no_later": 1387,
+            "cost_milli": 82027000
+          },
+          "old": {
+            "reads": 44785,
+            "writes": 24278,
+            "no_later": 1250,
+            "cost_milli": 69063000
+          },
+          "no_gap": {
+            "reads": 44785,
+            "writes": 24278,
+            "no_later": 1250,
+            "cost_milli": 69063000
+          },
+          "no_life": {
+            "reads": 44785,
+            "writes": 24278,
+            "no_later": 1250,
+            "cost_milli": 69063000
+          },
+          "full": {
+            "reads": 44785,
+            "writes": 24278,
+            "no_later": 1250,
+            "cost_milli": 69063000
+          },
+          "reserve": {
+            "reads": 44883,
+            "writes": 24276,
+            "no_later": 1256,
+            "cost_milli": 69159000
+          }
+        },
+        "32/3000": {
+          "lower_milli": 98214000,
+          "never": {
+            "reads": 363650,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 363650000
+          },
+          "gap8": {
+            "reads": 67353,
+            "writes": 22644,
+            "no_later": 1389,
+            "cost_milli": 135285000
+          },
+          "freq8": {
+            "reads": 58393,
+            "writes": 23634,
+            "no_later": 1387,
+            "cost_milli": 129295000
+          },
+          "old": {
+            "reads": 44785,
+            "writes": 24278,
+            "no_later": 1250,
+            "cost_milli": 117619000
+          },
+          "no_gap": {
+            "reads": 45776,
+            "writes": 23921,
+            "no_later": 1189,
+            "cost_milli": 117539000
+          },
+          "no_life": {
+            "reads": 44785,
+            "writes": 24278,
+            "no_later": 1250,
+            "cost_milli": 117619000
+          },
+          "full": {
+            "reads": 45701,
+            "writes": 23970,
+            "no_later": 1188,
+            "cost_milli": 117611000
+          },
+          "reserve": {
+            "reads": 45895,
+            "writes": 23884,
+            "no_later": 1118,
+            "cost_milli": 117547000
+          }
+        },
+        "32/10000": {
+          "lower_milli": 212424000,
+          "never": {
+            "reads": 363650,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 363650000
+          },
+          "gap8": {
+            "reads": 67353,
+            "writes": 22644,
+            "no_later": 1389,
+            "cost_milli": 293793000
+          },
+          "freq8": {
+            "reads": 58393,
+            "writes": 23634,
+            "no_later": 1387,
+            "cost_milli": 294733000
+          },
+          "old": {
+            "reads": 48223,
+            "writes": 23596,
+            "no_later": 1146,
+            "cost_milli": 284183000
+          },
+          "no_gap": {
+            "reads": 49413,
+            "writes": 23344,
+            "no_later": 1044,
+            "cost_milli": 282853000
+          },
+          "no_life": {
+            "reads": 48162,
+            "writes": 23685,
+            "no_later": 1155,
+            "cost_milli": 285012000
+          },
+          "full": {
+            "reads": 48212,
+            "writes": 23446,
+            "no_later": 1045,
+            "cost_milli": 282672000
+          },
+          "reserve": {
+            "reads": 51181,
+            "writes": 23196,
+            "no_later": 1038,
+            "cost_milli": 283141000
+          }
+        }
+      }
+    },
+    "agent64": {
+      "warm": 245,
+      "calibration": 202,
+      "test": 24326,
+      "tail": 107,
+      "tail_batches": 107,
+      "windows": 121,
+      "events": 1049439,
+      "loss": {
+        "old": {
+          "mse": 2.230991,
+          "mae": 1.169202
+        },
+        "no_gap": {
+          "mse": 1.935992,
+          "mae": 1.058864
+        },
+        "no_life": {
+          "mse": 2.23137,
+          "mae": 1.169379
+        },
+        "full": {
+          "mse": 1.936335,
+          "mae": 1.058936
+        }
+      },
+      "grid": {
+        "8/549": {
+          "lower_milli": 998412456,
+          "never": {
+            "reads": 1049439,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 1049439000
+          },
+          "gap8": {
+            "reads": 1048371,
+            "writes": 477,
+            "no_later": 44,
+            "cost_milli": 1048632873
+          },
+          "freq8": {
+            "reads": 1022796,
+            "writes": 7744,
+            "no_later": 426,
+            "cost_milli": 1027047456
+          },
+          "old": {
+            "reads": 1022807,
+            "writes": 7744,
+            "no_later": 426,
+            "cost_milli": 1027058456
+          },
+          "no_gap": {
+            "reads": 1022807,
+            "writes": 7744,
+            "no_later": 426,
+            "cost_milli": 1027058456
+          },
+          "no_life": {
+            "reads": 1022807,
+            "writes": 7744,
+            "no_later": 426,
+            "cost_milli": 1027058456
+          },
+          "full": {
+            "reads": 1022807,
+            "writes": 7744,
+            "no_later": 426,
+            "cost_milli": 1027058456
+          },
+          "reserve": {
+            "reads": 1022802,
+            "writes": 7744,
+            "no_later": 431,
+            "cost_milli": 1027053456
+          }
+        },
+        "8/1000": {
+          "lower_milli": 1001905000,
+          "never": {
+            "reads": 1049439,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 1049439000
+          },
+          "gap8": {
+            "reads": 1048371,
+            "writes": 477,
+            "no_later": 44,
+            "cost_milli": 1048848000
+          },
+          "freq8": {
+            "reads": 1022796,
+            "writes": 7744,
+            "no_later": 426,
+            "cost_milli": 1030540000
+          },
+          "old": {
+            "reads": 1022807,
+            "writes": 7744,
+            "no_later": 426,
+            "cost_milli": 1030551000
+          },
+          "no_gap": {
+            "reads": 1022807,
+            "writes": 7744,
+            "no_later": 426,
+            "cost_milli": 1030551000
+          },
+          "no_life": {
+            "reads": 1022807,
+            "writes": 7744,
+            "no_later": 426,
+            "cost_milli": 1030551000
+          },
+          "full": {
+            "reads": 1022807,
+            "writes": 7744,
+            "no_later": 426,
+            "cost_milli": 1030551000
+          },
+          "reserve": {
+            "reads": 1022766,
+            "writes": 7744,
+            "no_later": 422,
+            "cost_milli": 1030510000
+          }
+        },
+        "8/3000": {
+          "lower_milli": 1017393000,
+          "never": {
+            "reads": 1049439,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 1049439000
+          },
+          "gap8": {
+            "reads": 1048371,
+            "writes": 477,
+            "no_later": 44,
+            "cost_milli": 1049802000
+          },
+          "freq8": {
+            "reads": 1022796,
+            "writes": 7744,
+            "no_later": 426,
+            "cost_milli": 1046028000
+          },
+          "old": {
+            "reads": 1028060,
+            "writes": 6137,
+            "no_later": 363,
+            "cost_milli": 1046471000
+          },
+          "no_gap": {
+            "reads": 1023278,
+            "writes": 7552,
+            "no_later": 422,
+            "cost_milli": 1045934000
+          },
+          "no_life": {
+            "reads": 1028015,
+            "writes": 6137,
+            "no_later": 366,
+            "cost_milli": 1046426000
+          },
+          "full": {
+            "reads": 1023304,
+            "writes": 7552,
+            "no_later": 422,
+            "cost_milli": 1045960000
+          },
+          "reserve": {
+            "reads": 1021159,
+            "writes": 7546,
+            "no_later": 498,
+            "cost_milli": 1043797000
+          }
+        },
+        "8/10000": {
+          "lower_milli": 1049412000,
+          "never": {
+            "reads": 1049439,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 1049439000
+          },
+          "gap8": {
+            "reads": 1048371,
+            "writes": 477,
+            "no_later": 44,
+            "cost_milli": 1053141000
+          },
+          "freq8": {
+            "reads": 1022796,
+            "writes": 7744,
+            "no_later": 426,
+            "cost_milli": 1100236000
+          },
+          "old": {
+            "reads": 1049439,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 1049439000
+          },
+          "no_gap": {
+            "reads": 1049439,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 1049439000
+          },
+          "no_life": {
+            "reads": 1049439,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 1049439000
+          },
+          "full": {
+            "reads": 1049439,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 1049439000
+          },
+          "reserve": {
+            "reads": 1049439,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 1049439000
+          }
+        },
+        "32/549": {
+          "lower_milli": 874797824,
+          "never": {
+            "reads": 1049439,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 1049439000
+          },
+          "gap8": {
+            "reads": 1048136,
+            "writes": 717,
+            "no_later": 182,
+            "cost_milli": 1048529633
+          },
+          "freq8": {
+            "reads": 945353,
+            "writes": 30976,
+            "no_later": 2445,
+            "cost_milli": 962358824
+          },
+          "old": {
+            "reads": 945254,
+            "writes": 30976,
+            "no_later": 2438,
+            "cost_milli": 962259824
+          },
+          "no_gap": {
+            "reads": 945254,
+            "writes": 30976,
+            "no_later": 2438,
+            "cost_milli": 962259824
+          },
+          "no_life": {
+            "reads": 945254,
+            "writes": 30976,
+            "no_later": 2438,
+            "cost_milli": 962259824
+          },
+          "full": {
+            "reads": 945254,
+            "writes": 30976,
+            "no_later": 2438,
+            "cost_milli": 962259824
+          },
+          "reserve": {
+            "reads": 945252,
+            "writes": 30976,
+            "no_later": 2442,
+            "cost_milli": 962257824
+          }
+        },
+        "32/1000": {
+          "lower_milli": 888768000,
+          "never": {
+            "reads": 1049439,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 1049439000
+          },
+          "gap8": {
+            "reads": 1048136,
+            "writes": 717,
+            "no_later": 182,
+            "cost_milli": 1048853000
+          },
+          "freq8": {
+            "reads": 945353,
+            "writes": 30976,
+            "no_later": 2445,
+            "cost_milli": 976329000
+          },
+          "old": {
+            "reads": 945254,
+            "writes": 30976,
+            "no_later": 2438,
+            "cost_milli": 976230000
+          },
+          "no_gap": {
+            "reads": 945254,
+            "writes": 30976,
+            "no_later": 2438,
+            "cost_milli": 976230000
+          },
+          "no_life": {
+            "reads": 945254,
+            "writes": 30976,
+            "no_later": 2438,
+            "cost_milli": 976230000
+          },
+          "full": {
+            "reads": 945254,
+            "writes": 30976,
+            "no_later": 2438,
+            "cost_milli": 976230000
+          },
+          "reserve": {
+            "reads": 945238,
+            "writes": 30976,
+            "no_later": 2440,
+            "cost_milli": 976214000
+          }
+        },
+        "32/3000": {
+          "lower_milli": 950696000,
+          "never": {
+            "reads": 1049439,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 1049439000
+          },
+          "gap8": {
+            "reads": 1048136,
+            "writes": 717,
+            "no_later": 182,
+            "cost_milli": 1050287000
+          },
+          "freq8": {
+            "reads": 945353,
+            "writes": 30976,
+            "no_later": 2445,
+            "cost_milli": 1038281000
+          },
+          "old": {
+            "reads": 1014147,
+            "writes": 11083,
+            "no_later": 785,
+            "cost_milli": 1047396000
+          },
+          "no_gap": {
+            "reads": 942303,
+            "writes": 29890,
+            "no_later": 1395,
+            "cost_milli": 1031973000
+          },
+          "no_life": {
+            "reads": 1013831,
+            "writes": 11177,
+            "no_later": 790,
+            "cost_milli": 1047362000
+          },
+          "full": {
+            "reads": 942361,
+            "writes": 29889,
+            "no_later": 1396,
+            "cost_milli": 1032028000
+          },
+          "reserve": {
+            "reads": 940515,
+            "writes": 29800,
+            "no_later": 1475,
+            "cost_milli": 1029915000
+          }
+        },
+        "32/10000": {
+          "lower_milli": 1049412000,
+          "never": {
+            "reads": 1049439,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 1049439000
+          },
+          "gap8": {
+            "reads": 1048136,
+            "writes": 717,
+            "no_later": 182,
+            "cost_milli": 1055306000
+          },
+          "freq8": {
+            "reads": 945353,
+            "writes": 30976,
+            "no_later": 2445,
+            "cost_milli": 1255113000
+          },
+          "old": {
+            "reads": 1049439,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 1049439000
+          },
+          "no_gap": {
+            "reads": 1049439,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 1049439000
+          },
+          "no_life": {
+            "reads": 1049439,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 1049439000
+          },
+          "full": {
+            "reads": 1049439,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 1049439000
+          },
+          "reserve": {
+            "reads": 1049439,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 1049439000
+          }
+        }
+      }
+    },
+    "traceA": {
+      "warm": 180,
+      "calibration": 200,
+      "test": 42538,
+      "tail": 140,
+      "tail_batches": 139,
+      "windows": 212,
+      "events": 92323,
+      "loss": {
+        "old": {
+          "mse": 42.383516,
+          "mae": 2.20084
+        },
+        "no_gap": {
+          "mse": 24.434285,
+          "mae": 1.463789
+        },
+        "no_life": {
+          "mse": 33.409313,
+          "mae": 1.956011
+        },
+        "full": {
+          "mse": 21.391508,
+          "mae": 1.389429
+        }
+      },
+      "grid": {
+        "8/549": {
+          "lower_milli": 75986381,
+          "never": {
+            "reads": 92341,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 92341000
+          },
+          "gap8": {
+            "reads": 77563,
+            "writes": 479,
+            "no_later": 56,
+            "cost_milli": 77825971
+          },
+          "freq8": {
+            "reads": 75918,
+            "writes": 4280,
+            "no_later": 3445,
+            "cost_milli": 78267720
+          },
+          "old": {
+            "reads": 75966,
+            "writes": 2528,
+            "no_later": 1718,
+            "cost_milli": 77353872
+          },
+          "no_gap": {
+            "reads": 75968,
+            "writes": 2260,
+            "no_later": 1452,
+            "cost_milli": 77208740
+          },
+          "no_life": {
+            "reads": 75966,
+            "writes": 2529,
+            "no_later": 1719,
+            "cost_milli": 77354421
+          },
+          "full": {
+            "reads": 75970,
+            "writes": 2258,
+            "no_later": 1452,
+            "cost_milli": 77209642
+          },
+          "reserve": {
+            "reads": 75971,
+            "writes": 2257,
+            "no_later": 1451,
+            "cost_milli": 77210093
+          }
+        },
+        "8/1000": {
+          "lower_milli": 76694000,
+          "never": {
+            "reads": 92341,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 92341000
+          },
+          "gap8": {
+            "reads": 77563,
+            "writes": 479,
+            "no_later": 56,
+            "cost_milli": 78042000
+          },
+          "freq8": {
+            "reads": 75918,
+            "writes": 4280,
+            "no_later": 3445,
+            "cost_milli": 80198000
+          },
+          "old": {
+            "reads": 75981,
+            "writes": 2479,
+            "no_later": 1679,
+            "cost_milli": 78460000
+          },
+          "no_gap": {
+            "reads": 75986,
+            "writes": 1859,
+            "no_later": 1063,
+            "cost_milli": 77845000
+          },
+          "no_life": {
+            "reads": 75981,
+            "writes": 2481,
+            "no_later": 1681,
+            "cost_milli": 78462000
+          },
+          "full": {
+            "reads": 75990,
+            "writes": 1855,
+            "no_later": 1063,
+            "cost_milli": 77845000
+          },
+          "reserve": {
+            "reads": 75990,
+            "writes": 1846,
+            "no_later": 1054,
+            "cost_milli": 77836000
+          }
+        },
+        "8/3000": {
+          "lower_milli": 77957000,
+          "never": {
+            "reads": 92341,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 92341000
+          },
+          "gap8": {
+            "reads": 77563,
+            "writes": 479,
+            "no_later": 56,
+            "cost_milli": 79000000
+          },
+          "freq8": {
+            "reads": 75918,
+            "writes": 4280,
+            "no_later": 3445,
+            "cost_milli": 88758000
+          },
+          "old": {
+            "reads": 75995,
+            "writes": 2456,
+            "no_later": 1667,
+            "cost_milli": 83363000
+          },
+          "no_gap": {
+            "reads": 76140,
+            "writes": 1487,
+            "no_later": 764,
+            "cost_milli": 80601000
+          },
+          "no_life": {
+            "reads": 75995,
+            "writes": 2456,
+            "no_later": 1667,
+            "cost_milli": 83363000
+          },
+          "full": {
+            "reads": 76140,
+            "writes": 1487,
+            "no_later": 764,
+            "cost_milli": 80601000
+          },
+          "reserve": {
+            "reads": 76140,
+            "writes": 1487,
+            "no_later": 764,
+            "cost_milli": 80601000
+          }
+        },
+        "8/10000": {
+          "lower_milli": 80175000,
+          "never": {
+            "reads": 92341,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 92341000
+          },
+          "gap8": {
+            "reads": 77563,
+            "writes": 479,
+            "no_later": 56,
+            "cost_milli": 82353000
+          },
+          "freq8": {
+            "reads": 75918,
+            "writes": 4280,
+            "no_later": 3445,
+            "cost_milli": 118718000
+          },
+          "old": {
+            "reads": 76143,
+            "writes": 1478,
+            "no_later": 720,
+            "cost_milli": 90923000
+          },
+          "no_gap": {
+            "reads": 76371,
+            "writes": 1380,
+            "no_later": 730,
+            "cost_milli": 90171000
+          },
+          "no_life": {
+            "reads": 76265,
+            "writes": 1454,
+            "no_later": 720,
+            "cost_milli": 90805000
+          },
+          "full": {
+            "reads": 76311,
+            "writes": 1400,
+            "no_later": 732,
+            "cost_milli": 90311000
+          },
+          "reserve": {
+            "reads": 76311,
+            "writes": 1400,
+            "no_later": 732,
+            "cost_milli": 90311000
+          }
+        },
+        "32/549": {
+          "lower_milli": 75986381,
+          "never": {
+            "reads": 92341,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 92341000
+          },
+          "gap8": {
+            "reads": 77563,
+            "writes": 479,
+            "no_later": 56,
+            "cost_milli": 77825971
+          },
+          "freq8": {
+            "reads": 75903,
+            "writes": 5362,
+            "no_later": 4521,
+            "cost_milli": 78846738
+          },
+          "old": {
+            "reads": 75952,
+            "writes": 2817,
+            "no_later": 2002,
+            "cost_milli": 77498533
+          },
+          "no_gap": {
+            "reads": 75954,
+            "writes": 2434,
+            "no_later": 1621,
+            "cost_milli": 77290266
+          },
+          "no_life": {
+            "reads": 75952,
+            "writes": 2818,
+            "no_later": 2003,
+            "cost_milli": 77499082
+          },
+          "full": {
+            "reads": 75956,
+            "writes": 2432,
+            "no_later": 1621,
+            "cost_milli": 77291168
+          },
+          "reserve": {
+            "reads": 75956,
+            "writes": 2432,
+            "no_later": 1621,
+            "cost_milli": 77291168
+          }
+        },
+        "32/1000": {
+          "lower_milli": 76694000,
+          "never": {
+            "reads": 92341,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 92341000
+          },
+          "gap8": {
+            "reads": 77563,
+            "writes": 479,
+            "no_later": 56,
+            "cost_milli": 78042000
+          },
+          "freq8": {
+            "reads": 75903,
+            "writes": 5362,
+            "no_later": 4521,
+            "cost_milli": 81265000
+          },
+          "old": {
+            "reads": 75967,
+            "writes": 2763,
+            "no_later": 1958,
+            "cost_milli": 78730000
+          },
+          "no_gap": {
+            "reads": 75978,
+            "writes": 1944,
+            "no_later": 1144,
+            "cost_milli": 77922000
+          },
+          "no_life": {
+            "reads": 75967,
+            "writes": 2765,
+            "no_later": 1960,
+            "cost_milli": 78732000
+          },
+          "full": {
+            "reads": 75982,
+            "writes": 1940,
+            "no_later": 1144,
+            "cost_milli": 77922000
+          },
+          "reserve": {
+            "reads": 75982,
+            "writes": 1940,
+            "no_later": 1144,
+            "cost_milli": 77922000
+          }
+        },
+        "32/3000": {
+          "lower_milli": 77957000,
+          "never": {
+            "reads": 92341,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 92341000
+          },
+          "gap8": {
+            "reads": 77563,
+            "writes": 479,
+            "no_later": 56,
+            "cost_milli": 79000000
+          },
+          "freq8": {
+            "reads": 75903,
+            "writes": 5362,
+            "no_later": 4521,
+            "cost_milli": 91989000
+          },
+          "old": {
+            "reads": 75981,
+            "writes": 2740,
+            "no_later": 1946,
+            "cost_milli": 84201000
+          },
+          "no_gap": {
+            "reads": 76136,
+            "writes": 1569,
+            "no_later": 844,
+            "cost_milli": 80843000
+          },
+          "no_life": {
+            "reads": 75981,
+            "writes": 2740,
+            "no_later": 1946,
+            "cost_milli": 84201000
+          },
+          "full": {
+            "reads": 76136,
+            "writes": 1569,
+            "no_later": 844,
+            "cost_milli": 80843000
+          },
+          "reserve": {
+            "reads": 76136,
+            "writes": 1569,
+            "no_later": 844,
+            "cost_milli": 80843000
+          }
+        },
+        "32/10000": {
+          "lower_milli": 80175000,
+          "never": {
+            "reads": 92341,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 92341000
+          },
+          "gap8": {
+            "reads": 77563,
+            "writes": 479,
+            "no_later": 56,
+            "cost_milli": 82353000
+          },
+          "freq8": {
+            "reads": 75903,
+            "writes": 5362,
+            "no_later": 4521,
+            "cost_milli": 129523000
+          },
+          "old": {
+            "reads": 76143,
+            "writes": 1482,
+            "no_later": 724,
+            "cost_milli": 90963000
+          },
+          "no_gap": {
+            "reads": 76367,
+            "writes": 1462,
+            "no_later": 810,
+            "cost_milli": 90987000
+          },
+          "no_life": {
+            "reads": 76265,
+            "writes": 1458,
+            "no_later": 724,
+            "cost_milli": 90845000
+          },
+          "full": {
+            "reads": 76307,
+            "writes": 1482,
+            "no_later": 812,
+            "cost_milli": 91127000
+          },
+          "reserve": {
+            "reads": 76307,
+            "writes": 1482,
+            "no_later": 812,
+            "cost_milli": 91127000
+          }
+        }
+      }
+    },
+    "traceB": {
+      "warm": 183,
+      "calibration": 200,
+      "test": 172220,
+      "tail": 197,
+      "tail_batches": 193,
+      "windows": 850,
+      "events": 102214,
+      "loss": {
+        "old": {
+          "mse": 65.432042,
+          "mae": 3.900852
+        },
+        "no_gap": {
+          "mse": 45.866321,
+          "mae": 3.012329
+        },
+        "no_life": {
+          "mse": 58.494871,
+          "mae": 3.620567
+        },
+        "full": {
+          "mse": 42.677045,
+          "mae": 2.884228
+        }
+      },
+      "grid": {
+        "8/549": {
+          "lower_milli": 60452658,
+          "never": {
+            "reads": 102340,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 102340000
+          },
+          "gap8": {
+            "reads": 74249,
+            "writes": 4161,
+            "no_later": 1856,
+            "cost_milli": 76533389
+          },
+          "freq8": {
+            "reads": 53582,
+            "writes": 41170,
+            "no_later": 26855,
+            "cost_milli": 76184330
+          },
+          "old": {
+            "reads": 56681,
+            "writes": 27496,
+            "no_later": 15521,
+            "cost_milli": 71776304
+          },
+          "no_gap": {
+            "reads": 56261,
+            "writes": 28275,
+            "no_later": 16015,
+            "cost_milli": 71783975
+          },
+          "no_life": {
+            "reads": 56323,
+            "writes": 28219,
+            "no_later": 16004,
+            "cost_milli": 71815231
+          },
+          "full": {
+            "reads": 56207,
+            "writes": 28432,
+            "no_later": 16133,
+            "cost_milli": 71816168
+          },
+          "reserve": {
+            "reads": 56429,
+            "writes": 28035,
+            "no_later": 15868,
+            "cost_milli": 71820215
+          }
+        },
+        "8/1000": {
+          "lower_milli": 67417000,
+          "never": {
+            "reads": 102340,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 102340000
+          },
+          "gap8": {
+            "reads": 74249,
+            "writes": 4161,
+            "no_later": 1856,
+            "cost_milli": 78410000
+          },
+          "freq8": {
+            "reads": 53582,
+            "writes": 41170,
+            "no_later": 26855,
+            "cost_milli": 94752000
+          },
+          "old": {
+            "reads": 57064,
+            "writes": 26942,
+            "no_later": 15157,
+            "cost_milli": 84006000
+          },
+          "no_gap": {
+            "reads": 61895,
+            "writes": 17283,
+            "no_later": 8609,
+            "cost_milli": 79178000
+          },
+          "no_life": {
+            "reads": 57033,
+            "writes": 27010,
+            "no_later": 15198,
+            "cost_milli": 84043000
+          },
+          "full": {
+            "reads": 61906,
+            "writes": 17279,
+            "no_later": 8605,
+            "cost_milli": 79185000
+          },
+          "reserve": {
+            "reads": 61918,
+            "writes": 17258,
+            "no_later": 8595,
+            "cost_milli": 79176000
+          }
+        },
+        "8/3000": {
+          "lower_milli": 76886000,
+          "never": {
+            "reads": 102340,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 102340000
+          },
+          "gap8": {
+            "reads": 74249,
+            "writes": 4161,
+            "no_later": 1856,
+            "cost_milli": 86732000
+          },
+          "freq8": {
+            "reads": 53582,
+            "writes": 41170,
+            "no_later": 26855,
+            "cost_milli": 177092000
+          },
+          "old": {
+            "reads": 70709,
+            "writes": 6688,
+            "no_later": 2498,
+            "cost_milli": 90773000
+          },
+          "no_gap": {
+            "reads": 71295,
+            "writes": 6072,
+            "no_later": 2475,
+            "cost_milli": 89511000
+          },
+          "no_life": {
+            "reads": 74695,
+            "writes": 2943,
+            "no_later": 917,
+            "cost_milli": 83524000
+          },
+          "full": {
+            "reads": 71279,
+            "writes": 6116,
+            "no_later": 2495,
+            "cost_milli": 89627000
+          },
+          "reserve": {
+            "reads": 71283,
+            "writes": 6112,
+            "no_later": 2493,
+            "cost_milli": 89619000
+          }
+        },
+        "8/10000": {
+          "lower_milli": 82829000,
+          "never": {
+            "reads": 102340,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 102340000
+          },
+          "gap8": {
+            "reads": 74249,
+            "writes": 4161,
+            "no_later": 1856,
+            "cost_milli": 115859000
+          },
+          "freq8": {
+            "reads": 53582,
+            "writes": 41170,
+            "no_later": 26855,
+            "cost_milli": 465282000
+          },
+          "old": {
+            "reads": 77678,
+            "writes": 1249,
+            "no_later": 206,
+            "cost_milli": 90168000
+          },
+          "no_gap": {
+            "reads": 74617,
+            "writes": 2617,
+            "no_later": 704,
+            "cost_milli": 100787000
+          },
+          "no_life": {
+            "reads": 75213,
+            "writes": 2495,
+            "no_later": 738,
+            "cost_milli": 100163000
+          },
+          "full": {
+            "reads": 76244,
+            "writes": 1642,
+            "no_later": 367,
+            "cost_milli": 92664000
+          },
+          "reserve": {
+            "reads": 76244,
+            "writes": 1642,
+            "no_later": 367,
+            "cost_milli": 92664000
+          }
+        },
+        "32/549": {
+          "lower_milli": 60442736,
+          "never": {
+            "reads": 102340,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 102340000
+          },
+          "gap8": {
+            "reads": 74249,
+            "writes": 4161,
+            "no_later": 1856,
+            "cost_milli": 76533389
+          },
+          "freq8": {
+            "reads": 52601,
+            "writes": 45678,
+            "no_later": 30644,
+            "cost_milli": 77678222
+          },
+          "old": {
+            "reads": 56379,
+            "writes": 28067,
+            "no_later": 15897,
+            "cost_milli": 71787783
+          },
+          "no_gap": {
+            "reads": 55904,
+            "writes": 28916,
+            "no_later": 16432,
+            "cost_milli": 71778884
+          },
+          "no_life": {
+            "reads": 55985,
+            "writes": 28860,
+            "no_later": 16432,
+            "cost_milli": 71829140
+          },
+          "full": {
+            "reads": 55847,
+            "writes": 29097,
+            "no_later": 16571,
+            "cost_milli": 71821253
+          },
+          "reserve": {
+            "reads": 55847,
+            "writes": 29097,
+            "no_later": 16571,
+            "cost_milli": 71821253
+          }
+        },
+        "32/1000": {
+          "lower_milli": 67417000,
+          "never": {
+            "reads": 102340,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 102340000
+          },
+          "gap8": {
+            "reads": 74249,
+            "writes": 4161,
+            "no_later": 1856,
+            "cost_milli": 78410000
+          },
+          "freq8": {
+            "reads": 52601,
+            "writes": 45678,
+            "no_later": 30644,
+            "cost_milli": 98279000
+          },
+          "old": {
+            "reads": 56793,
+            "writes": 27459,
+            "no_later": 15504,
+            "cost_milli": 84252000
+          },
+          "no_gap": {
+            "reads": 61839,
+            "writes": 17342,
+            "no_later": 8638,
+            "cost_milli": 79181000
+          },
+          "no_life": {
+            "reads": 56758,
+            "writes": 27535,
+            "no_later": 15550,
+            "cost_milli": 84293000
+          },
+          "full": {
+            "reads": 61850,
+            "writes": 17338,
+            "no_later": 8634,
+            "cost_milli": 79188000
+          },
+          "reserve": {
+            "reads": 61850,
+            "writes": 17338,
+            "no_later": 8634,
+            "cost_milli": 79188000
+          }
+        },
+        "32/3000": {
+          "lower_milli": 76886000,
+          "never": {
+            "reads": 102340,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 102340000
+          },
+          "gap8": {
+            "reads": 74249,
+            "writes": 4161,
+            "no_later": 1856,
+            "cost_milli": 86732000
+          },
+          "freq8": {
+            "reads": 52601,
+            "writes": 45678,
+            "no_later": 30644,
+            "cost_milli": 189635000
+          },
+          "old": {
+            "reads": 70708,
+            "writes": 6690,
+            "no_later": 2499,
+            "cost_milli": 90778000
+          },
+          "no_gap": {
+            "reads": 71294,
+            "writes": 6079,
+            "no_later": 2481,
+            "cost_milli": 89531000
+          },
+          "no_life": {
+            "reads": 74694,
+            "writes": 2945,
+            "no_later": 918,
+            "cost_milli": 83529000
+          },
+          "full": {
+            "reads": 71278,
+            "writes": 6123,
+            "no_later": 2501,
+            "cost_milli": 89647000
+          },
+          "reserve": {
+            "reads": 71278,
+            "writes": 6123,
+            "no_later": 2501,
+            "cost_milli": 89647000
+          }
+        },
+        "32/10000": {
+          "lower_milli": 82829000,
+          "never": {
+            "reads": 102340,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 102340000
+          },
+          "gap8": {
+            "reads": 74249,
+            "writes": 4161,
+            "no_later": 1856,
+            "cost_milli": 115859000
+          },
+          "freq8": {
+            "reads": 52601,
+            "writes": 45678,
+            "no_later": 30644,
+            "cost_milli": 509381000
+          },
+          "old": {
+            "reads": 77678,
+            "writes": 1249,
+            "no_later": 206,
+            "cost_milli": 90168000
+          },
+          "no_gap": {
+            "reads": 74617,
+            "writes": 2617,
+            "no_later": 704,
+            "cost_milli": 100787000
+          },
+          "no_life": {
+            "reads": 75213,
+            "writes": 2495,
+            "no_later": 738,
+            "cost_milli": 100163000
+          },
+          "full": {
+            "reads": 76244,
+            "writes": 1642,
+            "no_later": 367,
+            "cost_milli": 92664000
+          },
+          "reserve": {
+            "reads": 76244,
+            "writes": 1642,
+            "no_later": 367,
+            "cost_milli": 92664000
+          }
+        }
+      }
+    },
+    "thinking": {
+      "warm": 183,
+      "calibration": 202,
+      "test": 10237,
+      "tail": 190,
+      "tail_batches": 189,
+      "windows": 51,
+      "events": 35672,
+      "loss": {
+        "old": {
+          "mse": 310.450035,
+          "mae": 10.973951
+        },
+        "no_gap": {
+          "mse": 239.885341,
+          "mae": 8.977204
+        },
+        "no_life": {
+          "mse": 241.575585,
+          "mae": 9.561968
+        },
+        "full": {
+          "mse": 192.845279,
+          "mae": 8.123447
+        }
+      },
+      "grid": {
+        "8/549": {
+          "lower_milli": 12178990,
+          "never": {
+            "reads": 35679,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 35679000
+          },
+          "gap8": {
+            "reads": 15419,
+            "writes": 743,
+            "no_later": 62,
+            "cost_milli": 15826907
+          },
+          "freq8": {
+            "reads": 13293,
+            "writes": 1839,
+            "no_later": 481,
+            "cost_milli": 14302611
+          },
+          "old": {
+            "reads": 12924,
+            "writes": 2237,
+            "no_later": 605,
+            "cost_milli": 14152113
+          },
+          "no_gap": {
+            "reads": 12955,
+            "writes": 2208,
+            "no_later": 614,
+            "cost_milli": 14167192
+          },
+          "no_life": {
+            "reads": 12930,
+            "writes": 2216,
+            "no_later": 590,
+            "cost_milli": 14146584
+          },
+          "full": {
+            "reads": 12959,
+            "writes": 2216,
+            "no_later": 626,
+            "cost_milli": 14175584
+          },
+          "reserve": {
+            "reads": 13280,
+            "writes": 2041,
+            "no_later": 573,
+            "cost_milli": 14400509
+          }
+        },
+        "8/1000": {
+          "lower_milli": 13311000,
+          "never": {
+            "reads": 35679,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 35679000
+          },
+          "gap8": {
+            "reads": 15419,
+            "writes": 743,
+            "no_later": 62,
+            "cost_milli": 16162000
+          },
+          "freq8": {
+            "reads": 13293,
+            "writes": 1839,
+            "no_later": 481,
+            "cost_milli": 15132000
+          },
+          "old": {
+            "reads": 13337,
+            "writes": 1778,
+            "no_later": 384,
+            "cost_milli": 15115000
+          },
+          "no_gap": {
+            "reads": 13386,
+            "writes": 1841,
+            "no_later": 389,
+            "cost_milli": 15227000
+          },
+          "no_life": {
+            "reads": 13307,
+            "writes": 1738,
+            "no_later": 337,
+            "cost_milli": 15045000
+          },
+          "full": {
+            "reads": 13332,
+            "writes": 1799,
+            "no_later": 371,
+            "cost_milli": 15131000
+          },
+          "reserve": {
+            "reads": 13592,
+            "writes": 1656,
+            "no_later": 305,
+            "cost_milli": 15248000
+          }
+        },
+        "8/3000": {
+          "lower_milli": 16102000,
+          "never": {
+            "reads": 35679,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 35679000
+          },
+          "gap8": {
+            "reads": 15419,
+            "writes": 743,
+            "no_later": 62,
+            "cost_milli": 17648000
+          },
+          "freq8": {
+            "reads": 13293,
+            "writes": 1839,
+            "no_later": 481,
+            "cost_milli": 18810000
+          },
+          "old": {
+            "reads": 14306,
+            "writes": 1322,
+            "no_later": 179,
+            "cost_milli": 18272000
+          },
+          "no_gap": {
+            "reads": 14396,
+            "writes": 1232,
+            "no_later": 144,
+            "cost_milli": 18092000
+          },
+          "no_life": {
+            "reads": 13778,
+            "writes": 1322,
+            "no_later": 167,
+            "cost_milli": 17744000
+          },
+          "full": {
+            "reads": 13978,
+            "writes": 1243,
+            "no_later": 147,
+            "cost_milli": 17707000
+          },
+          "reserve": {
+            "reads": 14212,
+            "writes": 1210,
+            "no_later": 139,
+            "cost_milli": 17842000
+          }
+        },
+        "8/10000": {
+          "lower_milli": 20108000,
+          "never": {
+            "reads": 35679,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 35679000
+          },
+          "gap8": {
+            "reads": 15419,
+            "writes": 743,
+            "no_later": 62,
+            "cost_milli": 22849000
+          },
+          "freq8": {
+            "reads": 13293,
+            "writes": 1839,
+            "no_later": 481,
+            "cost_milli": 31683000
+          },
+          "old": {
+            "reads": 14776,
+            "writes": 1208,
+            "no_later": 132,
+            "cost_milli": 26856000
+          },
+          "no_gap": {
+            "reads": 15033,
+            "writes": 976,
+            "no_later": 77,
+            "cost_milli": 24793000
+          },
+          "no_life": {
+            "reads": 14772,
+            "writes": 1213,
+            "no_later": 138,
+            "cost_milli": 26902000
+          },
+          "full": {
+            "reads": 15034,
+            "writes": 988,
+            "no_later": 84,
+            "cost_milli": 24914000
+          },
+          "reserve": {
+            "reads": 15144,
+            "writes": 961,
+            "no_later": 81,
+            "cost_milli": 24754000
+          }
+        },
+        "32/549": {
+          "lower_milli": 11570482,
+          "never": {
+            "reads": 35679,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 35679000
+          },
+          "gap8": {
+            "reads": 15415,
+            "writes": 746,
+            "no_later": 63,
+            "cost_milli": 15824554
+          },
+          "freq8": {
+            "reads": 12986,
+            "writes": 1987,
+            "no_later": 549,
+            "cost_milli": 14076863
+          },
+          "old": {
+            "reads": 12479,
+            "writes": 2716,
+            "no_later": 882,
+            "cost_milli": 13970084
+          },
+          "no_gap": {
+            "reads": 12536,
+            "writes": 2717,
+            "no_later": 942,
+            "cost_milli": 14027633
+          },
+          "no_life": {
+            "reads": 12476,
+            "writes": 2649,
+            "no_later": 812,
+            "cost_milli": 13930301
+          },
+          "full": {
+            "reads": 12543,
+            "writes": 2668,
+            "no_later": 900,
+            "cost_milli": 14007732
+          },
+          "reserve": {
+            "reads": 12543,
+            "writes": 2668,
+            "no_later": 900,
+            "cost_milli": 14007732
+          }
+        },
+        "32/1000": {
+          "lower_milli": 13112000,
+          "never": {
+            "reads": 35679,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 35679000
+          },
+          "gap8": {
+            "reads": 15415,
+            "writes": 746,
+            "no_later": 63,
+            "cost_milli": 16161000
+          },
+          "freq8": {
+            "reads": 12986,
+            "writes": 1987,
+            "no_later": 549,
+            "cost_milli": 14973000
+          },
+          "old": {
+            "reads": 13011,
+            "writes": 1992,
+            "no_later": 487,
+            "cost_milli": 15003000
+          },
+          "no_gap": {
+            "reads": 13048,
+            "writes": 2059,
+            "no_later": 484,
+            "cost_milli": 15107000
+          },
+          "no_life": {
+            "reads": 12997,
+            "writes": 1920,
+            "no_later": 417,
+            "cost_milli": 14917000
+          },
+          "full": {
+            "reads": 13012,
+            "writes": 1997,
+            "no_later": 457,
+            "cost_milli": 15009000
+          },
+          "reserve": {
+            "reads": 13012,
+            "writes": 1997,
+            "no_later": 457,
+            "cost_milli": 15009000
+          }
+        },
+        "32/3000": {
+          "lower_milli": 16086000,
+          "never": {
+            "reads": 35679,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 35679000
+          },
+          "gap8": {
+            "reads": 15415,
+            "writes": 746,
+            "no_later": 63,
+            "cost_milli": 17653000
+          },
+          "freq8": {
+            "reads": 12986,
+            "writes": 1987,
+            "no_later": 549,
+            "cost_milli": 18947000
+          },
+          "old": {
+            "reads": 14144,
+            "writes": 1382,
+            "no_later": 193,
+            "cost_milli": 18290000
+          },
+          "no_gap": {
+            "reads": 14244,
+            "writes": 1273,
+            "no_later": 145,
+            "cost_milli": 18063000
+          },
+          "no_life": {
+            "reads": 13554,
+            "writes": 1376,
+            "no_later": 175,
+            "cost_milli": 17682000
+          },
+          "full": {
+            "reads": 13760,
+            "writes": 1290,
+            "no_later": 153,
+            "cost_milli": 17630000
+          },
+          "reserve": {
+            "reads": 13760,
+            "writes": 1290,
+            "no_later": 153,
+            "cost_milli": 17630000
+          }
+        },
+        "32/10000": {
+          "lower_milli": 20108000,
+          "never": {
+            "reads": 35679,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 35679000
+          },
+          "gap8": {
+            "reads": 15415,
+            "writes": 746,
+            "no_later": 63,
+            "cost_milli": 22875000
+          },
+          "freq8": {
+            "reads": 12986,
+            "writes": 1987,
+            "no_later": 549,
+            "cost_milli": 32856000
+          },
+          "old": {
+            "reads": 14641,
+            "writes": 1251,
+            "no_later": 136,
+            "cost_milli": 27151000
+          },
+          "no_gap": {
+            "reads": 14933,
+            "writes": 990,
+            "no_later": 77,
+            "cost_milli": 24833000
+          },
+          "no_life": {
+            "reads": 14637,
+            "writes": 1257,
+            "no_later": 143,
+            "cost_milli": 27207000
+          },
+          "full": {
+            "reads": 14934,
+            "writes": 1002,
+            "no_later": 84,
+            "cost_milli": 24954000
+          },
+          "reserve": {
+            "reads": 14934,
+            "writes": 1002,
+            "no_later": 84,
+            "cost_milli": 24954000
+          }
+        }
+      }
+    },
+    "coder": {
+      "warm": 180,
+      "calibration": 200,
+      "test": 42525,
+      "tail": 106,
+      "tail_batches": 104,
+      "windows": 212,
+      "events": 251706,
+      "loss": {
+        "old": {
+          "mse": 18.452853,
+          "mae": 2.422221
+        },
+        "no_gap": {
+          "mse": 15.930531,
+          "mae": 2.184945
+        },
+        "no_life": {
+          "mse": 17.164507,
+          "mae": 2.318497
+        },
+        "full": {
+          "mse": 15.245699,
+          "mae": 2.129217
+        }
+      },
+      "grid": {
+        "8/549": {
+          "lower_milli": 157548738,
+          "never": {
+            "reads": 251712,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 251712000
+          },
+          "gap8": {
+            "reads": 189900,
+            "writes": 8575,
+            "no_later": 959,
+            "cost_milli": 194607675
+          },
+          "freq8": {
+            "reads": 170209,
+            "writes": 13380,
+            "no_later": 2252,
+            "cost_milli": 177554620
+          },
+          "old": {
+            "reads": 169687,
+            "writes": 13494,
+            "no_later": 2224,
+            "cost_milli": 177095206
+          },
+          "no_gap": {
+            "reads": 169382,
+            "writes": 13445,
+            "no_later": 2158,
+            "cost_milli": 176763305
+          },
+          "no_life": {
+            "reads": 169683,
+            "writes": 13491,
+            "no_later": 2221,
+            "cost_milli": 177089559
+          },
+          "full": {
+            "reads": 169654,
+            "writes": 13444,
+            "no_later": 2159,
+            "cost_milli": 177034756
+          },
+          "reserve": {
+            "reads": 170628,
+            "writes": 12963,
+            "no_later": 1874,
+            "cost_milli": 177744687
+          }
+        },
+        "8/1000": {
+          "lower_milli": 163575000,
+          "never": {
+            "reads": 251712,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 251712000
+          },
+          "gap8": {
+            "reads": 189900,
+            "writes": 8575,
+            "no_later": 959,
+            "cost_milli": 198475000
+          },
+          "freq8": {
+            "reads": 170209,
+            "writes": 13380,
+            "no_later": 2252,
+            "cost_milli": 183589000
+          },
+          "old": {
+            "reads": 169520,
+            "writes": 13328,
+            "no_later": 2017,
+            "cost_milli": 182848000
+          },
+          "no_gap": {
+            "reads": 169706,
+            "writes": 13371,
+            "no_later": 2109,
+            "cost_milli": 183077000
+          },
+          "no_life": {
+            "reads": 169517,
+            "writes": 13333,
+            "no_later": 2023,
+            "cost_milli": 182850000
+          },
+          "full": {
+            "reads": 169694,
+            "writes": 13372,
+            "no_later": 2112,
+            "cost_milli": 183066000
+          },
+          "reserve": {
+            "reads": 171067,
+            "writes": 12714,
+            "no_later": 1768,
+            "cost_milli": 183781000
+          }
+        },
+        "8/3000": {
+          "lower_milli": 186824000,
+          "never": {
+            "reads": 251712,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 251712000
+          },
+          "gap8": {
+            "reads": 189900,
+            "writes": 8575,
+            "no_later": 959,
+            "cost_milli": 215625000
+          },
+          "freq8": {
+            "reads": 170209,
+            "writes": 13380,
+            "no_later": 2252,
+            "cost_milli": 210349000
+          },
+          "old": {
+            "reads": 170443,
+            "writes": 12878,
+            "no_later": 1854,
+            "cost_milli": 209077000
+          },
+          "no_gap": {
+            "reads": 170661,
+            "writes": 12481,
+            "no_later": 1609,
+            "cost_milli": 208104000
+          },
+          "no_life": {
+            "reads": 170273,
+            "writes": 12873,
+            "no_later": 1832,
+            "cost_milli": 208892000
+          },
+          "full": {
+            "reads": 170541,
+            "writes": 12436,
+            "no_later": 1577,
+            "cost_milli": 207849000
+          },
+          "reserve": {
+            "reads": 173480,
+            "writes": 11634,
+            "no_later": 1351,
+            "cost_milli": 208382000
+          }
+        },
+        "8/10000": {
+          "lower_milli": 229134000,
+          "never": {
+            "reads": 251712,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 251712000
+          },
+          "gap8": {
+            "reads": 189900,
+            "writes": 8575,
+            "no_later": 959,
+            "cost_milli": 275650000
+          },
+          "freq8": {
+            "reads": 170209,
+            "writes": 13380,
+            "no_later": 2252,
+            "cost_milli": 304009000
+          },
+          "old": {
+            "reads": 224082,
+            "writes": 2676,
+            "no_later": 160,
+            "cost_milli": 250842000
+          },
+          "no_gap": {
+            "reads": 214779,
+            "writes": 3307,
+            "no_later": 113,
+            "cost_milli": 247849000
+          },
+          "no_life": {
+            "reads": 198414,
+            "writes": 5642,
+            "no_later": 179,
+            "cost_milli": 254834000
+          },
+          "full": {
+            "reads": 203676,
+            "writes": 4589,
+            "no_later": 135,
+            "cost_milli": 249566000
+          },
+          "reserve": {
+            "reads": 204018,
+            "writes": 4538,
+            "no_later": 130,
+            "cost_milli": 249398000
+          }
+        },
+        "32/549": {
+          "lower_milli": 140574660,
+          "never": {
+            "reads": 251712,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 251712000
+          },
+          "gap8": {
+            "reads": 188200,
+            "writes": 9204,
+            "no_later": 1146,
+            "cost_milli": 193252996
+          },
+          "freq8": {
+            "reads": 141229,
+            "writes": 28636,
+            "no_later": 8680,
+            "cost_milli": 156950164
+          },
+          "old": {
+            "reads": 135602,
+            "writes": 31774,
+            "no_later": 9800,
+            "cost_milli": 153045926
+          },
+          "no_gap": {
+            "reads": 135589,
+            "writes": 29995,
+            "no_later": 8443,
+            "cost_milli": 152056255
+          },
+          "no_life": {
+            "reads": 135577,
+            "writes": 31774,
+            "no_later": 9801,
+            "cost_milli": 153020926
+          },
+          "full": {
+            "reads": 136078,
+            "writes": 30036,
+            "no_later": 8516,
+            "cost_milli": 152567764
+          },
+          "reserve": {
+            "reads": 136441,
+            "writes": 29574,
+            "no_later": 8252,
+            "cost_milli": 152677126
+          }
+        },
+        "32/1000": {
+          "lower_milli": 152905000,
+          "never": {
+            "reads": 251712,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 251712000
+          },
+          "gap8": {
+            "reads": 188200,
+            "writes": 9204,
+            "no_later": 1146,
+            "cost_milli": 197404000
+          },
+          "freq8": {
+            "reads": 141229,
+            "writes": 28636,
+            "no_later": 8680,
+            "cost_milli": 169865000
+          },
+          "old": {
+            "reads": 138176,
+            "writes": 27937,
+            "no_later": 7238,
+            "cost_milli": 166113000
+          },
+          "no_gap": {
+            "reads": 136758,
+            "writes": 28420,
+            "no_later": 7336,
+            "cost_milli": 165178000
+          },
+          "no_life": {
+            "reads": 138173,
+            "writes": 27967,
+            "no_later": 7269,
+            "cost_milli": 166140000
+          },
+          "full": {
+            "reads": 136723,
+            "writes": 28454,
+            "no_later": 7363,
+            "cost_milli": 165177000
+          },
+          "reserve": {
+            "reads": 137140,
+            "writes": 27986,
+            "no_later": 7116,
+            "cost_milli": 165126000
+          }
+        },
+        "32/3000": {
+          "lower_milli": 184571000,
+          "never": {
+            "reads": 251712,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 251712000
+          },
+          "gap8": {
+            "reads": 188200,
+            "writes": 9204,
+            "no_later": 1146,
+            "cost_milli": 215812000
+          },
+          "freq8": {
+            "reads": 141229,
+            "writes": 28636,
+            "no_later": 8680,
+            "cost_milli": 227137000
+          },
+          "old": {
+            "reads": 146931,
+            "writes": 21633,
+            "no_later": 4241,
+            "cost_milli": 211830000
+          },
+          "no_gap": {
+            "reads": 149481,
+            "writes": 19041,
+            "no_later": 3034,
+            "cost_milli": 206604000
+          },
+          "no_life": {
+            "reads": 146746,
+            "writes": 21443,
+            "no_later": 4099,
+            "cost_milli": 211075000
+          },
+          "full": {
+            "reads": 149988,
+            "writes": 18637,
+            "no_later": 2883,
+            "cost_milli": 205899000
+          },
+          "reserve": {
+            "reads": 149989,
+            "writes": 18634,
+            "no_later": 2881,
+            "cost_milli": 205891000
+          }
+        },
+        "32/10000": {
+          "lower_milli": 229099000,
+          "never": {
+            "reads": 251712,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 251712000
+          },
+          "gap8": {
+            "reads": 188200,
+            "writes": 9204,
+            "no_later": 1146,
+            "cost_milli": 280240000
+          },
+          "freq8": {
+            "reads": 141229,
+            "writes": 28636,
+            "no_later": 8680,
+            "cost_milli": 427589000
+          },
+          "old": {
+            "reads": 224004,
+            "writes": 2699,
+            "no_later": 163,
+            "cost_milli": 250994000
+          },
+          "no_gap": {
+            "reads": 214664,
+            "writes": 3327,
+            "no_later": 115,
+            "cost_milli": 247934000
+          },
+          "no_life": {
+            "reads": 197757,
+            "writes": 5752,
+            "no_later": 190,
+            "cost_milli": 255277000
+          },
+          "full": {
+            "reads": 203334,
+            "writes": 4648,
+            "no_later": 142,
+            "cost_milli": 249814000
+          },
+          "reserve": {
+            "reads": 203334,
+            "writes": 4648,
+            "no_later": 142,
+            "cost_milli": 249814000
+          }
+        }
+      }
+    },
+    "conversation": {
+      "warm": 1571,
+      "calibration": 1867,
+      "test": 8593,
+      "tail": 0,
+      "tail_batches": 0,
+      "windows": 4,
+      "events": 16469,
+      "loss": {
+        "old": {
+          "mse": 13788.687069,
+          "mae": 22.114759
+        },
+        "no_gap": {
+          "mse": 9885.173607,
+          "mae": 16.338457
+        },
+        "no_life": {
+          "mse": 7862.960426,
+          "mae": 17.022133
+        },
+        "full": {
+          "mse": 4840.565045,
+          "mae": 11.930119
+        }
+      },
+      "grid": {
+        "8/549": {
+          "lower_milli": 14406544,
+          "never": {
+            "reads": 24262,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 24262000
+          },
+          "gap8": {
+            "reads": 15436,
+            "writes": 196,
+            "no_later": 59,
+            "cost_milli": 15543604
+          },
+          "freq8": {
+            "reads": 14836,
+            "writes": 252,
+            "no_later": 31,
+            "cost_milli": 14974348
+          },
+          "old": {
+            "reads": 15070,
+            "writes": 256,
+            "no_later": 45,
+            "cost_milli": 15210544
+          },
+          "no_gap": {
+            "reads": 15070,
+            "writes": 256,
+            "no_later": 45,
+            "cost_milli": 15210544
+          },
+          "no_life": {
+            "reads": 15070,
+            "writes": 256,
+            "no_later": 45,
+            "cost_milli": 15210544
+          },
+          "full": {
+            "reads": 15068,
+            "writes": 256,
+            "no_later": 44,
+            "cost_milli": 15208544
+          },
+          "reserve": {
+            "reads": 14973,
+            "writes": 249,
+            "no_later": 32,
+            "cost_milli": 15109701
+          }
+        },
+        "8/1000": {
+          "lower_milli": 14522000,
+          "never": {
+            "reads": 24262,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 24262000
+          },
+          "gap8": {
+            "reads": 15436,
+            "writes": 196,
+            "no_later": 59,
+            "cost_milli": 15632000
+          },
+          "freq8": {
+            "reads": 14836,
+            "writes": 252,
+            "no_later": 31,
+            "cost_milli": 15088000
+          },
+          "old": {
+            "reads": 14907,
+            "writes": 256,
+            "no_later": 43,
+            "cost_milli": 15163000
+          },
+          "no_gap": {
+            "reads": 15083,
+            "writes": 256,
+            "no_later": 43,
+            "cost_milli": 15339000
+          },
+          "no_life": {
+            "reads": 15086,
+            "writes": 256,
+            "no_later": 43,
+            "cost_milli": 15342000
+          },
+          "full": {
+            "reads": 15085,
+            "writes": 256,
+            "no_later": 43,
+            "cost_milli": 15341000
+          },
+          "reserve": {
+            "reads": 14961,
+            "writes": 246,
+            "no_later": 31,
+            "cost_milli": 15207000
+          }
+        },
+        "8/3000": {
+          "lower_milli": 15034000,
+          "never": {
+            "reads": 24262,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 24262000
+          },
+          "gap8": {
+            "reads": 15436,
+            "writes": 196,
+            "no_later": 59,
+            "cost_milli": 16024000
+          },
+          "freq8": {
+            "reads": 14836,
+            "writes": 252,
+            "no_later": 31,
+            "cost_milli": 15592000
+          },
+          "old": {
+            "reads": 14960,
+            "writes": 232,
+            "no_later": 27,
+            "cost_milli": 15656000
+          },
+          "no_gap": {
+            "reads": 14936,
+            "writes": 256,
+            "no_later": 33,
+            "cost_milli": 15704000
+          },
+          "no_life": {
+            "reads": 14960,
+            "writes": 232,
+            "no_later": 27,
+            "cost_milli": 15656000
+          },
+          "full": {
+            "reads": 14936,
+            "writes": 256,
+            "no_later": 33,
+            "cost_milli": 15704000
+          },
+          "reserve": {
+            "reads": 14985,
+            "writes": 230,
+            "no_later": 27,
+            "cost_milli": 15675000
+          }
+        },
+        "8/10000": {
+          "lower_milli": 15753000,
+          "never": {
+            "reads": 24262,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 24262000
+          },
+          "gap8": {
+            "reads": 15436,
+            "writes": 196,
+            "no_later": 59,
+            "cost_milli": 17396000
+          },
+          "freq8": {
+            "reads": 14836,
+            "writes": 252,
+            "no_later": 31,
+            "cost_milli": 17356000
+          },
+          "old": {
+            "reads": 15130,
+            "writes": 179,
+            "no_later": 27,
+            "cost_milli": 16920000
+          },
+          "no_gap": {
+            "reads": 15130,
+            "writes": 179,
+            "no_later": 27,
+            "cost_milli": 16920000
+          },
+          "no_life": {
+            "reads": 15130,
+            "writes": 179,
+            "no_later": 27,
+            "cost_milli": 16920000
+          },
+          "full": {
+            "reads": 15130,
+            "writes": 179,
+            "no_later": 27,
+            "cost_milli": 16920000
+          },
+          "reserve": {
+            "reads": 15130,
+            "writes": 179,
+            "no_later": 27,
+            "cost_milli": 16920000
+          }
+        },
+        "32/549": {
+          "lower_milli": 12044176,
+          "never": {
+            "reads": 24262,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 24262000
+          },
+          "gap8": {
+            "reads": 15210,
+            "writes": 363,
+            "no_later": 115,
+            "cost_milli": 15409287
+          },
+          "freq8": {
+            "reads": 14081,
+            "writes": 698,
+            "no_later": 192,
+            "cost_milli": 14464202
+          },
+          "old": {
+            "reads": 13431,
+            "writes": 1024,
+            "no_later": 201,
+            "cost_milli": 13993176
+          },
+          "no_gap": {
+            "reads": 13439,
+            "writes": 1024,
+            "no_later": 201,
+            "cost_milli": 14001176
+          },
+          "no_life": {
+            "reads": 13431,
+            "writes": 1024,
+            "no_later": 201,
+            "cost_milli": 13993176
+          },
+          "full": {
+            "reads": 13442,
+            "writes": 1024,
+            "no_later": 199,
+            "cost_milli": 14004176
+          },
+          "reserve": {
+            "reads": 13629,
+            "writes": 954,
+            "no_later": 154,
+            "cost_milli": 14152746
+          }
+        },
+        "32/1000": {
+          "lower_milli": 12506000,
+          "never": {
+            "reads": 24262,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 24262000
+          },
+          "gap8": {
+            "reads": 15210,
+            "writes": 363,
+            "no_later": 115,
+            "cost_milli": 15573000
+          },
+          "freq8": {
+            "reads": 14081,
+            "writes": 698,
+            "no_later": 192,
+            "cost_milli": 14779000
+          },
+          "old": {
+            "reads": 13644,
+            "writes": 987,
+            "no_later": 293,
+            "cost_milli": 14631000
+          },
+          "no_gap": {
+            "reads": 13666,
+            "writes": 993,
+            "no_later": 217,
+            "cost_milli": 14659000
+          },
+          "no_life": {
+            "reads": 13756,
+            "writes": 1023,
+            "no_later": 288,
+            "cost_milli": 14779000
+          },
+          "full": {
+            "reads": 13647,
+            "writes": 993,
+            "no_later": 207,
+            "cost_milli": 14640000
+          },
+          "reserve": {
+            "reads": 13828,
+            "writes": 913,
+            "no_later": 154,
+            "cost_milli": 14741000
+          }
+        },
+        "32/3000": {
+          "lower_milli": 14546000,
+          "never": {
+            "reads": 24262,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 24262000
+          },
+          "gap8": {
+            "reads": 15210,
+            "writes": 363,
+            "no_later": 115,
+            "cost_milli": 16299000
+          },
+          "freq8": {
+            "reads": 14081,
+            "writes": 698,
+            "no_later": 192,
+            "cost_milli": 16175000
+          },
+          "old": {
+            "reads": 14268,
+            "writes": 467,
+            "no_later": 56,
+            "cost_milli": 15669000
+          },
+          "no_gap": {
+            "reads": 14276,
+            "writes": 506,
+            "no_later": 47,
+            "cost_milli": 15794000
+          },
+          "no_life": {
+            "reads": 14268,
+            "writes": 467,
+            "no_later": 56,
+            "cost_milli": 15669000
+          },
+          "full": {
+            "reads": 14273,
+            "writes": 507,
+            "no_later": 47,
+            "cost_milli": 15794000
+          },
+          "reserve": {
+            "reads": 14273,
+            "writes": 507,
+            "no_later": 47,
+            "cost_milli": 15794000
+          }
+        },
+        "32/10000": {
+          "lower_milli": 15753000,
+          "never": {
+            "reads": 24262,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 24262000
+          },
+          "gap8": {
+            "reads": 15210,
+            "writes": 363,
+            "no_later": 115,
+            "cost_milli": 18840000
+          },
+          "freq8": {
+            "reads": 14081,
+            "writes": 698,
+            "no_later": 192,
+            "cost_milli": 21061000
+          },
+          "old": {
+            "reads": 14841,
+            "writes": 250,
+            "no_later": 31,
+            "cost_milli": 17341000
+          },
+          "no_gap": {
+            "reads": 14841,
+            "writes": 250,
+            "no_later": 31,
+            "cost_milli": 17341000
+          },
+          "no_life": {
+            "reads": 14841,
+            "writes": 250,
+            "no_later": 31,
+            "cost_milli": 17341000
+          },
+          "full": {
+            "reads": 14841,
+            "writes": 250,
+            "no_later": 31,
+            "cost_milli": 17341000
+          },
+          "reserve": {
+            "reads": 14841,
+            "writes": 250,
+            "no_later": 31,
+            "cost_milli": 17341000
+          }
+        }
+      }
+    },
+    "toolagent": {
+      "warm": 3122,
+      "calibration": 3742,
+      "test": 16744,
+      "tail": 0,
+      "tail_batches": 0,
+      "windows": 4,
+      "events": 31576,
+      "loss": {
+        "old": {
+          "mse": 67392.463026,
+          "mae": 143.98988
+        },
+        "no_gap": {
+          "mse": 50427.772511,
+          "mae": 120.612931
+        },
+        "no_life": {
+          "mse": 52768.784294,
+          "mae": 129.127657
+        },
+        "full": {
+          "mse": 41636.051723,
+          "mae": 112.775192
+        }
+      },
+      "grid": {
+        "8/549": {
+          "lower_milli": 17053544,
+          "never": {
+            "reads": 115386,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 115386000
+          },
+          "gap8": {
+            "reads": 18170,
+            "writes": 249,
+            "no_later": 55,
+            "cost_milli": 18306701
+          },
+          "freq8": {
+            "reads": 17465,
+            "writes": 255,
+            "no_later": 12,
+            "cost_milli": 17604995
+          },
+          "old": {
+            "reads": 17515,
+            "writes": 256,
+            "no_later": 29,
+            "cost_milli": 17655544
+          },
+          "no_gap": {
+            "reads": 17516,
+            "writes": 256,
+            "no_later": 29,
+            "cost_milli": 17656544
+          },
+          "no_life": {
+            "reads": 17515,
+            "writes": 256,
+            "no_later": 29,
+            "cost_milli": 17655544
+          },
+          "full": {
+            "reads": 17519,
+            "writes": 256,
+            "no_later": 28,
+            "cost_milli": 17659544
+          },
+          "reserve": {
+            "reads": 17545,
+            "writes": 209,
+            "no_later": 13,
+            "cost_milli": 17659741
+          }
+        },
+        "8/1000": {
+          "lower_milli": 17169000,
+          "never": {
+            "reads": 115386,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 115386000
+          },
+          "gap8": {
+            "reads": 18170,
+            "writes": 249,
+            "no_later": 55,
+            "cost_milli": 18419000
+          },
+          "freq8": {
+            "reads": 17465,
+            "writes": 255,
+            "no_later": 12,
+            "cost_milli": 17720000
+          },
+          "old": {
+            "reads": 17507,
+            "writes": 256,
+            "no_later": 29,
+            "cost_milli": 17763000
+          },
+          "no_gap": {
+            "reads": 17516,
+            "writes": 256,
+            "no_later": 29,
+            "cost_milli": 17772000
+          },
+          "no_life": {
+            "reads": 17522,
+            "writes": 256,
+            "no_later": 29,
+            "cost_milli": 17778000
+          },
+          "full": {
+            "reads": 17523,
+            "writes": 256,
+            "no_later": 29,
+            "cost_milli": 17779000
+          },
+          "reserve": {
+            "reads": 17532,
+            "writes": 209,
+            "no_later": 7,
+            "cost_milli": 17741000
+          }
+        },
+        "8/3000": {
+          "lower_milli": 17681000,
+          "never": {
+            "reads": 115386,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 115386000
+          },
+          "gap8": {
+            "reads": 18170,
+            "writes": 249,
+            "no_later": 55,
+            "cost_milli": 18917000
+          },
+          "freq8": {
+            "reads": 17465,
+            "writes": 255,
+            "no_later": 12,
+            "cost_milli": 18230000
+          },
+          "old": {
+            "reads": 17440,
+            "writes": 223,
+            "no_later": 12,
+            "cost_milli": 18109000
+          },
+          "no_gap": {
+            "reads": 17387,
+            "writes": 256,
+            "no_later": 21,
+            "cost_milli": 18155000
+          },
+          "no_life": {
+            "reads": 17440,
+            "writes": 223,
+            "no_later": 12,
+            "cost_milli": 18109000
+          },
+          "full": {
+            "reads": 17387,
+            "writes": 256,
+            "no_later": 21,
+            "cost_milli": 18155000
+          },
+          "reserve": {
+            "reads": 17518,
+            "writes": 208,
+            "no_later": 5,
+            "cost_milli": 18142000
+          }
+        },
+        "8/10000": {
+          "lower_milli": 18752000,
+          "never": {
+            "reads": 115386,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 115386000
+          },
+          "gap8": {
+            "reads": 18170,
+            "writes": 249,
+            "no_later": 55,
+            "cost_milli": 20660000
+          },
+          "freq8": {
+            "reads": 17465,
+            "writes": 255,
+            "no_later": 12,
+            "cost_milli": 20015000
+          },
+          "old": {
+            "reads": 17440,
+            "writes": 222,
+            "no_later": 11,
+            "cost_milli": 19660000
+          },
+          "no_gap": {
+            "reads": 17440,
+            "writes": 222,
+            "no_later": 11,
+            "cost_milli": 19660000
+          },
+          "no_life": {
+            "reads": 17440,
+            "writes": 222,
+            "no_later": 11,
+            "cost_milli": 19660000
+          },
+          "full": {
+            "reads": 17440,
+            "writes": 222,
+            "no_later": 11,
+            "cost_milli": 19660000
+          },
+          "reserve": {
+            "reads": 17568,
+            "writes": 187,
+            "no_later": 4,
+            "cost_milli": 19438000
+          }
+        },
+        "32/549": {
+          "lower_milli": 14471176,
+          "never": {
+            "reads": 115386,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 115386000
+          },
+          "gap8": {
+            "reads": 17933,
+            "writes": 442,
+            "no_later": 116,
+            "cost_milli": 18175658
+          },
+          "freq8": {
+            "reads": 16002,
+            "writes": 843,
+            "no_later": 135,
+            "cost_milli": 16464807
+          },
+          "old": {
+            "reads": 15906,
+            "writes": 1024,
+            "no_later": 188,
+            "cost_milli": 16468176
+          },
+          "no_gap": {
+            "reads": 15880,
+            "writes": 1024,
+            "no_later": 184,
+            "cost_milli": 16442176
+          },
+          "no_life": {
+            "reads": 15892,
+            "writes": 1024,
+            "no_later": 186,
+            "cost_milli": 16454176
+          },
+          "full": {
+            "reads": 15870,
+            "writes": 1024,
+            "no_later": 181,
+            "cost_milli": 16432176
+          },
+          "reserve": {
+            "reads": 16174,
+            "writes": 925,
+            "no_later": 206,
+            "cost_milli": 16681825
+          }
+        },
+        "32/1000": {
+          "lower_milli": 14933000,
+          "never": {
+            "reads": 115386,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 115386000
+          },
+          "gap8": {
+            "reads": 17933,
+            "writes": 442,
+            "no_later": 116,
+            "cost_milli": 18375000
+          },
+          "freq8": {
+            "reads": 16002,
+            "writes": 843,
+            "no_later": 135,
+            "cost_milli": 16845000
+          },
+          "old": {
+            "reads": 15722,
+            "writes": 1024,
+            "no_later": 219,
+            "cost_milli": 16746000
+          },
+          "no_gap": {
+            "reads": 15880,
+            "writes": 1024,
+            "no_later": 184,
+            "cost_milli": 16904000
+          },
+          "no_life": {
+            "reads": 15895,
+            "writes": 1024,
+            "no_later": 200,
+            "cost_milli": 16919000
+          },
+          "full": {
+            "reads": 15867,
+            "writes": 1024,
+            "no_later": 179,
+            "cost_milli": 16891000
+          },
+          "reserve": {
+            "reads": 16131,
+            "writes": 915,
+            "no_later": 180,
+            "cost_milli": 17046000
+          }
+        },
+        "32/3000": {
+          "lower_milli": 16981000,
+          "never": {
+            "reads": 115386,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 115386000
+          },
+          "gap8": {
+            "reads": 17933,
+            "writes": 442,
+            "no_later": 116,
+            "cost_milli": 19259000
+          },
+          "freq8": {
+            "reads": 16002,
+            "writes": 843,
+            "no_later": 135,
+            "cost_milli": 18531000
+          },
+          "old": {
+            "reads": 16755,
+            "writes": 465,
+            "no_later": 68,
+            "cost_milli": 18150000
+          },
+          "no_gap": {
+            "reads": 16410,
+            "writes": 651,
+            "no_later": 112,
+            "cost_milli": 18363000
+          },
+          "no_life": {
+            "reads": 16755,
+            "writes": 465,
+            "no_later": 68,
+            "cost_milli": 18150000
+          },
+          "full": {
+            "reads": 16410,
+            "writes": 651,
+            "no_later": 112,
+            "cost_milli": 18363000
+          },
+          "reserve": {
+            "reads": 16410,
+            "writes": 651,
+            "no_later": 112,
+            "cost_milli": 18363000
+          }
+        },
+        "32/10000": {
+          "lower_milli": 18752000,
+          "never": {
+            "reads": 115386,
+            "writes": 0,
+            "no_later": 0,
+            "cost_milli": 115386000
+          },
+          "gap8": {
+            "reads": 17933,
+            "writes": 442,
+            "no_later": 116,
+            "cost_milli": 22353000
+          },
+          "freq8": {
+            "reads": 16002,
+            "writes": 843,
+            "no_later": 135,
+            "cost_milli": 24432000
+          },
+          "old": {
+            "reads": 16755,
+            "writes": 439,
+            "no_later": 42,
+            "cost_milli": 21145000
+          },
+          "no_gap": {
+            "reads": 16755,
+            "writes": 439,
+            "no_later": 42,
+            "cost_milli": 21145000
+          },
+          "no_life": {
+            "reads": 16755,
+            "writes": 439,
+            "no_later": 42,
+            "cost_milli": 21145000
+          },
+          "full": {
+            "reads": 16755,
+            "writes": 439,
+            "no_later": 42,
+            "cost_milli": 21145000
+          },
+          "reserve": {
+            "reads": 16755,
+            "writes": 439,
+            "no_later": 42,
+            "cost_milli": 21145000
+          }
+        }
+      }
+    }
+  }
+}

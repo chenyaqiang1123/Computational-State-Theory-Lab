@@ -1,0 +1,279 @@
+{
+  "boundary": [
+    {
+      "logical_B": 114688,
+      "fragment_B": 28672,
+      "chunk_B": 28672,
+      "six_chunks_B": 172032
+    },
+    {
+      "logical_B": 114689,
+      "fragment_B": 28673,
+      "chunk_B": 32768,
+      "six_chunks_B": 196608
+    }
+  ],
+  "paths": {
+    "direct": {
+      "fs": "ext4",
+      "timings": {
+        "read": {
+          "4": {
+            "ns": 138971.234375,
+            "MiB_s": 28.108
+          },
+          "16": {
+            "ns": 171964.578125,
+            "MiB_s": 90.862
+          },
+          "28": {
+            "ns": 188735.390625,
+            "MiB_s": 144.879
+          },
+          "32": {
+            "ns": 221746.984375,
+            "MiB_s": 140.926
+          },
+          "64": {
+            "ns": 212680.78125,
+            "MiB_s": 293.868
+          },
+          "128": {
+            "ns": 297263.375,
+            "MiB_s": 420.503
+          }
+        },
+        "write": {
+          "4": {
+            "ns": 130908.03125,
+            "MiB_s": 29.84
+          },
+          "16": {
+            "ns": 132004.15625,
+            "MiB_s": 118.367
+          },
+          "28": {
+            "ns": 128459.078125,
+            "MiB_s": 212.86
+          },
+          "32": {
+            "ns": 121761.3125,
+            "MiB_s": 256.65
+          },
+          "64": {
+            "ns": 147823.125,
+            "MiB_s": 422.803
+          },
+          "128": {
+            "ns": 145823.328125,
+            "MiB_s": 857.202
+          }
+        }
+      },
+      "holdout": {
+        "read": {
+          "intercept_ns": 145413.549,
+          "ns_per_KiB": 1177.282,
+          "pure_ns": 89529.259,
+          "affine_ns": 183086.564,
+          "pure_error_pct": 59.625,
+          "affine_error_pct": 17.434,
+          "passed": true
+        },
+        "write": {
+          "intercept_ns": 129921.587,
+          "ns_per_KiB": 147.541,
+          "pure_ns": 51052.925,
+          "affine_ns": 134642.891,
+          "pure_error_pct": 58.071,
+          "affine_error_pct": 10.579,
+          "passed": true
+        }
+      },
+      "prices": {
+        "milli_reads": 549,
+        "paired": [
+          0.4359,
+          0.75531,
+          0.58533,
+          0.44564,
+          0.61779,
+          0.64733,
+          0.63456,
+          0.52031,
+          0.54087
+        ]
+      },
+      "compression": {
+        "periodic": {
+          "raw": {
+            "bytes": 114689,
+            "six_KiB": 192,
+            "codec_ns": 0.0,
+            "prediction_ns": 1617555.8125,
+            "observed_ns": 1503884.5
+          },
+          "zlib": {
+            "bytes": 588,
+            "six_KiB": 24,
+            "codec_ns": 269924.625,
+            "prediction_ns": 1611257.75,
+            "observed_ns": 1536058.875
+          },
+          "passed": false,
+          "size_choice_wins": false
+        },
+        "random": {
+          "raw": {
+            "bytes": 114689,
+            "six_KiB": 192,
+            "codec_ns": 0.0,
+            "prediction_ns": 1617555.8125,
+            "observed_ns": 1482385.625
+          },
+          "zlib": {
+            "bytes": 114730,
+            "six_KiB": 192,
+            "codec_ns": 3349170.375,
+            "prediction_ns": 4966726.1875,
+            "observed_ns": 5459675.375
+          },
+          "passed": true,
+          "size_choice_wins": true
+        }
+      }
+    },
+    "memory": {
+      "fs": "tmpfs",
+      "timings": {
+        "read": {
+          "4": {
+            "ns": 751.71875,
+            "MiB_s": 5196.425
+          },
+          "16": {
+            "ns": 1486.25,
+            "MiB_s": 10513.036
+          },
+          "28": {
+            "ns": 3353.890625,
+            "MiB_s": 8152.845
+          },
+          "32": {
+            "ns": 3321.5,
+            "MiB_s": 9408.4
+          },
+          "64": {
+            "ns": 7249.1875,
+            "MiB_s": 8621.656
+          },
+          "128": {
+            "ns": 18268.0625,
+            "MiB_s": 6842.543
+          }
+        },
+        "write": {
+          "4": {
+            "ns": 590.171875,
+            "MiB_s": 6618.835
+          },
+          "16": {
+            "ns": 1193.890625,
+            "MiB_s": 13087.464
+          },
+          "28": {
+            "ns": 2187.6875,
+            "MiB_s": 12498.929
+          },
+          "32": {
+            "ns": 2669.90625,
+            "MiB_s": 11704.531
+          },
+          "64": {
+            "ns": 7549.078125,
+            "MiB_s": 8279.157
+          },
+          "128": {
+            "ns": 21438.609375,
+            "MiB_s": 5830.602
+          }
+        }
+      },
+      "holdout": {
+        "read": {
+          "intercept_ns": -629.865,
+          "ns_per_KiB": 142.743,
+          "pure_ns": 4343.174,
+          "affine_ns": 3937.926,
+          "pure_error_pct": 30.759,
+          "affine_error_pct": 18.559,
+          "passed": false
+        },
+        "write": {
+          "intercept_ns": -1689.014,
+          "ns_per_KiB": 172.519,
+          "pure_ns": 4918.278,
+          "affine_ns": 3831.587,
+          "pure_error_pct": 84.212,
+          "affine_error_pct": 43.51,
+          "passed": false
+        }
+      },
+      "prices": {
+        "milli_reads": 804,
+        "paired": [
+          1.17273,
+          1.4423,
+          0.21892,
+          0.41176,
+          1.73809,
+          0.98675,
+          0.21748,
+          0.67947,
+          0.86224
+        ]
+      },
+      "compression": {
+        "periodic": {
+          "raw": {
+            "bytes": 114689,
+            "six_KiB": 192,
+            "codec_ns": 0.0,
+            "prediction_ns": 29305.4375,
+            "observed_ns": 31601.25
+          },
+          "zlib": {
+            "bytes": 588,
+            "six_KiB": 24,
+            "codec_ns": 236270.25,
+            "prediction_ns": 242818.15625,
+            "observed_ns": 249440.5
+          },
+          "passed": true,
+          "size_choice_wins": false
+        },
+        "random": {
+          "raw": {
+            "bytes": 114689,
+            "six_KiB": 192,
+            "codec_ns": 0.0,
+            "prediction_ns": 29305.4375,
+            "observed_ns": 30039.875
+          },
+          "zlib": {
+            "bytes": 114730,
+            "six_KiB": 192,
+            "codec_ns": 2975891.625,
+            "prediction_ns": 3005197.0625,
+            "observed_ns": 3026136.25
+          },
+          "passed": true,
+          "size_choice_wins": true
+        }
+      }
+    }
+  },
+  "H15a": false,
+  "H15b": false,
+  "zero_extra_read": "no repair minimizes optional cost for every positive write price"
+}

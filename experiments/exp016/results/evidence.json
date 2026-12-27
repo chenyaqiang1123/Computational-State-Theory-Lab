@@ -1,0 +1,155 @@
+{
+  "post_hoc": true,
+  "input_sha256": {
+    "exp015/protocol.md": "db895af2bf626b01ba151b0cf30543b31eb9b534d01bde084b9751492f36fc27",
+    "exp015/results/rounds.json": "ff9af617116de9b4df5571d724d53095d8847e06c6819f27c79fc450c0cf88e6",
+    "exp015/results/summary.json": "a72b3f60dd2276f15bbc4829ba74dd1ff84be357a9a5c89226f71bbf7dcfaafa",
+    "exp016/protocol.md": "c92bccb47215e750a17ce9d595389e96d7905a717c4aaaf13a2740efdc8ad953",
+    "exp016/results/sessions.csv": "3f7183772b3714d40df6863858ef5d9e90b37a2cecb737c4ad533f6c6e1365ee",
+    "exp016/results/windows.csv": "9335b5e207377e052a7d87baec81c5edbe5eb38cf83f5cad6270e02c508d412c",
+    "exp016/results/summary.json": "4dc5dee37afb4ac0d767b73a685fcf3e4801728d05882b6d9c372ef9ac6d530a"
+  },
+  "periodic": {
+    "direct": {
+      "zlib_faster_rounds": 5,
+      "median_paired_delta_ns": -133202.625,
+      "paired_delta_ns": [
+        45077.375,
+        -133202.625,
+        -236448.375,
+        -1365057.0,
+        161341.0,
+        -7281549.75,
+        532382.5,
+        -1782423.75,
+        180966.625
+      ]
+    },
+    "memory": {
+      "zlib_faster_rounds": 0,
+      "median_paired_delta_ns": 218642.5,
+      "paired_delta_ns": [
+        334548.125,
+        219861.5,
+        228881.75,
+        193005.25,
+        223027.875,
+        213795.375,
+        186171.0,
+        191352.5,
+        218642.5
+      ]
+    }
+  },
+  "length_only": {
+    "sessions": 767,
+    "rows": 24880,
+    "exceptions": [
+      {
+        "session": 760,
+        "turn": 3,
+        "shorter_blocks": 15,
+        "shared": 4
+      },
+      {
+        "session": 760,
+        "turn": 4,
+        "shorter_blocks": 15,
+        "shared": 4
+      },
+      {
+        "session": 760,
+        "turn": 5,
+        "shorter_blocks": 16,
+        "shared": 4
+      },
+      {
+        "session": 760,
+        "turn": 6,
+        "shorter_blocks": 16,
+        "shared": 4
+      },
+      {
+        "session": 760,
+        "turn": 7,
+        "shorter_blocks": 17,
+        "shared": 4
+      },
+      {
+        "session": 760,
+        "turn": 8,
+        "shorter_blocks": 17,
+        "shared": 4
+      },
+      {
+        "session": 760,
+        "turn": 9,
+        "shorter_blocks": 18,
+        "shared": 4
+      },
+      {
+        "session": 760,
+        "turn": 33,
+        "shorter_blocks": 119,
+        "shared": 15
+      }
+    ],
+    "overstated_blocks": 190
+  },
+  "agent16": {
+    "scenarios": 976,
+    "different_actions_vs_full": {
+      "old": 6,
+      "reserve": 66,
+      "gap8": 976
+    },
+    "regret": {
+      "old": {
+        "selection_milli": 68160196,
+        "delay_milli": 308000,
+        "cost_milli": 726667455,
+        "lower_milli": 658199259,
+        "reads": 722388,
+        "writes": 7795,
+        "no_later": 322
+      },
+      "full": {
+        "selection_milli": 68160196,
+        "delay_milli": 308000,
+        "cost_milli": 726667455,
+        "lower_milli": 658199259,
+        "reads": 722388,
+        "writes": 7795,
+        "no_later": 322
+      },
+      "reserve": {
+        "selection_milli": 67641196,
+        "delay_milli": 505000,
+        "cost_milli": 726345455,
+        "lower_milli": 658199259,
+        "reads": 722066,
+        "writes": 7795,
+        "no_later": 312
+      },
+      "gap8": {
+        "selection_milli": 48282786,
+        "delay_milli": 8587000,
+        "cost_milli": 715069045,
+        "lower_milli": 658199259,
+        "reads": 710839,
+        "writes": 7705,
+        "no_later": 216
+      }
+    },
+    "wins": 50,
+    "losses": 72,
+    "best": {
+      "window": 4,
+      "reserve_minus_gap8_milli": -756000
+    },
+    "worst": {
+      "window": 16,
+      "reserve_minus_gap8_milli": 785000
+    }
+  }
+}

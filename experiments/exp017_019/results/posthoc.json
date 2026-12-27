@@ -1,0 +1,80 @@
+{
+  "post_hoc": true,
+  "slots": 8,
+  "panels": {
+    "gpt": {
+      "summary": {
+        "tail_pairs": 2819,
+        "chosen_pairs": 3182,
+        "tail_changes": 245,
+        "constrained_changes": 513,
+        "unconstrained_changes": 525,
+        "strictly_better_tasks": 159,
+        "tasks_paying_for_floor": 11
+      },
+      "example": {
+        "task": "scikit-learn__scikit-learn-10297",
+        "tail": [
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89
+        ],
+        "selected": [
+          73,
+          74,
+          75,
+          76,
+          81,
+          82,
+          83,
+          84
+        ],
+        "before": 2,
+        "after": 4,
+        "pairs": 6
+      }
+    },
+    "claude": {
+      "summary": {
+        "tail_pairs": 2994,
+        "chosen_pairs": 3315,
+        "tail_changes": 245,
+        "constrained_changes": 817,
+        "unconstrained_changes": 927,
+        "strictly_better_tasks": 351,
+        "tasks_paying_for_floor": 99
+      },
+      "example": {
+        "task": "scikit-learn__scikit-learn-13135",
+        "tail": [
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "selected": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          26,
+          27
+        ],
+        "before": 1,
+        "after": 3,
+        "pairs": 6
+      }
+    }
+  }
+}

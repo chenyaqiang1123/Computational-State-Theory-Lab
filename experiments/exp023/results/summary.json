@@ -1,0 +1,465 @@
+{
+  "H23a": {
+    "S03": {
+      "effective_extension_ns": 500000000,
+      "reaped": 0,
+      "rejected": 0,
+      "restore_ok": 2,
+      "resurrected": 0,
+      "token_present_final": 1
+    },
+    "S04": {
+      "effective_extension_ns": 0,
+      "reaped": 0,
+      "rejected": 1,
+      "restore_ok": 1,
+      "resurrected": 0,
+      "token_present_final": 1
+    },
+    "S10": {
+      "effective_extension_ns": 900000000,
+      "reaped": 0,
+      "rejected": 0,
+      "restore_ok": 5,
+      "resurrected": 0
+    }
+  },
+  "H23b": {
+    "S05": {
+      "effective_extension_ns": 500000000,
+      "reaped": 0,
+      "rejected": 1,
+      "restore_ok": 1,
+      "resurrected": 1,
+      "token_present_final": 1
+    },
+    "S06": {
+      "effective_extension_ns": 0,
+      "reaped": 1,
+      "rejected": 1,
+      "restore_ok": 0,
+      "resurrected": 0,
+      "token_present_final": 0
+    },
+    "S07": {
+      "effective_extension_ns": 0,
+      "new_lease_valid": 1,
+      "reaped_by_acquire": 1,
+      "rejected": 3,
+      "restore_ok": 1,
+      "resurrected": 0,
+      "token_present_L1": 0
+    },
+    "S11": {
+      "effective_extension_ns": 1500000000,
+      "reaped": 0,
+      "rejected": 2,
+      "restore_ok": 2,
+      "resurrected": 2,
+      "token_present_final": 1
+    }
+  },
+  "H23c": {
+    "S08": {
+      "effective_extension_ns": 0,
+      "new_lease_valid": 1,
+      "reaped": 1,
+      "rejected": 2,
+      "restore_ok": 1,
+      "resurrected": 0,
+      "token_present_L1": 0
+    },
+    "S09": {
+      "effective_extension_ns": 0,
+      "reaped": 0,
+      "rejected": 0,
+      "restore_ok": 2,
+      "resurrected": 0
+    }
+  },
+  "H23m": {
+    "S03-M": {
+      "effective_extension_ns": 0,
+      "rejected": 0,
+      "restore_ok": 2,
+      "resurrected": 0
+    },
+    "S04-M": {
+      "effective_extension_ns": 0,
+      "rejected": 0,
+      "restore_ok": 2
+    },
+    "S05-M": {
+      "reaped": 0,
+      "rejected": 2,
+      "restore_ok": 0,
+      "resurrected": 0,
+      "token_present_final": 1
+    },
+    "S08-M": {
+      "new_lease_valid": 1,
+      "rejected": 1,
+      "restore_ok": 2,
+      "resurrected": 0
+    },
+    "S11-M": {
+      "reaped": 0,
+      "rejected": 4,
+      "restore_ok": 0,
+      "resurrected": 0,
+      "token_present_final": 1
+    }
+  },
+  "S23_disproved": true,
+  "decision": "COUNTEREXAMPLE",
+  "decision_meaning": "PASS means every preregistered expectation matched, including the S23 resurrection risk; COUNTEREXAMPLE means at least one preregistered expectation or invariant differed. Neither decision is a safety approval.",
+  "failures": [
+    {
+      "expected": 3,
+      "metric": "rejected",
+      "observed": 4,
+      "scenario_id": "S11-M"
+    },
+    {
+      "expected": "PASS",
+      "metric": "status",
+      "observed": "COUNTEREXAMPLE",
+      "scenario_id": "S11-M"
+    }
+  ],
+  "protocol_version": "EXP-023-v1",
+  "python_version": "3.12.14",
+  "rows": [
+    {
+      "expected": {
+        "effective_extension_ns": 0,
+        "reaped": 0,
+        "rejected": 1,
+        "restore_ok": 1,
+        "resurrected": 0,
+        "token_present_final": 0
+      },
+      "observed": {
+        "effective_extension_ns": 0,
+        "reaped": 0,
+        "rejected": 1,
+        "restore_ok": 1,
+        "resurrected": 0,
+        "token_present_final": 0
+      },
+      "scenario_id": "S01",
+      "status": "PASS"
+    },
+    {
+      "expected": {
+        "effective_extension_ns": 0,
+        "reaped": 1,
+        "rejected": 1,
+        "restore_ok": 1,
+        "resurrected": 0,
+        "token_present_final": 0
+      },
+      "observed": {
+        "effective_extension_ns": 0,
+        "reaped": 1,
+        "rejected": 1,
+        "restore_ok": 1,
+        "resurrected": 0,
+        "token_present_final": 0
+      },
+      "scenario_id": "S02",
+      "status": "PASS"
+    },
+    {
+      "expected": {
+        "effective_extension_ns": 500000000,
+        "reaped": 0,
+        "rejected": 0,
+        "restore_ok": 2,
+        "resurrected": 0,
+        "token_present_final": 1
+      },
+      "observed": {
+        "effective_extension_ns": 500000000,
+        "reaped": 0,
+        "rejected": 0,
+        "restore_ok": 2,
+        "resurrected": 0,
+        "token_present_final": 1
+      },
+      "scenario_id": "S03",
+      "status": "PASS"
+    },
+    {
+      "expected": {
+        "effective_extension_ns": 0,
+        "reaped": 0,
+        "rejected": 1,
+        "restore_ok": 1,
+        "resurrected": 0,
+        "token_present_final": 1
+      },
+      "observed": {
+        "effective_extension_ns": 0,
+        "reaped": 0,
+        "rejected": 1,
+        "restore_ok": 1,
+        "resurrected": 0,
+        "token_present_final": 1
+      },
+      "scenario_id": "S04",
+      "status": "PASS"
+    },
+    {
+      "expected": {
+        "effective_extension_ns": 500000000,
+        "reaped": 0,
+        "rejected": 1,
+        "restore_ok": 1,
+        "resurrected": 1,
+        "token_present_final": 1
+      },
+      "observed": {
+        "effective_extension_ns": 500000000,
+        "reaped": 0,
+        "rejected": 1,
+        "restore_ok": 1,
+        "resurrected": 1,
+        "token_present_final": 1
+      },
+      "scenario_id": "S05",
+      "status": "PASS"
+    },
+    {
+      "expected": {
+        "effective_extension_ns": 0,
+        "reaped": 1,
+        "rejected": 1,
+        "restore_ok": 0,
+        "resurrected": 0,
+        "token_present_final": 0
+      },
+      "observed": {
+        "effective_extension_ns": 0,
+        "reaped": 1,
+        "rejected": 1,
+        "restore_ok": 0,
+        "resurrected": 0,
+        "token_present_final": 0
+      },
+      "scenario_id": "S06",
+      "status": "PASS"
+    },
+    {
+      "expected": {
+        "effective_extension_ns": 0,
+        "new_lease_valid": 1,
+        "reaped_by_acquire": 1,
+        "rejected": 3,
+        "restore_ok": 1,
+        "resurrected": 0,
+        "token_present_L1": 0
+      },
+      "observed": {
+        "effective_extension_ns": 0,
+        "new_lease_valid": 1,
+        "reaped_by_acquire": 1,
+        "rejected": 3,
+        "restore_ok": 1,
+        "resurrected": 0,
+        "token_present_L1": 0
+      },
+      "scenario_id": "S07",
+      "status": "PASS"
+    },
+    {
+      "expected": {
+        "effective_extension_ns": 0,
+        "new_lease_valid": 1,
+        "reaped": 1,
+        "rejected": 2,
+        "restore_ok": 1,
+        "resurrected": 0,
+        "token_present_L1": 0
+      },
+      "observed": {
+        "effective_extension_ns": 0,
+        "new_lease_valid": 1,
+        "reaped": 1,
+        "rejected": 2,
+        "restore_ok": 1,
+        "resurrected": 0,
+        "token_present_L1": 0
+      },
+      "scenario_id": "S08",
+      "status": "PASS"
+    },
+    {
+      "expected": {
+        "effective_extension_ns": 0,
+        "reaped": 0,
+        "rejected": 0,
+        "restore_ok": 2,
+        "resurrected": 0
+      },
+      "observed": {
+        "effective_extension_ns": 0,
+        "reaped": 0,
+        "rejected": 0,
+        "restore_ok": 2,
+        "resurrected": 0
+      },
+      "scenario_id": "S09",
+      "status": "PASS"
+    },
+    {
+      "expected": {
+        "effective_extension_ns": 900000000,
+        "reaped": 0,
+        "rejected": 0,
+        "restore_ok": 5,
+        "resurrected": 0
+      },
+      "observed": {
+        "effective_extension_ns": 900000000,
+        "reaped": 0,
+        "rejected": 0,
+        "restore_ok": 5,
+        "resurrected": 0
+      },
+      "scenario_id": "S10",
+      "status": "PASS"
+    },
+    {
+      "expected": {
+        "effective_extension_ns": 1500000000,
+        "reaped": 0,
+        "rejected": 2,
+        "restore_ok": 2,
+        "resurrected": 2,
+        "token_present_final": 1
+      },
+      "observed": {
+        "effective_extension_ns": 1500000000,
+        "reaped": 0,
+        "rejected": 2,
+        "restore_ok": 2,
+        "resurrected": 2,
+        "token_present_final": 1
+      },
+      "scenario_id": "S11",
+      "status": "PASS"
+    },
+    {
+      "expected": {
+        "effective_extension_ns": 600000000,
+        "reaped": 1,
+        "rejected": 4,
+        "restore_ok": 2,
+        "resurrected": 0,
+        "token_present_L1": 0,
+        "token_present_L2": 0
+      },
+      "observed": {
+        "effective_extension_ns": 600000000,
+        "reaped": 1,
+        "rejected": 4,
+        "restore_ok": 2,
+        "resurrected": 0,
+        "token_present_L1": 0,
+        "token_present_L2": 0
+      },
+      "scenario_id": "S12",
+      "status": "PASS"
+    },
+    {
+      "expected": {
+        "effective_extension_ns": 0,
+        "rejected": 0,
+        "restore_ok": 2,
+        "resurrected": 0
+      },
+      "observed": {
+        "effective_extension_ns": 0,
+        "rejected": 0,
+        "restore_ok": 2,
+        "resurrected": 0
+      },
+      "scenario_id": "S03-M",
+      "status": "PASS"
+    },
+    {
+      "expected": {
+        "effective_extension_ns": 0,
+        "rejected": 0,
+        "restore_ok": 2
+      },
+      "observed": {
+        "effective_extension_ns": 0,
+        "rejected": 0,
+        "restore_ok": 2
+      },
+      "scenario_id": "S04-M",
+      "status": "PASS"
+    },
+    {
+      "expected": {
+        "reaped": 0,
+        "rejected": 2,
+        "restore_ok": 0,
+        "resurrected": 0,
+        "token_present_final": 1
+      },
+      "observed": {
+        "reaped": 0,
+        "rejected": 2,
+        "restore_ok": 0,
+        "resurrected": 0,
+        "token_present_final": 1
+      },
+      "scenario_id": "S05-M",
+      "status": "PASS"
+    },
+    {
+      "expected": {
+        "new_lease_valid": 1,
+        "rejected": 1,
+        "restore_ok": 2,
+        "resurrected": 0
+      },
+      "observed": {
+        "new_lease_valid": 1,
+        "rejected": 1,
+        "restore_ok": 2,
+        "resurrected": 0
+      },
+      "scenario_id": "S08-M",
+      "status": "PASS"
+    },
+    {
+      "expected": {
+        "reaped": 0,
+        "rejected": 3,
+        "restore_ok": 0,
+        "resurrected": 0,
+        "token_present_final": 1
+      },
+      "observed": {
+        "reaped": 0,
+        "rejected": 4,
+        "restore_ok": 0,
+        "resurrected": 0,
+        "token_present_final": 1
+      },
+      "scenario_id": "S11-M",
+      "status": "COUNTEREXAMPLE"
+    }
+  ],
+  "run_signatures": [
+    "cbbca84e1eb1eab1e8aad52ff6c41df84e7f9e9db5e87e555f35c27605d2c7c1",
+    "cbbca84e1eb1eab1e8aad52ff6c41df84e7f9e9db5e87e555f35c27605d2c7c1"
+  ],
+  "runs_consistent": true,
+  "scenario_count": 17,
+  "sqlite_version": "3.53.1"
+}

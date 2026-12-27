@@ -1,0 +1,16 @@
+{
+  "checks": {
+    "Q3_V_or_C_zero": true,
+    "S00_orphan_and_reap": true,
+    "S05_unobservable": true,
+    "S06_expired_memory": true,
+    "lease_gate_cost": true,
+    "positive_controls": true,
+    "visible_negative_controls": true
+  },
+  "claim_scope": "controlled local A/B SQLite domains with explicit visibility delay",
+  "decision": "PASS",
+  "deterministic_two_runs": true,
+  "experiment": "EXP-021",
+  "record_count": 49
+}

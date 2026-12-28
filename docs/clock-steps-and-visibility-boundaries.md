@@ -72,7 +72,7 @@ EXP-028 使用 N/M/D/F 四臂，运行 R01--R06 × Q0--Q3 共 **96 单元 × 33 
 
 D 在五类变异的 20 个单元 fail-open 到 `hwm=T0`，`WVR=20`；F 在 20 个单元 fail-closed，`WVR=0`、`lease_resurrected=0`、`refused_steps=60`，R06 保留拒绝前发布的一行。`S28_decomposition` 的 N/M/D/F 为：WVR 24/24/20/0，resurrection 4/4/4/0，persist writes 0/0/68/48，rows 25/25/23/3；D/F 各 4 个观测推高 cell，最大 400,000,000 ns，`pre_issuance_ok=0`。R01 N/M/D 与 R06 N/M 对 EXP-027 共 20/20 配对匹配。
 
-变异前摘要前缀为 R02--R05 `78731eab`、R06 `8ef58a5a`，变异后依次为 None、`8bcfc167`、`965aa71b`、`33219fda`、`9adb63f4`；它们来自真实 SQLite 文件字节。归档与冻结前缀生成于 pinned Python 3.12.14 / SQLite 3.53.1，其他 SQLite 版本的 live 文件摘要可能不同，逐字节复现需要 pinned 环境。`PASS` 只复现受控加载策略边界：不覆盖真实崩溃/断电、文件系统撕裂、多次重启、并发/多实例/多主机；stale 检测依赖未被同时回滚的 `wm_epoch`。`watermark.db`/`wm_epoch` 不是 `cst/` 实现、修复、安全批准或生产恢复协议。
+变异前摘要前缀为 R02--R05 `78731eab`、R06 `8ef58a5a`，变异后依次为 None、`8bcfc167`、`965aa71b`、`33219fda`、`9adb63f4`；它们来自真实 SQLite 文件字节。归档 `raw.jsonl` 为 96 行、603,039 bytes，SHA-256 `688b6158333e730e92a190b23eef68c9ea29f598740462d5d9991ec29b14574b`（短前缀 `688b6158`）。归档与冻结前缀生成于 pinned Python 3.12.14 / SQLite 3.53.1，其他 SQLite 版本的 live 文件摘要可能不同，逐字节复现需要 pinned 环境。`PASS` 只复现受控加载策略边界：不覆盖真实崩溃/断电、文件系统撕裂、多次重启、并发/多实例/多主机；stale 检测依赖未被同时回滚的 `wm_epoch`。`watermark.db`/`wm_epoch` 不是 `cst/` 实现、修复、安全批准或生产恢复协议。
 
 ## 对设计与 RFC-009 的含义
 

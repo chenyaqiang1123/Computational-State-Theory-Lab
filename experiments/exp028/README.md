@@ -9,3 +9,5 @@ python3 -m unittest tests.test_exp028 -v
 ```
 
 `PASS` means only that the preregistered harness boundary was reproduced. This is not a production recovery protocol, safety approval, real power-loss test, or distributed result. Stale detection assumes the authority generation anchor was not rolled back.
+
+See [ERRATUM.md](ERRATUM.md) for the correction from design-time placeholder digest prefixes to SHA-256 values measured from the real SQLite `watermark.db` bytes.

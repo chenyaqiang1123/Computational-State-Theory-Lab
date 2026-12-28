@@ -8,19 +8,20 @@ def raw_bytes(records):
     return b"".join((json.dumps(r,sort_keys=True,separators=(",",":"))+"\n").encode() for r in records)
 def summary_bytes(value): return (json.dumps(value,sort_keys=True,indent=2)+"\n").encode()
 
-def paired_exp025(records):
-    archive=Path(__file__).parents[1]/"exp025"/"results"/"raw.jsonl"
+def paired_exp027(records):
+    archive=Path(__file__).parents[1]/"exp027"/"results"/"raw.jsonl"
     old=[json.loads(x) for x in archive.read_text().splitlines()]
     old_by={(r["scenario_id"],r["arm"],r["strategy"]):r for r in old}
-    mapping={"R01":"C04","R03":"C07"}
+    mapping={"R01":("R02",("N","M","D")),"R06":("R03",("N","M"))}
     mismatches=[]; count=0
     for r in records:
-        sid=mapping.get(r["scenario_id"])
-        if sid is None: continue
+        pair=mapping.get(r["scenario_id"])
+        if pair is None or r["arm"] not in pair[1]: continue
+        sid=pair[0]
         count+=1; prior=old_by[(sid,r["arm"],r["strategy"])]
         expected=prior["observed"]
         observed={k:r["observed"][k] for k in expected}
-        if observed!=expected: mismatches.append({"cell":[r["scenario_id"],r["arm"],r["strategy"]],"exp025":sid})
+        if observed!=expected: mismatches.append({"cell":[r["scenario_id"],r["arm"],r["strategy"]],"exp027":sid})
     return {"count":count,"matched":count-len(mismatches),"mismatches":mismatches}
 
 def protocol_check():
@@ -47,7 +48,7 @@ def main():
     if ns.protocol_check: print("EXP-028 protocol OK"); return 0
     records=run_all(); signatures=[safety_signature(records)]
     for _ in range(1,ns.runs): signatures.append(safety_signature(run_all()))
-    summary=summarize(records,signatures); summary.update(python_version=platform.python_version(),sqlite_version=sqlite3.sqlite_version,cell_count=len(records))
+    summary=summarize(records,signatures,paired_exp027(records)); summary.update(python_version=platform.python_version(),sqlite_version=sqlite3.sqlite_version,cell_count=len(records))
     if ns.runs<2: summary["decision"]="INDETERMINATE"
     ns.out.mkdir(parents=True,exist_ok=True); (ns.out/"raw.jsonl").write_bytes(raw_bytes(records)); (ns.out/"summary.json").write_bytes(summary_bytes(summary))
     print(f"wrote {len(records)} rows to {ns.out}; decision={summary['decision']}"); return 0

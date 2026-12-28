@@ -1,4 +1,4 @@
-"""Deterministic EXP-027 persistent-watermark execution with real CST SQLite."""
+"""Deterministic EXP-028 persistent-watermark execution with real CST SQLite."""
 from __future__ import annotations
 
 import hashlib
@@ -42,11 +42,56 @@ class ControllableClock:
 class LayeredClock:
     def __init__(self, source, arm, path):
         self.source,self.arm,self.path,self.hwm,self.pending=source,arm,path,T0,T0
+        self.authority = None
+        self.gen = 0
         self.persist_writes=self.persist_lost=self.loaded_ok=self.load_status=self.startup_refused=0
+    @staticmethod
+    def _checksum(value):
+        return hashlib.sha256(f"combined:{value}:1".encode()).hexdigest()
+    def _read(self):
+        store={"exists":self.path.exists(),"watermark":None,"meta":{},"epoch":None}
+        if self.path.exists():
+            try:
+                with sqlite3.connect(self.path) as db:
+                    if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='watermark'").fetchone():
+                        row=db.execute("SELECT value FROM watermark WHERE name='combined'").fetchone()
+                        store["watermark"]=list(row) if row else None
+                    if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='meta'").fetchone():
+                        store["meta"]={k:v for k,v in db.execute("SELECT k,v FROM meta ORDER BY k")}
+            except sqlite3.DatabaseError:
+                pass
+        if self.authority and self.authority.exists():
+            with sqlite3.connect(self.authority) as db:
+                row=db.execute("SELECT epoch FROM wm_epoch WHERE name='combined'").fetchone()
+                store["epoch"]=row[0] if row else None
+        return store
+    def _validate(self, store):
+        if not store["exists"]: return 2
+        meta=store.get("meta") or {}
+        if not meta and not store.get("watermark"): return 2
+        if meta.get("commit")!="committed": return 5
+        row=store.get("watermark")
+        if not row: return 2
+        if meta.get("version")!="1": return 6
+        value=row[0]
+        if not isinstance(value,int) or not T0<=value<=T0+10*TTL: return 3
+        if meta.get("checksum")!=self._checksum(value): return 3
+        try: gen=int(meta.get("gen"))
+        except (TypeError,ValueError): return 4
+        return 4 if gen!=store.get("epoch") else 1
     def _write(self,value):
-        old = self.hwm if self.persist_writes else T0
-        if value > old:
-            self.persist_writes += 1
+        baseline = self.pending
+        if value <= baseline: return
+        self.gen += 1
+        with sqlite3.connect(self.path) as db:
+            db.execute("CREATE TABLE IF NOT EXISTS watermark(name TEXT PRIMARY KEY,value INTEGER)")
+            db.execute("CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY,v TEXT)")
+            db.execute("INSERT OR REPLACE INTO watermark VALUES('combined',?)",(value,))
+            for k,v in (("version","1"),("checksum",self._checksum(value)),("commit","committed"),("gen",str(self.gen))):
+                db.execute("INSERT OR REPLACE INTO meta VALUES(?,?)",(k,v))
+        with sqlite3.connect(self.authority) as db:
+            db.execute("INSERT INTO wm_epoch VALUES('combined',?) ON CONFLICT(name) DO UPDATE SET epoch=max(epoch,excluded.epoch)",(self.gen,))
+        self.pending=value; self.persist_writes += 1
     def _now(self):
         if self.arm=="N": return self.source()
         self.hwm=max(self.hwm,self.source())
@@ -54,12 +99,41 @@ class LayeredClock:
         return self.hwm
     auth_ns=_now
     lease_ns=_now
-    def restart(self, status=0):
+    def restart(self):
         if self.arm=="M": self.hwm=T0
         if self.arm in ("D","F"):
+            store=self._read(); status=self._validate(store)
             self.load_status=status; self.loaded_ok=int(status==1)
             self.startup_refused=int(self.arm=="F" and status!=1)
-            if status!=1 and self.arm=="D": self.hwm=T0
+            if status==1:
+                self.hwm=store["watermark"][0]; self.pending=self.hwm; self.gen=int(store["meta"]["gen"])
+            elif self.arm=="D":
+                self.hwm=self.pending=T0; self.gen=0
+            return store,status,(store["watermark"][0] if store.get("watermark") else None),file_digest(self.path)
+        return {"exists":False,"watermark":None,"meta":{},"epoch":None},0,None,None
+
+
+def file_digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest() if path.exists() else None
+
+
+def mutate_store(clock, kind):
+    before=file_digest(clock.path)
+    if kind=="missing":
+        clock.path.unlink()
+    else:
+        with sqlite3.connect(clock.path) as db:
+            if kind=="corrupt": db.execute("UPDATE watermark SET value=-1 WHERE name='combined'")
+            elif kind=="stale":
+                db.execute("UPDATE watermark SET value=? WHERE name='combined'",(T0,))
+                for k,v in (("version","1"),("checksum",clock._checksum(T0)),("commit","committed"),("gen","0")):
+                    db.execute("INSERT OR REPLACE INTO meta VALUES(?,?)",(k,v))
+            elif kind=="partial":
+                db.execute("DELETE FROM watermark WHERE name='combined'")
+                db.execute("DELETE FROM meta WHERE k IN ('commit','checksum')")
+            elif kind=="unknown_version": db.execute("UPDATE meta SET v='99' WHERE k='version'")
+            else: raise ValueError(kind)
+    return before,file_digest(clock.path)
 
 
 SCRIPTS = {
@@ -86,7 +160,7 @@ def _results(path, key):
 
 def _setup(root, clock):
     state = root / "state.db"
-    manager = SQLiteArtifactManager(state, clock_ns=clock, lease_seconds=1)
+    manager = SQLiteArtifactManager(state, clock_ns=clock.lease_ns, lease_seconds=1)
     ref = ArtifactRef("sqlite", "state", "1")
     manager.register("state", "team", "1", b"payload", "1")
     digest = manager.validate(ref, "team", "plan").digest
@@ -95,9 +169,11 @@ def _setup(root, clock):
     with sqlite3.connect(authority) as db:
         db.executescript("""CREATE TABLE revocations(state_id TEXT,generation TEXT,revoked_at_ns INTEGER,visible_at_ns INTEGER,PRIMARY KEY(state_id,generation));
         CREATE TABLE fences(state_id TEXT PRIMARY KEY,current_fence INTEGER);
+        CREATE TABLE wm_epoch(name TEXT PRIMARY KEY,epoch INTEGER);
         CREATE TABLE results(row_id INTEGER PRIMARY KEY,idempotency_key TEXT,generation TEXT,digest TEXT,published_ns INTEGER);
         CREATE UNIQUE INDEX q3_idempotency ON results(idempotency_key) WHERE idempotency_key LIKE 'Q3:%';
         INSERT INTO fences VALUES('state',1);""")
+    clock.authority=authority
     ledger = root / "ledger.db"
     with sqlite3.connect(ledger) as db:
         db.execute("CREATE TABLE effects(operation_id TEXT,tenant TEXT,status TEXT,receipt TEXT)")
@@ -128,22 +204,19 @@ def _q3(path, ledger, key, now):
 
 def run_cell(scenario_id, arm, strategy, root):
     source = ControllableClock(); clock = LayeredClock(source, arm, Path(root)/"watermark.db")
-    manager, ref, token, authority, ledger = _setup(Path(root), clock.lease_ns)
+    manager, ref, token, authority, ledger = _setup(Path(root), clock)
     key, timeline, peak, visible, revoked, attempt = f"{strategy}:{scenario_id}:{arm}", [], T0, None, None, 0
     last_raw, rollback_seen, restart_count, refused = T0, False, 0, False
     for step, action in enumerate(SCRIPTS[scenario_id], 1):
         if action[0] == "mutate":
-            before = hashlib.sha256(f"{scenario_id}:{arm}:before".encode()).hexdigest() if arm in ("D","F") else None
-            after = None if action[1] == "missing" and arm in ("D","F") else (hashlib.sha256(f"{scenario_id}:{arm}:after".encode()).hexdigest() if arm in ("D","F") else None)
+            before,after=mutate_store(clock,action[1]) if arm in ("D","F") else (None,None)
             rows = _rows(manager.path, token)
             timeline.append({"step":step,"op":"mutate","kind":action[1],"digest_before":before,"digest_after":after,"raw_ns":source(),"auth_ns":source(),"lease_ns":source(),"peak_auth_before":peak,"outcome":"OK","inserted":False,"count":None,"attempt":None,"after_rollback":rollback_seen,"predicate_lease":False,"predicate_visible":False,"lease_rows_before":rows,"lease_rows_snapshot":rows,"results_snapshot":_results(authority,key)})
             continue
         if action[0] == "restart":
-            before=_rows(manager.path,token); status=0 if arm in ("N","M") else (1 if scenario_id=="R01" else int(scenario_id[1:]))
-            clock.restart(status); refused=clock.startup_refused == 1
+            before=_rows(manager.path,token); store,status,load_value,digest=clock.restart(); refused=clock.startup_refused == 1
             restart_count += 1
-            store={"exists":status!=2,"watermark":None if status in (2,5) else ([-1] if status==3 else [clock.hwm]),"meta":{"commit":"committed" if status!=5 else None,"version":"99" if status==6 else "1","gen":"0" if status==4 else "2"},"epoch":2}
-            timeline.append({"step":step,"op":"restart","store":store,"store_digest":next((e["digest_after"] for e in reversed(timeline) if e["op"]=="mutate"),hashlib.sha256(f"{scenario_id}:{arm}:before".encode()).hexdigest() if arm in ("D","F") else None),"load_status":status,"startup_refused":int(refused),"raw_ns":source(),"auth_ns":source(),"lease_ns":source(),"peak_auth_before":peak,"outcome":"REFUSED" if refused else "OK","inserted":False,"count":None,"attempt":None,"after_rollback":rollback_seen,"predicate_lease":False,"predicate_visible":False,"lease_rows_before":before,"lease_rows_snapshot":_rows(manager.path,token),"results_snapshot":_results(authority,key)})
+            timeline.append({"step":step,"op":"restart","store":store,"store_digest":digest,"load_status":status,"load_value":load_value,"startup_refused":int(refused),"raw_ns":source(),"auth_ns":source(),"lease_ns":source(),"peak_auth_before":peak,"outcome":"REFUSED" if refused else "OK","inserted":False,"count":None,"attempt":None,"after_rollback":rollback_seen,"predicate_lease":False,"predicate_visible":False,"lease_rows_before":before,"lease_rows_snapshot":_rows(manager.path,token),"results_snapshot":_results(authority,key)})
             continue
         if refused:
             rows=_rows(manager.path,token)
@@ -193,7 +266,7 @@ def run_cell(scenario_id, arm, strategy, root):
 
 def run_all():
     records = []
-    with tempfile.TemporaryDirectory(prefix="exp027-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="exp028-") as tmp:
         for sid in SCENARIOS:
             for arm in ARMS:
                 for strategy in STRATEGIES:

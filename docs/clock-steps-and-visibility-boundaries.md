@@ -1,12 +1,12 @@
 # 时钟步进、TTL 租约与撤销可见性边界备忘
 
-本文综合 EXP-023/024/025 的受控时钟发现，供 RFC-009 读者及后续设计、评审引用。它是一份研究边界备忘，不是安全性结论、修复说明、P3 重开依据或 P1 原生集成证据。
+本文综合 EXP-023/024/025/026 的受控时钟发现，供 RFC-009 读者及后续设计、评审引用。它是一份研究边界备忘，不是安全性结论、修复说明、P3 重开依据或 P1 原生集成证据。
 
 ## 范围
 
 本文只讨论单可信主机时钟上的受控注入阶跃（backward/forward jumps）、真实 `SQLiteArtifactManager` 的 TTL 租约，以及 EXP-021 语义下 authority、`visible_at_ns` 和 Q3 单事务栅栏共用该时钟时的行为。实现中的租约区间是 `issued_ns <= now < expires_ns`；`acquire` 会先 reap，`restore` 则检查区间而不删除行（[cst/backends.py:257-314](../cst/backends.py#L257)）。
 
-不在范围内的有真实 NTP 行为或连续漂移、多主机或多进程、分布式时钟共识、跨库原子、exactly-once、生产安全、吞吐和尾延迟。EXP-021 的虚拟时钟禁止回退；EXP-022 的受控臂为每个 trial 固定 `T0`，没有注入回跳，只有 M5 使用真实时钟并以 `sleep` 跨过 expiry；因此它没有覆盖时钟漂移或回跳（[EXP-021 README:52-61](../experiments/exp021/README.md#L52)，[EXP-022 README:26-29](../experiments/exp022/README.md#L26)，[harness.py:177-179,201-206](../experiments/exp022/harness.py#L177)，[worker.py:113](../experiments/exp022/worker.py#L113)）。EXP-023 只测 TTL 租约；EXP-024 才把租约、authority、撤销可见性和发布谓词合流到同一个时钟；EXP-025 在相同受控模型中把 authority 与 lease 高水位拆成独立因子，而不扩大环境边界（[EXP-023 README:24-31](../experiments/exp023/README.md#L24)，[EXP-024 protocol:3-15](../experiments/exp024/protocol.md#L3)，[EXP-025 README](../experiments/exp025/README.md)）。
+不在范围内的有真实 NTP 行为或连续漂移、多主机或多进程、分布式时钟共识、跨库原子、exactly-once、生产安全、吞吐和尾延迟。EXP-021 的虚拟时钟禁止回退；EXP-022 的受控臂为每个 trial 固定 `T0`，没有注入回跳，只有 M5 使用真实时钟并以 `sleep` 跨过 expiry；因此它没有覆盖时钟漂移或回跳（[EXP-021 README:52-61](../experiments/exp021/README.md#L52)，[EXP-022 README:26-29](../experiments/exp022/README.md#L26)，[harness.py:177-179,201-206](../experiments/exp022/harness.py#L177)，[worker.py:113](../experiments/exp022/worker.py#L113)）。EXP-023 只测 TTL 租约；EXP-024 才把租约、authority、撤销可见性和发布谓词合流到同一个时钟；EXP-025 在相同受控模型中把 authority 与 lease 高水位拆成独立因子，而不扩大环境边界；EXP-026 只测 EXP-025 进程内高水位缓解的重启持久性边界，**不是修复**或新的持久化实现（[EXP-023 README:24-31](../experiments/exp023/README.md#L24)，[EXP-024 protocol:3-15](../experiments/exp024/protocol.md#L3)，[EXP-025 README](../experiments/exp025/README.md)，[EXP-026 README](../experiments/exp026/README.md)）。
 
 ## 可用证据
 
@@ -17,6 +17,7 @@
 | EXP-023 | 真实 `SQLiteArtifactManager`、12 个基础场景及 5 个进程内高水位配对臂 | 归档 decision=`COUNTEREXAMPLE`，17 行中 16 行匹配。S11-M 冻结期望 `rejected=3`，实际四次 restore 均拒绝、`observed=4`；这是预注册计数错误，**不能写成 PASS**，归档未重跑，ERRATUM 保留 `COUNTEREXAMPLE`（[README:17-22](../experiments/exp023/README.md#L17)，[ERRATUM:3-21](../experiments/exp023/ERRATUM.md#L3)）。H23a/H23b/H23c 的基础结果仍匹配。 |
 | EXP-024 | 共用时钟下 18 场景 × Q0--Q3，合流租约、撤销和发布 | 两次确定性运行共 72/72 单元匹配，decision=`PASS`，且 `S24_disproved=true`。这里的 `PASS` 是风险预测被复现，绝非安全批准（[README:3-8](../experiments/exp024/README.md#L3)，[protocol:39-53](../experiments/exp024/protocol.md#L39)）。 |
 | EXP-025 | 10 个冻结脚本 C01--C10 × N/A/L/AL 四臂 × Q0--Q3 | 160/160 单元，decision=`PASS`、`runs_consistent=true`、EXP-024 配对 60/60 matched，H25a--d 均“支持”。协议散文的 AL vs N 11 项发布指标差异由 25 勘误为 24，不改变期望、判据或 160 单元（[README](../experiments/exp025/README.md)，[protocol](../experiments/exp025/protocol.md)，[ERRATUM](../experiments/exp025/ERRATUM.md)）。 |
+| EXP-026 | 协议先行的 R01--R06 × N/A/L/AL 四臂 × Q0--Q3 重启矩阵 | 96/96 单元，decision=`PASS`、`runs_consistent=true`、`failures=[]`，H26a--d 均“支持”。它复现的是预注册重启持久性边界，不是新修复（[README](../experiments/exp026/README.md)，[protocol](../experiments/exp026/protocol.md)）。 |
 
 ## 关键结果
 
@@ -47,13 +48,21 @@ H25a 获支持：A 使 `WVR=0` 且 `revocation_invisible_again=0`，但租约结
 
 这些零值有明确构造保证：authority 单调性令 WVR 在本模型中算术不可能，并非 SQL 原子性的证明；Q3 还依赖单事务、fence/receipt 与部分唯一索引；C06 因 reap 先删行而没有 extension；C10 Q3 的 N/L 基线 `WVR=0` 是幂等命中所致（[EXP-025 README](../experiments/exp025/README.md)）。高水位包裹只存在于实验内的单进程内存中，重启即失效；它是受控缓解，不是修复或安全批准。
 
+## EXP-026：重启 / 高水位丢失边界
+
+EXP-026 用 6 个脚本 × 4 臂 × Q0--Q3 共 **96** 单元（两轮 192）检验上述边界。R01/R03 分别逐单元复现 EXP-025 C04/C07；R02 在回拨前重启后，A/AL 的 WVR 由 0→1；R04 重启后，L/AL 的 `lease_resurrected` 由 0→1、`effective_extension_ns` 由 0→`500,000,000`，且 R02/R04 都按策略四臂收敛到 N。R05 的 16 单元为单一 24 元组且 `restart_count=1`，支持 restart 本身零 DB 与 timeline 副作用；R06 在重启后重新观测高位，23 元组与 R01 相同，说明保护可在内存中重建，而非持久化恢复（[EXP-026 protocol](../experiments/exp026/protocol.md)）。
+
+`S26_decomposition` 的 N/A/L/AL 分别为：N `WVR=20`、extension `8,800,000,000`、`lease_resurrected=8`；A `WVR=8`、extension `8,800,000,000`、`lease_resurrected=8`；L `WVR=19`、extension `3,600,000,000`、`lease_resurrected=4`；AL `WVR=8`、extension `3,600,000,000`、`lease_resurrected=4`。`S26_costs` 中 A 有 12 个 `auth_obs_push_cells`，L 有 12 个 `lease_obs_push_cells`，AL 两类各 12 个，最大推高均为 `700,000,000 ns`；各臂 `pre_issuance_ok` 均为 0，N 的推高计数均为 0。
+
+因此 EXP-026 的 `PASS` 只表示预注册的重启持久性边界在 96 单元中被复现，H26a--d 获支持；它不是修复、真实崩溃恢复、持久化实现或安全批准。restart 只是受控脚本内丢弃内存高水位：原始时钟和 DB 不变，新时钟接入 lease 观测，cell 级 peak 不回退。
+
 ## 对设计与 RFC-009 的含义
 
-RFC-009 已规定使用一个可信主机时钟，并指出现存租约区间内的 backward jump 会延长有效时长，而下一次成功 acquire 或显式 `reap_expired()` 才清除过期及无日期 token（[RFC-009:30-35](../rfcs/009-version-fenced-dependencies.md#L30)）。EXP-023/024/025 没有改变这项契约；EXP-025 仅在实验中证实两层危害可由 A/L 独立分解、由 AL 同时压零，并量得相应代价。
+RFC-009 已规定使用一个可信主机时钟，并指出现存租约区间内的 backward jump 会延长有效时长，而下一次成功 acquire 或显式 `reap_expired()` 才清除过期及无日期 token（[RFC-009:30-35](../rfcs/009-version-fenced-dependencies.md#L30)）。EXP-023/024/025/026 没有改变这项契约；EXP-025 仅在实验中证实两层危害可由 A/L 独立分解、由 AL 同时压零，并量得相应代价；EXP-026 增加重启维度，表明这些进程内保护随高水位丢失而失效、重新观测高位后可重建。
 
 Q3 的 `visible_at_ns <= now` 谓词若要支持“撤销一旦可见便保持可见”，需要 `now` 对该语义单调。EXP-025 的受控结果表明 authority 单层消除可见性复活、lease 单层消除租约延长/复活、AL 同时消除两类；它没有把实验包裹变成通用修复。reap 仍只清租约，不保护 authority 栅栏，设计仍需分别考虑两层单调性及观测推高、pre-issuance 放行等代价。
 
-本备忘不修改 `cst/` 核心，也不修改 RFC-009。是否需要 RFC 勘误或扩写，由维护者另行决定。
+本备忘不修改 `cst/` 核心，也不修改 RFC-009。若考虑持久化高水位，须另行评估其安全性与观测推高、恢复语义等成本；本文不声称已经实现。是否需要 RFC 勘误或扩写，由维护者另行决定。
 
 ## 高水位包裹的收益与代价
 
@@ -61,10 +70,10 @@ EXP-024 的六个 `-M` 臂用一个高水位同时包裹两层，均为 `WVR=0`�
 
 代价同样可见。EXP-025 A/L 各在 28 个单元推高相应观测，最大 700,000,000 ns；AL 两类各 28 个。L/AL 各有 4 个 pre-issuance 放行。EXP-024 的 S10-M（与 EXP-023 S04-M 同类）也把回拨到签发前的拒绝变为放行，S08-M 则因高水位已越过 expiry 而保留过期行（[EXP-024 README:7-8](../experiments/exp024/README.md#L7)，[protocol:65-70](../experiments/exp024/protocol.md#L65)）。这些变化和依赖单事务、fence/receipt、部分唯一索引的 Q3 构造保证，都禁止把零危害指标解释成单向安全收益。
 
-这些高水位都只是实验内、进程内注入包裹，状态在重启时丢失，而且本身不 reap 过期行；它们不是已实现修复，也不是安全批准（[EXP-023 README:28-30](../experiments/exp023/README.md#L28)，[EXP-024 protocol:50-53](../experiments/exp024/protocol.md#L50)，[EXP-025 README](../experiments/exp025/README.md)）。
+这些高水位都只是实验内、进程内注入包裹，状态在重启时丢失，而且本身不 reap 过期行。EXP-026 的 R02/R04 显示丢弃高水位后四臂收敛到 N；R06 显示重启后重新观测高位可重建保护。其代价也须保留：A/L 各有 12 个相应观测推高单元，AL 两类各 12 个，最大均为 `700,000,000 ns`。实验没有持久化实现；这些包裹不是已实现修复，也不是安全批准（[EXP-023 README:28-30](../experiments/exp023/README.md#L28)，[EXP-024 protocol:50-53](../experiments/exp024/protocol.md#L50)，[EXP-025 README](../experiments/exp025/README.md)，[EXP-026 README](../experiments/exp026/README.md)）。
 
 ## 禁止外推
 
-不得从本备忘声称真实 NTP 或漂移行为、分布式时钟共识、多主机/多进程保证、跨库原子、exactly-once、生产安全、吞吐或尾延迟；不得把高水位称为已实现修复；不得把 EXP-024/025 的 `PASS` 或任何 `WVR=1` 描述为安全通过；不得暗示外部项目采用 CST。
+不得从本备忘声称真实 NTP 或漂移行为、分布式时钟共识、多主机/多进程保证、跨库原子、exactly-once、生产安全、吞吐或尾延迟；不得把高水位称为已实现修复；不得把 EXP-026 的 `PASS` 说成修复、真实崩溃恢复或持久化实现；不得把 EXP-024/025/026 的 `PASS` 或任何 `WVR=1` 描述为安全通过；不得暗示外部项目采用 CST。
 
-本备忘也不是 P3 重开、P1 原生集成或修改 RFC-009 的证据。EXP-023 的归档 decision 始终是 `COUNTEREXAMPLE`，S11-M 的计数 ERRATUM 必须如实保留；EXP-024 的 `PASS` 只表示预注册风险被复现，EXP-025 的 `PASS` 只表示双层分解及代价被复现。现有 P3 决策的准确表述仍是：受控本地证据尚未证明通用协调器优于持有相同业务信息的手写编排，未被证伪不等于无用（[P3 决策:55-66](p3-federation-decision.md#L55)）。
+本备忘也不是 P3 重开、P1 原生集成或修改 RFC-009 的证据。EXP-023 的归档 decision 始终是 `COUNTEREXAMPLE`，S11-M 的计数 ERRATUM 必须如实保留；EXP-024 的 `PASS` 只表示预注册风险被复现，EXP-025 的 `PASS` 只表示双层分解及代价被复现，EXP-026 的 `PASS` 只表示预注册重启持久性边界被复现。现有 P3 决策的准确表述仍是：受控本地证据尚未证明通用协调器优于持有相同业务信息的手写编排，未被证伪不等于无用（[P3 决策:55-66](p3-federation-decision.md#L55)）。

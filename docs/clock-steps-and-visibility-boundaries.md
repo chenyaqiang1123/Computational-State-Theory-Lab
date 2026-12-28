@@ -1,12 +1,12 @@
 # 时钟步进、TTL 租约与撤销可见性边界备忘
 
-本文综合 EXP-023/024/025/026/027 的受控时钟发现，供 RFC-009 读者及后续设计、评审引用。它是一份研究边界备忘，不是安全性结论、修复说明、P3 重开依据或 P1 原生集成证据。
+本文综合 EXP-023/024/025/026/027/028 的受控时钟发现，供 RFC-009 读者及后续设计、评审引用。它是一份研究边界备忘，不是安全性结论、修复说明、P3 重开依据或 P1 原生集成证据。
 
 ## 范围
 
 本文只讨论单可信主机时钟上的受控注入阶跃（backward/forward jumps）、真实 `SQLiteArtifactManager` 的 TTL 租约，以及 EXP-021 语义下 authority、`visible_at_ns` 和 Q3 单事务栅栏共用该时钟时的行为。实现中的租约区间是 `issued_ns <= now < expires_ns`；`acquire` 会先 reap，`restore` 则检查区间而不删除行（[cst/backends.py:257-314](../cst/backends.py#L257)）。
 
-不在范围内的有真实 NTP 行为或连续漂移、多主机或多进程、分布式时钟共识、跨库原子、exactly-once、生产安全、吞吐和尾延迟。EXP-021 的虚拟时钟禁止回退；EXP-022 的受控臂为每个 trial 固定 `T0`，没有注入回跳，只有 M5 使用真实时钟并以 `sleep` 跨过 expiry；因此它没有覆盖时钟漂移或回跳（[EXP-021 README:52-61](../experiments/exp021/README.md#L52)，[EXP-022 README:26-29](../experiments/exp022/README.md#L26)，[harness.py:177-179,201-206](../experiments/exp022/harness.py#L177)，[worker.py:113](../experiments/exp022/worker.py#L113)）。EXP-023 只测 TTL 租约；EXP-024 才把租约、authority、撤销可见性和发布谓词合流到同一个时钟；EXP-025 在相同受控模型中把 authority 与 lease 高水位拆成独立因子，而不扩大环境边界；EXP-026 测进程内高水位的重启持久性边界；EXP-027 再测实验原型的同步持久化与延迟/丢失窗口。后两者均**不是修复**或生产持久化实现（[EXP-023 README:24-31](../experiments/exp023/README.md#L24)，[EXP-024 protocol:3-15](../experiments/exp024/protocol.md#L3)，[EXP-025 README](../experiments/exp025/README.md)，[EXP-026 README](../experiments/exp026/README.md)，[EXP-027 README](../experiments/exp027/README.md)）。
+不在范围内的有真实 NTP 行为或连续漂移、多主机或多进程、分布式时钟共识、跨库原子、exactly-once、生产安全、吞吐和尾延迟。EXP-021 的虚拟时钟禁止回退；EXP-022 的受控臂为每个 trial 固定 `T0`，没有注入回跳，只有 M5 使用真实时钟并以 `sleep` 跨过 expiry；因此它没有覆盖时钟漂移或回跳（[EXP-021 README:52-61](../experiments/exp021/README.md#L52)，[EXP-022 README:26-29](../experiments/exp022/README.md#L26)，[harness.py:177-179,201-206](../experiments/exp022/harness.py#L177)，[worker.py:113](../experiments/exp022/worker.py#L113)）。EXP-023 只测 TTL 租约；EXP-024 才把租约、authority、撤销可见性和发布谓词合流到同一个时钟；EXP-025 在相同受控模型中把 authority 与 lease 高水位拆成独立因子，而不扩大环境边界；EXP-026 测进程内高水位的重启持久性边界；EXP-027 再测实验原型的同步持久化与延迟/丢失窗口；EXP-028 测五类恢复状态变异下的 fail-open/fail-closed 加载边界。后三者均**不是修复**或生产持久化实现（[EXP-023 README:24-31](../experiments/exp023/README.md#L24)，[EXP-024 protocol:3-15](../experiments/exp024/protocol.md#L3)，[EXP-025 README](../experiments/exp025/README.md)，[EXP-026 README](../experiments/exp026/README.md)，[EXP-027 README](../experiments/exp027/README.md)，[EXP-028 README](../experiments/exp028/README.md)）。
 
 ## 可用证据
 
@@ -19,6 +19,7 @@
 | EXP-025 | 10 个冻结脚本 C01--C10 × N/A/L/AL 四臂 × Q0--Q3 | 160/160 单元，decision=`PASS`、`runs_consistent=true`、EXP-024 配对 60/60 matched，H25a--d 均“支持”。协议散文的 AL vs N 11 项发布指标差异由 25 勘误为 24，不改变期望、判据或 160 单元（[README](../experiments/exp025/README.md)，[protocol](../experiments/exp025/protocol.md)，[ERRATUM](../experiments/exp025/ERRATUM.md)）。 |
 | EXP-026 | 协议先行的 R01--R06 × N/A/L/AL 四臂 × Q0--Q3 重启矩阵 | 96/96 单元，decision=`PASS`、`runs_consistent=true`、`failures=[]`，H26a--d 均“支持”。它复现的是预注册重启持久性边界，不是新修复（[README](../experiments/exp026/README.md)，[protocol](../experiments/exp026/protocol.md)）。 |
 | EXP-027 | 协议先行的 R01--R05 × N/M/D/W 四臂 × Q0--Q3 持久化时机矩阵 | **80** 单元，decision=`PASS`、`runs_consistent=true`、`failures=[]`，H28a--d 均“支持”。它复现同步持久化与丢失更新窗口，不是修复或真实断电恢复（[README](../experiments/exp027/README.md)，[protocol](../experiments/exp027/protocol.md)）。 |
+| EXP-028 | R01--R06 × N/M/D/F 四臂 × Q0--Q3 的恢复状态变异矩阵 | **96 单元 × 33 元组**，decision=`PASS`、`runs_consistent=true`、`failures=[]`，H30a--d 均“支持”，EXP-027 配对 20/20。真实 SQLite 字节摘要命中冻结前缀；它不是修复或真实崩溃/断电恢复（[README](../experiments/exp028/README.md)，[protocol](../experiments/exp028/protocol.md)）。 |
 
 ## 关键结果
 
@@ -65,13 +66,21 @@ EXP-027 使用 N（无高水位）、M（仅进程内组合高水位，等价 EX
 
 持久状态是每个 cell 独立的 `watermark.db`，表中仅有 `'combined'` 单键；它不触碰 `cst/`。`PASS` 仅复现预注册的持久化时机边界：`crash_before_persist` 是受控模型动作，不是真实崩溃/断电恢复；该原型不是修复、不是生产实现或安全批准，也不支持多实例/多主机外推。
 
+## EXP-028：恢复状态变异边界
+
+EXP-028 使用 N/M/D/F 四臂，运行 R01--R06 × Q0--Q3 共 **96 单元 × 33 元组**。它只修改真实 SQLite `watermark.db`：missing；corrupt（`value=-1` 且保留旧 checksum）；stale（自洽旧快照 `value=T0, gen='0'`，但小于 `wm_epoch=2`）；partial（删除 watermark 行及 commit/checksum）；unknown_version（`version='99'`）。`authority.db.wm_epoch` 不变。restart 按冻结顺序把状态编码为 missing=2、corrupt=3、stale=4、partial=5、unknown_version=6、ok=1。
+
+D 在五类变异的 20 个单元 fail-open 到 `hwm=T0`，`WVR=20`；F 在 20 个单元 fail-closed，`WVR=0`、`lease_resurrected=0`、`refused_steps=60`，R06 保留拒绝前发布的一行。`S28_decomposition` 的 N/M/D/F 为：WVR 24/24/20/0，resurrection 4/4/4/0，persist writes 0/0/68/48，rows 25/25/23/3；D/F 各 4 个观测推高 cell，最大 400,000,000 ns，`pre_issuance_ok=0`。R01 N/M/D 与 R06 N/M 对 EXP-027 共 20/20 配对匹配。
+
+变异前摘要前缀为 R02--R05 `78731eab`、R06 `8ef58a5a`，变异后依次为 None、`8bcfc167`、`965aa71b`、`33219fda`、`9adb63f4`；它们来自真实 SQLite 文件字节。归档 `raw.jsonl` 为 96 行、603,039 bytes，SHA-256 `688b6158333e730e92a190b23eef68c9ea29f598740462d5d9991ec29b14574b`（短前缀 `688b6158`）。归档与冻结前缀生成于 pinned Python 3.12.14 / SQLite 3.53.1，其他 SQLite 版本的 live 文件摘要可能不同，逐字节复现需要 pinned 环境。`PASS` 只复现受控加载策略边界：不覆盖真实崩溃/断电、文件系统撕裂、多次重启、并发/多实例/多主机；stale 检测依赖未被同时回滚的 `wm_epoch`。`watermark.db`/`wm_epoch` 不是 `cst/` 实现、修复、安全批准或生产恢复协议。
+
 ## 对设计与 RFC-009 的含义
 
-RFC-009 已规定使用一个可信主机时钟，并指出现存租约区间内的 backward jump 会延长有效时长，而下一次成功 acquire 或显式 `reap_expired()` 才清除过期及无日期 token（[RFC-009:30-35](../rfcs/009-version-fenced-dependencies.md#L30)）。EXP-023/024/025/026/027 没有改变这项契约；EXP-025 仅在实验中证实两层危害可由 A/L 独立分解、由 AL 同时压零，并量得相应代价；EXP-026 增加重启维度，表明这些进程内保护随高水位丢失而失效、重新观测高位后可重建；EXP-027 只增加单机受控的持久化时机证据，不进入 RFC-009。
+RFC-009 已规定使用一个可信主机时钟，并指出现存租约区间内的 backward jump 会延长有效时长，而下一次成功 acquire 或显式 `reap_expired()` 才清除过期及无日期 token（[RFC-009:30-35](../rfcs/009-version-fenced-dependencies.md#L30)）。EXP-023/024/025/026/027/028 没有改变这项契约；EXP-025 仅在实验中证实两层危害可由 A/L 独立分解、由 AL 同时压零，并量得相应代价；EXP-026 增加重启维度，表明这些进程内保护随高水位丢失而失效、重新观测高位后可重建；EXP-027/028 只增加单机受控的持久化时机与恢复状态变异证据，不进入 RFC-009。
 
 Q3 的 `visible_at_ns <= now` 谓词若要支持“撤销一旦可见便保持可见”，需要 `now` 对该语义单调。EXP-025 的受控结果表明 authority 单层消除可见性复活、lease 单层消除租约延长/复活、AL 同时消除两类；它没有把实验包裹变成通用修复。reap 仍只清租约，不保护 authority 栅栏，设计仍需分别考虑两层单调性及观测推高、pre-issuance 放行等代价。
 
-本备忘不修改 `cst/` 核心，也不修改 RFC-009。EXP-027 的 `watermark.db` 不是生产实现；真实崩溃恢复、损坏/陈旧状态、多实例与多主机仍须另行评估。是否需要 RFC 勘误或扩写，由维护者另行决定。
+本备忘不修改 `cst/` 核心，也不修改 RFC-009。EXP-027/028 的 `watermark.db` 与 EXP-028 的 `wm_epoch` 不是生产实现；损坏、陈旧、部分写与未知版本已有受控模型证据，但真实崩溃/断电恢复、文件系统撕裂、多次重启、多实例与多主机仍须另行评估。是否需要 RFC 勘误或扩写，由维护者另行决定。
 
 ## 高水位包裹的收益与代价
 
@@ -85,6 +94,6 @@ EXP-027 进一步限定同步与延迟持久化的取舍：D 在受控重启/崩
 
 ## 禁止外推
 
-不得从本备忘声称真实 NTP 或漂移行为、分布式时钟共识、多主机/多进程保证、跨库原子、exactly-once、生产安全、吞吐或尾延迟；不得把高水位称为已实现修复；不得把 EXP-026/027 的 `PASS` 说成修复、真实崩溃/断电恢复或生产持久化实现；不得把 EXP-024/025/026/027 的 `PASS` 或任何 `WVR=1` 描述为安全通过；不得把 EXP-027 的 D 臂或 `watermark.db` 说成 `cst/` 实现、安全批准或多主机证据；不得暗示外部项目采用 CST。
+不得从本备忘声称真实 NTP 或漂移行为、分布式时钟共识、多主机/多进程保证、跨库原子、exactly-once、生产安全、吞吐或尾延迟；不得把高水位称为已实现修复；不得把 EXP-026/027/028 的 `PASS` 说成修复、真实崩溃/断电恢复或生产持久化实现；不得把 EXP-024/025/026/027/028 的 `PASS` 或任何 `WVR=1` 描述为安全通过；不得把 EXP-027/028 的 D/F 臂、`watermark.db` 或 `wm_epoch` 说成 `cst/` 实现、安全批准、生产恢复协议或多主机证据。不得声称 EXP-028 覆盖文件系统撕裂、多次重启，或 stale 检测在 `wm_epoch` 同时回滚时仍有效；不得暗示外部项目采用 CST。
 
-本备忘也不是 P3 重开、P1 原生集成或修改 RFC-009 的证据。EXP-023 的归档 decision 始终是 `COUNTEREXAMPLE`，S11-M 的计数 ERRATUM 必须如实保留；EXP-024 的 `PASS` 只表示预注册风险被复现，EXP-025 的 `PASS` 只表示双层分解及代价被复现，EXP-026 的 `PASS` 只表示预注册重启持久性边界被复现，EXP-027 的 `PASS` 只表示预注册持久化时机边界被复现。现有 P3 决策的准确表述仍是：受控本地证据尚未证明通用协调器优于持有相同业务信息的手写编排，未被证伪不等于无用（[P3 决策:55-66](p3-federation-decision.md#L55)）。
+本备忘也不是 P3 重开、P1 原生集成或修改 RFC-009 的证据。EXP-023 的归档 decision 始终是 `COUNTEREXAMPLE`，S11-M 的计数 ERRATUM 必须如实保留；EXP-024 的 `PASS` 只表示预注册风险被复现，EXP-025 的 `PASS` 只表示双层分解及代价被复现，EXP-026 的 `PASS` 只表示预注册重启持久性边界被复现，EXP-027 的 `PASS` 只表示预注册持久化时机边界被复现，EXP-028 的 `PASS` 只表示预注册恢复状态变异边界被复现。现有 P3 决策的准确表述仍是：受控本地证据尚未证明通用协调器优于持有相同业务信息的手写编排，未被证伪不等于无用（[P3 决策:55-66](p3-federation-decision.md#L55)）。

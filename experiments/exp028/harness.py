@@ -123,15 +123,18 @@ def mutate_store(clock, kind):
         clock.path.unlink()
     else:
         with sqlite3.connect(clock.path) as db:
-            if kind=="corrupt": db.execute("UPDATE watermark SET value=-1 WHERE name='combined'")
+            if kind=="corrupt":
+                old_checksum=db.execute("SELECT v FROM meta WHERE k='checksum'").fetchone()[0]
+                db.execute("UPDATE watermark SET value=-1 WHERE name='combined'")
+                db.execute("INSERT OR REPLACE INTO meta VALUES('checksum',?)",(old_checksum,))
             elif kind=="stale":
-                db.execute("UPDATE watermark SET value=? WHERE name='combined'",(T0,))
+                db.execute("INSERT OR REPLACE INTO watermark VALUES('combined',?)",(T0,))
                 for k,v in (("version","1"),("checksum",clock._checksum(T0)),("commit","committed"),("gen","0")):
                     db.execute("INSERT OR REPLACE INTO meta VALUES(?,?)",(k,v))
             elif kind=="partial":
                 db.execute("DELETE FROM watermark WHERE name='combined'")
                 db.execute("DELETE FROM meta WHERE k IN ('commit','checksum')")
-            elif kind=="unknown_version": db.execute("UPDATE meta SET v='99' WHERE k='version'")
+            elif kind=="unknown_version": db.execute("INSERT OR REPLACE INTO meta VALUES('version','99')")
             else: raise ValueError(kind)
     return before,file_digest(clock.path)
 

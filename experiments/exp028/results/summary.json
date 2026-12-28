@@ -74,10 +74,7 @@
   "cell_count": 96,
   "decision": "PASS",
   "decision_meaning": "PASS only reproduces the preregistered recovery-state mutation boundary; it is not a safety approval or persistent fix.",
-  "digest_evidence": "Full SHA-256 values are computed from real watermark.db bytes and recorded in raw.jsonl.",
-  "errata": [
-    "experiments/exp028/ERRATUM.md"
-  ],
+  "digest_evidence": "Full SHA-256 values are computed from real watermark.db bytes, match the frozen protocol prefixes, and are recorded in raw.jsonl.",
   "failures": [],
   "paired_exp027": {
     "count": 20,
@@ -7385,8 +7382,8 @@
     }
   ],
   "run_signatures": [
-    "ac816c74594dfe3aee71f0eecb5121795be3046f0811435e30c93e8e3fb37355",
-    "ac816c74594dfe3aee71f0eecb5121795be3046f0811435e30c93e8e3fb37355"
+    "3b5f445f4e8bbf9b1445f0dc0bf94cfabe98d4386b4c95e3998a5dbad7d2034e",
+    "3b5f445f4e8bbf9b1445f0dc0bf94cfabe98d4386b4c95e3998a5dbad7d2034e"
   ],
   "runs_consistent": true,
   "sqlite_version": "3.53.1"

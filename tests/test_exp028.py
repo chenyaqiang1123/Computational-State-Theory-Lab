@@ -45,6 +45,7 @@ class Exp028Tests(unittest.TestCase):
         self.assertEqual(3,next(e for e in r["timeline"] if e["op"]=="restart")["load_status"])
 
     def test_real_sqlite_store_and_mutations(self):
+        prefixes={"R02":("78731eab",None),"R03":("78731eab","8bcfc167"),"R04":("78731eab","965aa71b"),"R05":("78731eab","33219fda"),"R06":("8ef58a5a","9adb63f4")}
         for sid in ("R01","R02","R03","R04","R05","R06"):
             with self.subTest(sid=sid), tempfile.TemporaryDirectory() as tmp:
                 root=Path(tmp); r=run_cell(sid,"F","Q0",root); restart=next(e for e in r["timeline"] if e["op"]=="restart")
@@ -59,10 +60,19 @@ class Exp028Tests(unittest.TestCase):
                 if sid!="R01":
                     mutation=next(e for e in r["timeline"] if e["op"]=="mutate")
                     self.assertIsNotNone(mutation["digest_before"])
+                    self.assertEqual(prefixes[sid][0],mutation["digest_before"][:8])
                     if sid=="R02": self.assertIsNone(mutation["digest_after"])
                     else:
                         self.assertNotEqual(mutation["digest_before"],mutation["digest_after"])
+                        self.assertEqual(prefixes[sid][1],mutation["digest_after"][:8])
                         self.assertEqual(mutation["digest_after"],restart["store_digest"])
+        for sid in prefixes:
+            evidence=[]
+            for arm in "DF":
+                r=next(x for x in self.rows if x["scenario_id"]==sid and x["arm"]==arm and x["strategy"]=="Q0")
+                mutation=next(e for e in r["timeline"] if e["op"]=="mutate")
+                evidence.append((mutation["digest_before"],mutation["digest_after"]))
+            self.assertEqual(evidence[0],evidence[1])
 
     def test_fail_open_closed_and_write_recompute_tamper(self):
         for r in self.rows:

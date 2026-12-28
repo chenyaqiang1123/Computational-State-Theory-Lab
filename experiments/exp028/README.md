@@ -11,3 +11,5 @@ python3 -m unittest tests.test_exp028 -v
 `PASS` means only that the preregistered harness boundary was reproduced. This is not a production recovery protocol, safety approval, real power-loss test, or distributed result. Stale detection assumes the authority generation anchor was not rolled back.
 
 The mutation evidence records SHA-256 values measured from the real SQLite `watermark.db` bytes; their prefixes match the protocol's frozen evidence table.
+
+The frozen prefixes and archived results were generated in the pinned Python 3.12.14 / SQLite 3.53.1 environment. SQLite records its library version in bytes 96–99 of the database header, so live `run_cell` file digests can differ under another SQLite version. Tests therefore check frozen prefixes against the archive and version-independent structural invariants against live runs, allowing CI with other SQLite versions to pass. Use the pinned `.research/cst-venv` environment (or bundled Python 3.12.14) to reproduce the archived files byte for byte.

@@ -75,14 +75,16 @@ D 在五类变异的 20 个单元 fail-open 到 `hwm=T0`，`WVR=20`；F 在 20 �
 
 变异前摘要前缀为 R02--R05 `78731eab`、R06 `8ef58a5a`，变异后依次为 None、`8bcfc167`、`965aa71b`、`33219fda`、`9adb63f4`；它们来自真实 SQLite 文件字节。归档 `raw.jsonl` 为 96 行、603,039 bytes，SHA-256 `688b6158333e730e92a190b23eef68c9ea29f598740462d5d9991ec29b14574b`（短前缀 `688b6158`）。归档与冻结前缀生成于 pinned Python 3.12.14 / SQLite 3.53.1，其他 SQLite 版本的 live 文件摘要可能不同，逐字节复现需要 pinned 环境。`PASS` 只复现受控加载策略边界：不覆盖真实崩溃/断电、文件系统撕裂、多次重启、并发/多实例/多主机；stale 检测依赖未被同时回滚的 `wm_epoch`。`watermark.db`/`wm_epoch` 不是 `cst/` 实现、修复、安全批准或生产恢复协议。
 
+多次重启/再变异见下方 EXP-029 节。
+
 ## EXP-029：多次重启与恢复/再变异边界
 
-[EXP-029](../experiments/exp029/protocol.md) 的 N/M/D/F × R01--R06 × Q0--Q3 为 **96 单元 × 41 元组**，每脚本固定两次 restart。前 33 位兼容 EXP-028 的指标定义，新增首次/末次加载状态、fail-open/拒绝重启次数、自愈、二次变异、最终 store 有效与 fail-open 后写入八项；这不是新的配对证据，EXP-029 无 `paired_exp027`。归档 `decision=PASS`、`runs_consistent=true`、`failures=[]`，H31a--d 均“支持”。
+[EXP-029](../experiments/exp029/protocol.md) 的 N/M/D/F × R01--R06 × Q0--Q3 为 **96 单元 × 41 元组**，每脚本固定两次 restart。前 33 位与 EXP-028 同名同序兼容（`restart_count` 现恒为 2），新增首次/末次加载状态、fail-open/拒绝重启次数、自愈、二次变异、最终 store 有效与 fail-open 后写入八项；这不是新的配对证据，EXP-029 无 `paired_exp027`。归档 `decision=PASS`、`runs_consistent=true`、`failures=[]`，H31a--d 均“支持”。
 
 - **H31a：干净双次重启。** R01 D/F 的 `first_load_status=last_load_status=1, loaded_ok=1, WVR=0, persist_writes=2`；N/M 则 `WVR=1`。
-- **H31b：D 自愈与不可追回的损失。** R02--R05（missing/corrupt/stale/partial）首次 fail-open 后以 `gen=max(gen,anchor)+1` 写回有效 store，第二次加载成功，`repaired=16`。这只恢复未来加载，不能追回下表中已发生的 WVR、租约延长与复活。
+- **H31b：D 自愈与不可追回的损失。** R02--R05（missing/corrupt/stale/partial）首次 fail-open 后由后续业务写入触发，以 `gen=max(gen,anchor)+1` 写回有效 store，第二次加载成功，`repaired=16`。这只恢复未来加载，不能追回下表中已发生的 WVR、租约延长与复活。
 - **H31c：F 锁存。** 20 个变异单元 `fail_closed=1`，共 `refused_restarts=40, refused_steps=60`；第二次 restart 仍校验并拒绝。锁存并跳过业务动作不是进程 abort 或只读降级，计数不是可用性 SLA。
-- **H31d：R06 再变异。** unknown_version→corrupt 使 D 写回后再被破坏：`first_load_status=6, last_load_status=3, repaired=0, fail_open_restarts=2, post_failopen_writes=1, persist_writes=3, WVR=1, lease_resurrected=1`，Q0 `rows=2`。F 未写回且版本检查优先，两次状态仍为 6，Q0 `rows=1` 来自拒绝前发布。
+- **H31d：R06 再变异。** unknown_version→corrupt 使 D 写回后再被破坏：`first_load_status=6, last_load_status=3, repaired=0, fail_open_restarts=2, post_failopen_writes=1, persist_writes=3, WVR=1, lease_resurrected=1`，Q0 `rows=2`。F 无修复写回（`persist_writes=2` 为变异前正常写入）且版本检查优先，两次状态仍为 6，Q0 `rows=1` 来自拒绝前发布。
 
 `S29_decomposition` 的全矩阵合计（不是仅 R02--R05）：
 

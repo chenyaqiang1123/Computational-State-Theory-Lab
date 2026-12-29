@@ -16,4 +16,6 @@
 
 归档固定于 Python 3.12.14 / SQLite 3.53.1。其他 SQLite 版本的实时运行只断言结构不变量；冻结文件摘要前缀只针对归档。禁止事后修改 `protocol.md` 中的期望，少于两轮强制判为 `INDETERMINATE`。
 
-`PASS` 仅表示预注册的 96 个单元复现。该实验不是安全批准、生产恢复协议或修复建议，也不能外推到断电、文件系统撕裂、多进程、多主机或网络故障。 `stale` 检测依赖 `wm_epoch` 锚点未被与 `watermark.db` 一同回滚；两者同时恢复旧备份不在覆盖范围内。
+`PASS` 仅表示预注册的 96 个单元复现。该实验不是安全批准、生产恢复协议或修复建议，也不能外推到断电、文件系统撕裂、多进程、多主机或网络故障。`stale` 检测依赖 `wm_epoch` 锚点未被与 `watermark.db` 一同回滚；两者同时恢复旧备份不在覆盖范围内。
+
+时间线限制：`restart`/`mutate`/`refused` 事件中的 `auth_ns`/`lease_ns` 记录 raw `source()` 值而非该臂观测时钟；audit 对这些事件跳过 lease 计量，`peak_recompute` 仅取 max，96 单元数值不受影响。

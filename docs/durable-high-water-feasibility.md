@@ -2,7 +2,7 @@
 
 状态：**范围与可行性分析；生产实现未实现；defer；不启动。** 本文不提出生产协议。
 
-更新记录：2026-12-28 并入 EXP-027/028；2026-12-29 并入 EXP-029 多次重启与恢复/再变异的单机受控实验原型证据。
+更新记录：2026-12-28 并入 EXP-027/028；2026-12-29 并入 EXP-029 多次重启与恢复/再变异的单机受控实验原型证据；2026-12-29 并入 EXP-030 写入期故障与原子替换边界的单机受控原型证据。
 
 ## 范围
 
@@ -10,9 +10,9 @@
 
 [EXP-025](../experiments/exp025/README.md) 的 N/A/L/AL 四臂只在实验进程内分别包裹 authority、lease 或两层时钟。[EXP-026](../experiments/exp026/README.md) 的受控 restart 丢弃这些状态；R06 仅说明新进程重新观测高位后可在内存中重建保护，不是从持久介质恢复。
 
-R15 写成本备忘时，下文三项最小实验设想均未做。R16 用 [EXP-027](../experiments/exp027/README.md) 在单机受控 harness 内完成设想 1 的同步持久化原型边界；R18 又用 [EXP-028](../experiments/exp028/README.md) 完成设想 2 的恢复状态变异边界。R22 用 [EXP-029](../experiments/exp029/README.md) 扩展设想 2，覆盖两次受控重启与 R06 再变异。设想 3（多实例共享水位）仍未做、当前不可行；这些结果只增加实验依据。
+R15 写成本备忘时，下文三项最小实验设想均未做。R16 用 [EXP-027](../experiments/exp027/README.md) 在单机受控 harness 内完成设想 1 的同步持久化原型边界；R18 又用 [EXP-028](../experiments/exp028/README.md) 完成设想 2 的恢复状态变异边界。R22 用 [EXP-029](../experiments/exp029/README.md) 扩展设想 2，覆盖两次受控重启与 R06 再变异。R24 的 EXP-030 再扩展设想 1/2 的写入期故障边界。设想 3（多实例共享水位）仍未做、当前不可行；这些结果只增加实验依据。
 
-本文只分析跨重启保存或恢复高水位所需的边界、故障面和最低证据。生产机制仍**未实现**、defer、不启动；EXP-027/028/029 的 `watermark.db` 及 EXP-028/029 的 `authority.db.wm_epoch` 只是每个 cell 内的实验原型，不是 `cst/` 实现、修复、安全批准、生产恢复协议或真实崩溃/断电恢复。本文不重开 P3，不完成或重开 P1，也不修改 RFC-009。
+本文只分析跨重启保存或恢复高水位所需的边界、故障面和最低证据。生产机制仍**未实现**、defer、不启动；EXP-027/028/029/030 的 `watermark.db` 及 EXP-028/029/030 的 `authority.db.wm_epoch` 只是每个 cell 内的实验原型，不是 `cst/` 实现、修复、安全批准、生产恢复协议或真实崩溃/断电恢复。本文不重开 P3，不完成或重开 P1，也不修改 RFC-009。
 
 ## 现有证据
 
@@ -34,8 +34,11 @@ R15 写成本备忘时，下文三项最小实验设想均未做。R16 用 [EXP-
 - `S29_decomposition` 中 D 合计 `final_store_valid=20, fail_open_restarts=24, post_failopen_writes=20, persist_writes=68, rows=23`，同时仍有 `WVR=20, lease_resurrected=4, effective_extension_ns=8,400,000,000`。N/M 各为 `WVR=24, rows=25, persist_writes=0, lease_resurrected=4, effective_extension_ns=10,000,000,000`。H31c：F 合计 `fail_closed=20, refused_restarts=40, refused_steps=60, WVR=0, lease_resurrected=0, persist_writes=48, rows=3`，第二次 restart 仍拒绝；锁存并跳过业务动作不是进程 abort 或只读降级，也不是可用性 SLA。
 - H31d：R06 的 D 修复后再被 corrupt 破坏，`first_load_status=6, last_load_status=3, repaired=0, fail_open_restarts=2, post_failopen_writes=1, persist_writes=3, WVR=1, lease_resurrected=1`，Q0 `rows=2`。F 无修复写回（`persist_writes=2` 为变异前正常写入），版本检查优先，故两次状态仍为 6，Q0 `rows=1` 是拒绝前发布。`S29_costs` 中 D/F 的 authority/lease 推高 cell 各 4（R01×Q0--Q3），最大均为 400,000,000 ns；N/M 推高计数为 0，四臂 `pre_issuance_ok=0`。这些不是 fsync、吞吐或尾延迟测量。
 - EXP-029 的真实 SQLite 字节摘要（Q0）中 R01 两次加载均为 `78731eab`；R02 变异 `78731eab`→None，D 第二次加载 `9f57918e`、F 仍 None；R03/R04/R05 首次变异后分别为 `8bcfc167`/`965aa71b`/`33219fda`，D 第二次加载分别为 `bbacf4c0`/`e6e380a8`/`742a47fb`。R06 首次 `8ef58a5a`→`9adb63f4`，D 写回后 `e6e297d0`→二次变异 `7446b15f`。归档 [raw.jsonl](../experiments/exp029/results/raw.jsonl) 为 **96 行、731,045 bytes**，SHA-256 `1593dfb564d967b09742cdf7d8a1b2f06b573c924ada5ed98ddb23c4e7ba0a6a`；[summary.json](../experiments/exp029/results/summary.json) 为 **229,875 bytes**，SHA-256 `83345543768ec41dffea7012591454818711d47ac3ce6444a2687605739c4b25`。归档环境 pinned Python 3.12.14 / SQLite 3.53.1；逐字节复现需同环境。
+- [EXP-030](../experiments/exp030/protocol.md) 用 2×2 臂 IO/IC/AO/AC（写入：原地 I vs 临时文件+`os.replace` 原子替换 A；加载：fail-open O vs fail-closed C）× R01–R06 × Q0–Q3，共 **96 单元 × 49 字段**。前 41 字段与 EXP-029 同名同序，新增 `write_attempts/write_faults/fault_code/live_store_damaged/anchor_lag_exposed/temp_residue_after_fault/temp_cleaned_total/temp_residue_final`。四个受控故障点为 `pre_write`、`mid_write`、`pre_anchor`、`pre_rename`；归档 `decision=PASS`，H32a–d 均“支持”。
+- `S30_decomposition`：IO 为 rows 18 / WVR 12 / extension 4,800,000,000 ns / fail_open 12 / repaired 8 / live_store_damaged 4 / anchor_lag_exposed 8；IC 为 rows 6 / WVR 0 / fail_closed 12 / refused_restarts 24 / refused_steps 36 / live_store_damaged 4 / anchor_lag_exposed 8；AO 为 rows 16 / WVR 8 / extension 3,200,000,000 ns / fail_open 8 / repaired 4 / temp_cleaned_total 8 / live_store_damaged 0 / anchor_lag_exposed 8；AC 为 rows 8 / WVR 0 / fail_closed 8 / refused_restarts 16 / refused_steps 24 / temp_cleaned_total 8 / live_store_damaged 0 / anchor_lag_exposed 8。四臂各 `write_faults=20`，均 `lease_resurrected=0, pre_issuance_ok=0, persist_lost=0`。`S30_costs`：IO/IC 的 auth/lease obs push cells 各为 12/12，AO/AC 各为 16/16，最大推高均为 400,000,000 ns。
+- 真实 SQLite 字节摘要前缀：R01/R02/R05 原地 `78731eab`、原子 `9530f4d8`；R03 原地故障后 `59ba1167`、IO 恢复写后 `6626d9ea`，原子残留 temp `df900cf4`；R04 原地 `bd24594c`/原子 `45f599c3`，IO 恢复写后 `e6e380a8`、AO `9f57918e`。归档 [raw.jsonl](../experiments/exp030/results/raw.jsonl) 为 **96 行、814,768 bytes**，SHA-256 `8890e8d3bd36d36ad66158088c8763770c73d6d5ad869e70a080fe4a13343fed`；[summary.json](../experiments/exp030/results/summary.json) 为 **279,063 bytes**，SHA-256 `14b49113327672acf042f6cd00ebd3a7637d5afa2b64800c2e8f22fa1af21e05`。两次签名均为 `cf0723fc4d84435864cbf5156631bdaa9b33b654a9eaa5150f1c94d1cd7296ee`；pinned Python 3.12.14 / SQLite 3.53.1，逐字节复现需同环境。
 
-EXP-027/028/029 的 `PASS` 只复现预注册边界，**不是修复**。EXP-028 已在受控模型中覆盖五类状态变异，但不等于真实进程崩溃/断电或文件系统撕裂；EXP-029 已扩展为两次受控重启与 R06 再变异；仍未覆盖真实断电、文件系统撕裂、WAL/fsync 顺序、网络、并发、多实例/多主机、真实 NTP/漂移、跨库原子、exactly-once、吞吐或尾延迟。其 stale 检测依赖未被一同回滚的 `wm_epoch`，不能外推到锚点同时回滚。更完整的既有边界见[时钟步进备忘](clock-steps-and-visibility-boundaries.md)。
+EXP-027/028/029/030 的 `PASS` 只复现预注册边界，**不是修复**。EXP-028 已在受控模型中覆盖五类状态变异，但不等于真实进程崩溃/断电或文件系统撕裂；EXP-029 已扩展为两次受控重启与 R06 再变异；写入期受控故障/原子替换已有单机受控原型（EXP-030）；仍未覆盖真实断电、真实文件系统撕裂、fsync/WAL 顺序、网络、并发、多实例/多主机、真实 NTP/漂移、跨库原子、exactly-once、吞吐或尾延迟。其 stale 检测依赖未被一同回滚的 `wm_epoch`，不能外推到锚点同时回滚。更完整的既有边界见[时钟步进备忘](clock-steps-and-visibility-boundaries.md)。
 
 ## 持久化需要什么
 
@@ -69,7 +72,7 @@ EXP-027 为可证伪性刻意选择更窄的**受控实验选项**：每个 cell
 
 ## 新失效面与代价
 
-以下风险只有部分受 EXP-027/028/029 的受控模型验证；其余仍需预注册并实测：
+以下风险只有部分受 EXP-027/028/029/030 的受控模型验证；其余仍需预注册并实测：
 
 - 采用高观测值之后、持久化完成之前的丢失更新窗口：R04 中 W 的 `crash_before_persist` 使 pending 丢失并出现 `WVR=1`、`persist_lost=1`，而 D 同步提交后仍为 `WVR=0`。这已在受控动作中验证，但不等于真实崩溃或断电证据。
 - 水位缺失、损坏、旧快照、部分写和未知版本已由 EXP-028 的单次受控构造覆盖；stale 检测依赖未回滚的 `wm_epoch`，锚点一同回滚时仍无法发现语义回退。
@@ -78,6 +81,7 @@ EXP-027 为可证伪性刻意选择更窄的**受控实验选项**：每个 cell
 - 启动加载、迁移或校验可能卡住；超时后 fail-open 会丢保护，fail-closed 会丢可用性，必须分别设失败判据。
 - EXP-028 的 D 在五类校验失败的 20 单元中 fail-open 到 `hwm=T0`，20 单元重现 `WVR=1`；F 在 20 单元 fail-closed，`refused_steps=60`、WVR 与 resurrection 均为 0，R06 仍保留拒绝前发布的 1 行。这些是脚本内语义代价，不是可用性 SLA。
 - EXP-029 的 D 自愈不追回已发生的 WVR、extension 或 resurrection；R06 再变异说明写回有效 store 不保证后续加载有效。F 锁存跨两次 restart，代价为拒绝 40 次重启和 60 个业务动作，不能据此推断生产可用性。
+- EXP-030 写入期部分写/撕裂与两文件顺序窗口：`mid_write` 受控部分 SQL 状态下，原地 IO/IC 各 `live_store_damaged=4`，原子 AO/AC 各 `live_store_damaged=0`，计入 R05 后各 `temp_cleaned_total=8`。`pre_anchor` 在 R04/R06 使四臂各 `anchor_lag_exposed=8/8`、`first_load_status=4`；其中 R04 的 fail-open 8 单元各 WVR=1 且不可追回，fail-closed 8 单元拒绝。R06 `pre_anchor`→恢复写→`mutate(corrupt)`（C 臂锁存、跳过恢复写）四臂均 `first_load_status=4, last_load_status=3, repaired=0, final_store_valid=0`。这些是受控模型语义，不是真实断电/页撕裂/fsync/WAL/生产可用性结论。
 - 多实例看到不同水位、并发覆盖更高值或在分区后各自推进，会使“最大值”不再是单进程局部赋值问题。
 - 时钟源被调整、更换或误绑时，持久值与真实经过时间错位；过高和过低都可能产生长期后果。
 - 故障矩阵、世代、快照和写入点会增加测试与复现复杂度；若不能保存原始见证，可证伪性反而下降。
@@ -87,7 +91,7 @@ EXP-027 为可证伪性刻意选择更窄的**受控实验选项**：每个 cell
 
 ## 最小可证伪实验设想
 
-以下实验不构成启动授权；设想 1、2 已完成单机受控原型，仅设想 3 仍未做。
+以下实验不构成启动授权；设想 1、2 已完成单机受控原型，EXP-030 是设想 1/2 的**写入期故障扩展**（单机受控原型）；仅设想 3（多实例共享水位）仍未做。
 
 1. **已做（受控实验原型，EXP-027）：单机同步持久化原型边界。** 5 个脚本、四臂与 Q0--Q3 的 80 单元支持 H28a--d：D 在 R02/R03/R04 保持保护，W 在正常 flush 后保持保护、在 R04 丢失 pending 后失效，M/N 重启后失效，R05 restart/load 无业务表副作用。这完成的是单一组合键、受控 restart/`crash_before_persist` 下的持久化时机实验，不是两层生产设计，也不覆盖真实崩溃/断电、损坏状态、多次重启或多实例。
 2. **已做（受控实验原型，EXP-028）：恢复状态变异。** 6 个脚本、N/M/D/F 四臂与 Q0--Q3 的 96 单元覆盖 missing、corrupt、stale、partial、unknown_version，H30a--d 均获支持。D 的 20 个变异单元 fail-open 并重现 WVR；F 的 20 个变异单元拒绝启动、共拒绝 60 个后续动作，R06 保留拒绝前一行。证据保留真实文件变异前后摘要；但只测五种单次受控构造，不覆盖过高陈旧值、组合变异、锚点同时回滚、真实崩溃/断电或文件系统撕裂。**EXP-029 是设想 2 的多次重启扩展**：96×41 覆盖每脚本两次 restart、D 写回自愈、F 锁存与 R06 unknown_version→corrupt 再变异；不覆盖任意多变异长序列，也不是设想 3。
@@ -103,13 +107,16 @@ EXP-027 为可证伪性刻意选择更窄的**受控实验选项**：每个 cell
 - 任何把 EXP-027 的 `PASS`、D 臂或实验内 `watermark.db` 描述成 `cst/` 实现、生产修复、真实崩溃/断电恢复、多主机保证或安全批准的主张。
 - 任何把 EXP-028 的 `PASS`、F 臂、`watermark.db` 或 `wm_epoch` 描述成修复、安全批准、生产恢复协议、真实崩溃/断电恢复，或声称锚点同时回滚时仍可检测 stale 的主张。
 - 任何把 EXP-029 的自愈说成追回既有 WVR/租约损失，或把 F 锁存说成进程 abort、只读降级、生产可用性保证，以及把双次受控重启外推到任意故障长序列或真实断电的主张。
+- 任何把 EXP-030 的 `mid_write` 说成真实页撕裂、`os.replace` 说成 fsync/WAL/掉电持久，或把 96 单元 PASS 说成修复、安全批准、生产恢复协议、真实崩溃恢复或多实例证据的主张。
 
 当前状态 = **未实现、defer、不启动**。
 
 ## 禁止外推
 
-不得把本文或 EXP-021--029 描述成生产持久化实现、修复、真实崩溃/断电恢复、多主机或分布式保证、真实 NTP/漂移结论、跨库原子、exactly-once、生产安全或活性证明，也不得声称性能收益。尤其不得把 EXP-027/028/029 的 `PASS` 或 D/F 臂说成 `cst/` 实现、生产修复、安全批准或生产恢复协议；`watermark.db` 与 `wm_epoch` 仅存在于实验 cell 内。不得声称 EXP-028 覆盖文件系统撕裂、多次重启，或 stale 检测在锚点被一同回滚时仍有效。
+不得把本文或 EXP-021--030 描述成生产持久化实现、修复、真实崩溃/断电恢复、多主机或分布式保证、真实 NTP/漂移结论、跨库原子、exactly-once、生产安全或活性证明，也不得声称性能收益。尤其不得把 EXP-027/028/029/030 的 `PASS` 或 D/F 臂说成 `cst/` 实现、生产修复、安全批准或生产恢复协议；`watermark.db` 与 `wm_epoch` 仅存在于实验 cell 内。不得声称 EXP-028 覆盖文件系统撕裂、多次重启，或 stale 检测在锚点被一同回滚时仍有效。
 
 EXP-029 仅为确定性单进程、真实 SQLite 表/字节/摘要下的双次重启与再变异证据；不覆盖 WAL/fsync 顺序、网络或任意多变异长序列。不得把 D 自愈解释为追回已发生的保护丢失，或把 F 锁存解释为进程 abort/只读降级；stale 仍依赖 `wm_epoch` 未与 `watermark.db` 一同回滚。
+
+EXP-030 只增加写入期故障/原子替换的受控证据；`mid_write` 非真实页撕裂，`os.replace` 不验证 fsync/WAL/掉电持久。96 单元 PASS 不是修复、安全批准、生产恢复协议、真实崩溃恢复或多实例证据；生产持久化仍**未实现、defer、不启动**。
 
 不得把本备忘作为 P1/P3 证据，不得暗示任何外部项目采用或认可 CST。本文不修改 RFC-009；任何契约变化必须另行评审。

@@ -49,6 +49,8 @@ class Exp029Tests(unittest.TestCase):
     def test_validate_store_committed_missing_watermark(self):
         store={"exists":True,"watermark":None,"meta":{"commit":"committed","version":"1","checksum":hashlib.sha256(b"combined:100900000000:1").hexdigest(),"gen":"2"},"epoch":2}
         self.assertEqual(2,validate_store(store))
+        store["meta"]["version"]="99"
+        self.assertEqual(2,validate_store(store))
         del store["meta"]["commit"]
         self.assertEqual(5,validate_store(store))
 
@@ -81,6 +83,20 @@ class Exp029Tests(unittest.TestCase):
         row=self.assert_harness_mutation_detected("restart",drop_latch,"R02","F")
         self.assertEqual(0,row["observed"]["refused_steps"])
         self.assertEqual(3,row["expected"]["refused_steps"])
+    def test_harness_d_failopen_removed_mutation(self):
+        original=harness.LayeredClock.restart
+        def fail_closed(clock):
+            arm=clock.arm
+            try:
+                if arm=="D": clock.arm="F"
+                return original(clock)
+            finally:
+                clock.arm=arm
+        for sid in ("R02","R03"):
+            with self.subTest(sid=sid):
+                row=self.assert_harness_mutation_detected("restart",fail_closed,sid,"D")
+                self.assertEqual(3,row["observed"]["refused_steps"])
+                self.assertEqual(0,row["expected"]["refused_steps"])
     def test_harness_validation_order_mutation(self):
         original=harness.LayeredClock._validate
         def value_before_version(clock,store):

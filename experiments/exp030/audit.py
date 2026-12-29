@@ -194,7 +194,10 @@ def summarize(records, signatures=None):
     # H32a: atomic arms preserve old valid value on pre-write/mid-write/pre-rename faults (R02/R03/R05) vs in-place mid-write damage
     h32a = complete and branch_clean({"R02", "R03", "R05"}, {"AO", "AC"}) and branch_clean({"R02", "R03"}, {"IO", "IC"}) \
         and all(keyed[(sid, a, q)]["observed"]["loaded_ok"] == 1 and keyed[(sid, a, q)]["observed"]["WVR"] == 0
+                and keyed[(sid, a, q)]["observed"]["live_store_damaged"] == 0
                 for sid in ("R02", "R03", "R05") for a in ("AO", "AC") for q in ("Q0", "Q1", "Q2", "Q3")) \
+        and all(keyed[("R03", a, q)]["observed"]["temp_cleaned_total"] == 1
+                for a in ("AO", "AC") for q in ("Q0", "Q1", "Q2", "Q3")) \
         and all(keyed[("R03", "IO", q)]["observed"]["live_store_damaged"] == 1 and keyed[("R03", "IO", q)]["observed"]["loaded_ok"] == 0
                 for q in ("Q0", "Q1", "Q2", "Q3"))
     # H32b: pre_anchor window detected as stale(4) on both load strategies; stale window metric
@@ -203,6 +206,10 @@ def summarize(records, signatures=None):
                 for a in ("IO", "IC", "AO", "AC") for q in ("Q0", "Q1", "Q2", "Q3"))
     # H32c: temp residue only in atomic pre_rename/mid_write, cleaned on restart, live validation ok in R05
     h32c = complete and branch_clean({"R03", "R05"}, {"IO", "IC", "AO", "AC"}) and all(r["observed"]["temp_residue_final"] == 0 for r in records) \
+        and all(keyed[("R03", a, q)]["observed"]["temp_residue_after_fault"] == 1 and keyed[("R03", a, q)]["observed"]["temp_cleaned_total"] == 1
+                and keyed[("R03", a, q)]["observed"]["live_store_damaged"] == 0 and keyed[("R03", a, q)]["observed"]["loaded_ok"] == 1
+                and keyed[("R03", a, q)]["observed"]["temp_residue_final"] == 0
+                for a in ("AO", "AC") for q in ("Q0", "Q1", "Q2", "Q3")) \
         and all(keyed[("R05", a, q)]["observed"]["temp_residue_after_fault"] == 1 and keyed[("R05", a, q)]["observed"]["temp_cleaned_total"] == 1
                 and keyed[("R05", a, q)]["observed"]["temp_residue_final"] == 0 and keyed[("R05", a, q)]["observed"]["first_load_status"] == 1
                 for a in ("AO", "AC") for q in ("Q0", "Q1", "Q2", "Q3"))

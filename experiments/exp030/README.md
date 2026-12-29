@@ -76,7 +76,7 @@ cf0723fc4d84435864cbf5156631bdaa9b33b654a9eaa5150f1c94d1cd7296ee
 | raw.jsonl | 814768 | `8890e8d3bd36d36ad66158088c8763770c73d6d5ad869e70a080fe4a13343fed` |
 | summary.json | 279063 | `14b49113327672acf042f6cd00ebd3a7637d5afa2b64800c2e8f22fa1af21e05` |
 
-交付文件：本目录的 `__init__.py`、`protocol.md`、`harness.py`、`audit.py`、`__main__.py`、`README.md`、`results/raw.jsonl`、`results/summary.json`；新增 `tests/test_exp030.py`；`experiments/README.md` 仅增加一行索引。未 commit/push。
+交付文件：本目录的 `__init__.py`、`protocol.md`、`harness.py`、`audit.py`、`__main__.py`、`README.md`、`results/raw.jsonl`、`results/summary.json`；新增 `tests/test_exp030.py`；`experiments/README.md` 仅增加一行索引。已提交至分支 `research/exp030`（PR #48，merge `fac587a`）并合入 main；协议先行 `d2c183c`、实现 `3bfac68`。
 
 ## 模型边界
 

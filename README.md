@@ -83,8 +83,8 @@ EXP-003 的 1 MiB 不易压缩数据，压缩后为 **1,048,902 字节**，比�
 
 - [研究定位和先行工作](docs/research-position-v0.3.md)：GDSF、Nectar、Checkmate、DTR、S-LoRA、Mooncake，以及 Arca、AgentSysBench、TensorCast、FlashStates 的关系和证据级别。
 - [P3 federation layer 决策](docs/p3-federation-decision.md)：只发布 conformance profile，冻结协调器为参考 oracle。
-- [时钟步进/撤销可见性边界备忘](docs/clock-steps-and-visibility-boundaries.md)：综合 TTL 租约、回拨、Q3 可见性谓词、EXP-025 双层单调性、EXP-026 重启边界、EXP-027 持久化时机与 EXP-028 恢复状态变异。
-- [持久化高水位/重启后恢复可行性备忘](docs/durable-high-water-feasibility.md)：并入 EXP-027/028 单机受控实验原型的持久化时机与状态变异证据；生产实现仍 defer、未实现。
+- [时钟步进/撤销可见性边界备忘](docs/clock-steps-and-visibility-boundaries.md)：综合 TTL 租约、回拨、Q3 可见性谓词、EXP-025 双层单调性、EXP-026 重启边界、EXP-027 持久化时机、EXP-028 恢复状态变异与 EXP-029 多次重启/再变异边界。
+- [持久化高水位/重启后恢复可行性备忘](docs/durable-high-water-feasibility.md)：并入 EXP-027/028/029 单机受控实验原型的持久化时机、状态变异与多次重启证据；生产实现仍 defer、未实现。
 - [C4b 范围备忘：真实网络、远端撤销与跨库原子](docs/c4b-network-crossdb-scope.md)：当前未实现/不可行的边界、未来前置条件与停止条件。
 - [当前计划](docs/v1.0-workplan.md) 与 [早期验收计划](docs/roadmap-v0.4.md)：一个真实状态适配器、外部效果故障窗口验证、有界元数据下的策略比较。
 - 语义起点：[RFC-001](rfcs/001-state-semantics.md)、[RFC-002](rfcs/002-state-equivalence.md)、[RFC-003](rfcs/003-dynamic-value.md)。历史 [v0.2 计划](docs/roadmap-v0.2.md) 保留。

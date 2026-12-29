@@ -57,7 +57,8 @@ def audit_record(record):
     if arm in ("D","F"):
         for e in events:
             if e["op"]=="restart":
-                if arm=="D" and e["load_status"]!=1: baseline=100_000_000_000; failed_restart=True
+                if e["load_status"]==1: baseline=e["load_value"]
+                elif arm=="D": baseline=100_000_000_000; failed_restart=True
                 continue
             if e["op"] in ("mutate","refused"): continue
             if e.get("auth_ns",baseline)>baseline:

@@ -1,5 +1,7 @@
 import copy, hashlib, json, re, sqlite3, subprocess, sys, tempfile, unittest
 from pathlib import Path
+from unittest.mock import patch
+from experiments.exp029 import harness
 from experiments.exp029.audit import NAMES, audit_record, safety_signature, summarize, validate_store
 from experiments.exp029.harness import run_all, run_cell
 
@@ -39,6 +41,56 @@ class Exp029Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             run_cell("R01","D","Q0",Path(tmp))
             with sqlite3.connect(Path(tmp)/"watermark.db") as db: self.assertEqual({"checksum","commit","gen","version"},{r[0] for r in db.execute("SELECT k FROM meta")})
+    def test_validate_store_checksum_mismatch(self):
+        store={"exists":True,"watermark":[100_900_000_000],"meta":{"commit":"committed","version":"1","checksum":hashlib.sha256(b"combined:100000000000:1").hexdigest(),"gen":"2"},"epoch":2}
+        self.assertEqual(3,validate_store(store))
+        store["meta"]["checksum"]=hashlib.sha256(b"combined:100900000000:1").hexdigest()
+        self.assertEqual(1,validate_store(store))
+    def test_validate_store_committed_missing_watermark(self):
+        store={"exists":True,"watermark":None,"meta":{"commit":"committed","version":"1","checksum":hashlib.sha256(b"combined:100900000000:1").hexdigest(),"gen":"2"},"epoch":2}
+        self.assertEqual(2,validate_store(store))
+        del store["meta"]["commit"]
+        self.assertEqual(5,validate_store(store))
+
+    # Harness-level mutations execute real cells/SQLite; no returned records are edited.
+    # Each patch is scoped to its run, then the same cell must pass without the patch.
+    def assert_harness_mutation_detected(self,method,replacement,sid,arm):
+        with tempfile.TemporaryDirectory() as tmp:
+            with patch.object(harness.LayeredClock,method,replacement):
+                row=harness.run_cell(sid,arm,"Q0",Path(tmp))
+            self.assertEqual("COUNTEREXAMPLE",audit_record(row)["status"])
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual("PASS",harness.run_cell(sid,arm,"Q0",Path(tmp))["status"])
+        return row
+    def test_harness_stale_accepted_mutation(self):
+        original=harness.LayeredClock._validate
+        def accept_stale(clock,store):
+            status=original(clock,store)
+            return 1 if status==4 else status
+        for arm in "DF":
+            with self.subTest(arm=arm):
+                row=self.assert_harness_mutation_detected("_validate",accept_stale,"R04",arm)
+                self.assertFalse(row["invariants"]["load_recomputed"])
+                self.assertEqual(1,row["observed"]["first_load_status"])
+    def test_harness_f_refusal_latch_removed_mutation(self):
+        original=harness.LayeredClock.restart
+        def drop_latch(clock):
+            result=original(clock)
+            if clock.arm=="F": clock.refused_latched=0
+            return result
+        row=self.assert_harness_mutation_detected("restart",drop_latch,"R02","F")
+        self.assertEqual(0,row["observed"]["refused_steps"])
+        self.assertEqual(3,row["expected"]["refused_steps"])
+    def test_harness_validation_order_mutation(self):
+        original=harness.LayeredClock._validate
+        def value_before_version(clock,store):
+            row=store.get("watermark")
+            if row and not harness.T0<=row[0]<=harness.T0+10*harness.TTL: return 3
+            return original(clock,store)
+        row=self.assert_harness_mutation_detected("_validate",value_before_version,"R06","F")
+        self.assertFalse(row["invariants"]["load_recomputed"])
+        self.assertEqual(3,row["observed"]["last_load_status"])
+        self.assertEqual(6,row["expected"]["last_load_status"])
     def test_expectation_digest_snapshot_and_second_mutation_tamper(self):
         rows=copy.deepcopy(self.rows); rows[0]["expected"]["rows"]+=1; self.assertEqual("COUNTEREXAMPLE",self.summary(rows)["decision"])
         r=copy.deepcopy(next(x for x in self.rows if x["scenario_id"]=="R04" and x["arm"]=="D")); next(e for e in r["timeline"] if e["op"]=="mutate")["digest_after"]="0"*64; self.assertEqual("COUNTEREXAMPLE",audit_record(r)["status"])

@@ -201,6 +201,44 @@ class Exp030Tests(unittest.TestCase):
         next(e for e in row["timeline"] if e["op"] == "mutate")["digest_after"] = "0" * 64
         self.assertFalse(audit_record(row)["invariants"]["mutation_evidence"])
 
+    def test_h32a_direct_live_store_damage_assertion(self):
+        baseline = summarize(self.archived, ["x", "x"])
+        self.assertEqual("PASS", baseline["decision"])
+        for h in "abcd":
+            self.assertEqual("支持", baseline[f"H32{h}"])
+        for arm in ("AO", "AC"):
+            with self.subTest(arm=arm):
+                rows = copy.deepcopy(self.archived)
+                row = next(r for r in rows if (r["scenario_id"], r["arm"], r["strategy"])
+                           == ("R03", arm, "Q0"))
+                # Matching expectations keep branch_clean true; the field must reject damage.
+                row["observed"]["live_store_damaged"] = 1
+                row["expected"]["live_store_damaged"] = 1
+                result = summarize(rows, ["x", "x"])
+                self.assertEqual("PASS", result["decision"])
+                self.assertEqual([], result["failures"])
+                self.assertEqual("反例", result["H32a"])
+
+    def test_h32a_h32c_direct_temp_cleanup_assertions(self):
+        baseline = summarize(self.archived, ["x", "x"])
+        self.assertEqual("PASS", baseline["decision"])
+        for h in "abcd":
+            self.assertEqual("支持", baseline[f"H32{h}"])
+        for arm in ("AO", "AC"):
+            for field in ("temp_cleaned_total", "temp_residue_after_fault"):
+                with self.subTest(arm=arm, field=field):
+                    rows = copy.deepcopy(self.archived)
+                    row = next(r for r in rows if (r["scenario_id"], r["arm"], r["strategy"])
+                               == ("R03", arm, "Q0"))
+                    row["observed"][field] = 0
+                    row["expected"][field] = 0
+                    result = summarize(rows, ["x", "x"])
+                    self.assertEqual("PASS", result["decision"])
+                    self.assertEqual([], result["failures"])
+                    self.assertEqual("反例", result["H32c"])
+                    if field == "temp_cleaned_total":
+                        self.assertEqual("反例", result["H32a"])
+
     def test_archive_recompute_and_protocol(self):
         protocol_check()
         for r in self.archived:

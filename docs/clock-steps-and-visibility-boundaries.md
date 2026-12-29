@@ -118,7 +118,7 @@ flowchart TD
 
 `S30_decomposition`：IO 为 rows 18 / WVR 12 / extension 4,800,000,000 ns / fail_open 12 / repaired 8 / live_store_damaged 4 / anchor_lag_exposed 8；IC 为 rows 6 / WVR 0 / fail_closed 12 / refused_restarts 24 / refused_steps 36 / live_store_damaged 4 / anchor_lag_exposed 8；AO 为 rows 16 / WVR 8 / extension 3,200,000,000 ns / fail_open 8 / repaired 4 / temp_cleaned_total 8 / live_store_damaged 0 / anchor_lag_exposed 8；AC 为 rows 8 / WVR 0 / fail_closed 8 / refused_restarts 16 / refused_steps 24 / temp_cleaned_total 8 / live_store_damaged 0 / anchor_lag_exposed 8。四臂各 `write_faults=20`，均 `lease_resurrected=0, pre_issuance_ok=0, persist_lost=0`。`S30_costs`：IO/IC 的 auth/lease obs push cells 各为 12/12，AO/AC 各为 16/16，最大推高均为 400,000,000 ns。
 
-- **R03 / H32a：** `mid_write` 使 IO/IC 各 `live_store_damaged=4`；AO/AC 保留旧有效 live，每单元 `loaded_ok=1, WVR=0, live_store_damaged=0, temp_cleaned_total=1`。IO 恢复写只恢复后续加载，不能追回已经发生的 WVR。
+- **R03 / H32a：** `mid_write` 使 IO/IC 各 `live_store_damaged=4`；AO/AC 保留旧有效 live，每单元 `loaded_ok=1, WVR=0, live_store_damaged=0, temp_cleaned_total=1`（R03+R05 每臂合计 8）。IO 恢复写只恢复后续加载，不能追回已经发生的 WVR。
 - **R04 / H32b：** `pre_anchor` 窗口四臂各 `first_load_status=4`；fail-open 8 单元各 WVR=1，fail-closed 8 单元拒绝。计入 R06，四臂各 `anchor_lag_exposed=8/8`，原子替换不消除两文件顺序窗口。
 - **R05 / H32c：** 原子 `pre_rename` 留下完整 temp，restart 清理；R03/R05 的 AO/AC 每单元 `temp_residue_after_fault=1, temp_cleaned_total=1`，两臂各清理 8 次，全矩阵 `temp_residue_final=0`。
 - **R06 / H32d：** `pre_anchor`→恢复写→`mutate(corrupt)`；C 臂锁存、跳过恢复写。四臂均 `first_load_status=4, last_load_status=3, repaired=0, final_store_valid=0`，恢复写不保证后续加载有效。

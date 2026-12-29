@@ -65,9 +65,9 @@ cf0723fc4d84435864cbf5156631bdaa9b33b654a9eaa5150f1c94d1cd7296ee
 每臂 20 个写故障；最终 temp 残留全部为 0。观测推高单元数 IO/IC 各 12、AO/AC 各 16，auth/lease 最大推高均为 400000000 ns；`pre_issuance_ok=0`。完整 `S30_decomposition` / `S30_costs` 见 [summary.json](results/summary.json)。
 
 - 协议检查 OK；协议与设计报告逐字节相同，冻结 JSON 为 96 × 49。
-- 14 个 EXP-030 测试通过；包含 7 个实际 harness 变异，以及期望/快照/清理/时钟证据篡改测试。
-- SQLite 3.40.0 版本字符串兼容模拟：14 tests，OK。
-- 全量 `unittest discover -s tests`：297 tests，OK，skipped=10（上述 CST venv）；固定解释器的两次环境失败已如实记录。
+- 16 个 EXP-030 测试通过；包含 7 个实际 harness 变异，以及期望/快照/清理/时钟证据篡改测试，另含 2 条 H32a/H32c 直接字段断言回归测试。
+- SQLite 3.40.0 版本字符串兼容模拟：16 tests，OK。
+- 全量 `unittest discover -s tests`：298 tests，OK，skipped=10（R25 评审基线，上述 CST venv）；新增 2 条回归测试后为 300 tests，OK，skipped=10；固定解释器的两次环境失败已如实记录。
 - 固定环境两轮重跑后，raw/summary 的 `cmp` 均逐字节一致。
 - `raw.jsonl` 共 96 行，每行 `observed`/`expected` 各 49 个整数指标，另含动作与快照见证。
 

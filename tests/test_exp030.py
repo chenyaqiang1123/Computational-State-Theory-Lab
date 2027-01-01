@@ -227,6 +227,7 @@ class Exp030Tests(unittest.TestCase):
         for h in "abcd":
             self.assertEqual("支持", baseline[f"H32{h}"])
         cases = (("R03", "temp_cleaned_total", 0, ("H32a", "H32c")),
+                 ("R05", "temp_cleaned_total", 0, ("H32c",)),
                  ("R03", "temp_residue_after_fault", 0, ("H32c",)),
                  ("R05", "temp_residue_after_fault", 0, ("H32c",)),
                  ("R05", "live_store_damaged", 1, ("H32a",)))
@@ -244,6 +245,11 @@ class Exp030Tests(unittest.TestCase):
                         self.assertEqual([], result["failures"])
                         for hypothesis in hypotheses:
                             self.assertEqual("反例", result[hypothesis])
+                        if sid == "R05" and field == "live_store_damaged":
+                            self.assertEqual("支持", result["H32c"])
+                        if sid == "R05" and field == "temp_cleaned_total":
+                            # H32a directly checks cleanup only for R03.
+                            self.assertEqual("支持", result["H32a"])
 
     def test_archive_recompute_and_protocol(self):
         protocol_check()

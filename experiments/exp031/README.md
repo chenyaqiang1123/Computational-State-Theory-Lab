@@ -2,6 +2,14 @@
 
 96 单元 = R01–R06 × N/A/L/B × Q0–Q3；每单元 61 字段由独立审计从动作、timeline、真实 SQLite 快照重算，并与 [protocol.md](protocol.md) 的冻结 `EXPECTATIONS_JSON` 逐项比较。H34a–d 均为“支持”，两轮 `PASS`、`failures=[]`；这仅复现预注册边界，**不是生产修复或安全批准**。
 
+## 勘误（Erratum，R29 评审 P3-1）
+
+[protocol.md 第 32 行](protocol.md#L32)（承自设计报告）正文把 `S31_costs` 中 B 的最大 lease 观测推高写为 400,000,000 ns；归档实际为 **auth/lease 均 700,000,000 ns**：`S31_costs.B.max_auth_obs_push_ns = max_lease_obs_push_ns = 700,000,000`。B 在 R01 restart 后首步 `set5` 同时推高两层，R01/B 的 Q0–Q3 单元均 `layer_gap_max_ns=0`。
+
+**冻结 JSON、归档、harness/audit 实现均正确，错误仅在 protocol 正文叙述。** `protocol.md` 是 pinned 预注册文档，不事后修改；以冻结 JSON + 归档为准。P3-2 的 R03 正文歧义已在下文“冻结 JSON 优先于正文歧义”披露。
+
+## 复现与结果
+
 ```sh
 PY=/Users/jason.chen/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/bin/python3
 "$PY" -m experiments.exp031 --protocol-check

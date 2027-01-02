@@ -14,6 +14,8 @@ R15 写成本备忘时，下文三项最小实验设想均未做。R16 用 [EXP-
 
 本文只分析跨重启保存或恢复高水位所需的边界、故障面和最低证据。生产机制仍**未实现**、defer、不启动；EXP-027/028/029/030 的 `watermark.db` 及 EXP-028/029/030 的 `authority.db.wm_epoch` 只是每个 cell 内的实验原型，不是 `cst/` 实现、修复、安全批准、生产恢复协议或真实崩溃/断电恢复。本文不重开 P3，不完成或重开 P1，也不修改 RFC-009。
 
+2027-01-02 补充：EXP-031 将设想 1/2 扩展为两层独立持久化水位的单机受控原型；设想 3（多实例共享水位）仍未做，生产持久化仍 defer / 未实现。既有 EXP-027–030 结论保留。
+
 ## 现有证据
 
 - [EXP-023](../experiments/exp023/README.md) 在单可信主机的受控阶跃下测 TTL 租约。归档结论是 `COUNTEREXAMPLE`：17 行中 16 行匹配；S11-M 冻结期望拒绝 3 次、实际为 4 次，ERRATUM 保留该结论。其进程内高水位臂不是持久化机制。
@@ -39,6 +41,46 @@ R15 写成本备忘时，下文三项最小实验设想均未做。R16 用 [EXP-
 - 真实 SQLite 字节摘要前缀：R01/R02/R05 原地 `78731eab`、原子 `9530f4d8`；R03 原地故障后 `59ba1167`、IO 恢复写后 `6626d9ea`，原子残留 temp `df900cf4`；R04 原地 `bd24594c`/原子 `45f599c3`，IO 恢复写后 `e6e380a8`、AO `9f57918e`。归档 [raw.jsonl](../experiments/exp030/results/raw.jsonl) 为 **96 行、814,768 bytes**，SHA-256 `8890e8d3bd36d36ad66158088c8763770c73d6d5ad869e70a080fe4a13343fed`；[summary.json](../experiments/exp030/results/summary.json) 为 **279,063 bytes**，SHA-256 `14b49113327672acf042f6cd00ebd3a7637d5afa2b64800c2e8f22fa1af21e05`。两次签名均为 `cf0723fc4d84435864cbf5156631bdaa9b33b654a9eaa5150f1c94d1cd7296ee`；pinned Python 3.12.14 / SQLite 3.53.1，逐字节复现需同环境。
 
 EXP-027/028/029/030 的 `PASS` 只复现预注册边界，**不是修复**。EXP-028 已在受控模型中覆盖五类状态变异，但不等于真实进程崩溃/断电或文件系统撕裂；EXP-029 已扩展为两次受控重启与 R06 再变异；写入期受控故障/原子替换已有单机受控原型（EXP-030）；仍未覆盖真实断电、真实文件系统撕裂、fsync/WAL 顺序、网络、并发、多实例/多主机、真实 NTP/漂移、跨库原子、exactly-once、吞吐或尾延迟。其 stale 检测依赖未被一同回滚的 `wm_epoch`，不能外推到锚点同时回滚。更完整的既有边界见[时钟步进备忘](clock-steps-and-visibility-boundaries.md)。
+
+### EXP-031：两层独立持久化水位
+
+[EXP-031](../experiments/exp031/README.md) 用 N/A/L/B × R01–R06 × Q0–Q3，共 **96 单元 × 61 字段**，每脚本两次 restart。归档 `decision=PASS`、`failures=[]`、`runs_consistent=true`；H34a–d 均“支持”，仅限冻结确定性模型。`PASS` 只表示预注册期望在 96/96 单元复现，不是系统安全。
+
+N 不持久化，A 仅持久化 authority 可见性层，L 仅持久化 lease TTL 层，B 两层独立持久化；四臂均有进程内单调水位。`watermark_auth.db` 和 `watermark_lease.db` 各有独立的 `watermark`/`meta` 表，键分别为 `'authority'`/`'lease'`，校验与 `gen` 独立；`authority.db.wm_epoch` 的同名两行独立更新。每层 `gen=max(local_gen, 该层 anchor_epoch)+1`，store 原地覆盖提交后才更新该层锚点。恢复逐层独立 fail-open：失败层归 T0，不阻断、不重置、不继承另一层。store 与锚点非原子，两层之间也非原子，不声称跨库/跨层原子性。
+
+两层提交路径如下；箭头表示先后独立提交，不表示跨库事务：
+
+```text
+authority 观测 → watermark_auth.db['authority'] → authority.db.wm_epoch['authority']
+lease TTL 观测 → watermark_lease.db['lease']    → authority.db.wm_epoch['lease']
+```
+
+- **H34a：干净两层对照（R01）。** 仅 B 同时保护两层；A 仅保护 authority 的 WVR，L 仅保护 lease 的 resurrection/extension，N 均不保护。L 在 Q0/Q2/Q3 的 `WVR=1`，Q1 的 `WVR=0` 是 lease 门控构造效应，不是 authority 保护。
+- **H34b：单层持久化不跨层继承保护（R02–R04）。** R02 B 的 lease 部分写失败后，authority 仍使 `WVR=0`，但 extension 为 400,000,000 ns；R03/R04 B 的 authority 失效后 `WVR=1`，lease 仍使 extension 为 0。
+- **H34c：写入期顺序/部分提交与 anchor stale 风险。** R02 B 的 `live_store_damaged=1`；R03 A/B 的 `anchor_lag_exposed=1`，R03 B 的 `persist_writes=5, write_attempts=6`。已提交 store 不代表该层锚点已更新，也不代表另一层提交成功。
+- **H34d：两层同时失效/回退、再变异、重复重启与 fail-open 代价。** R05 四臂均 `WVR=1, effective_extension_ns=400,000,000`，A/L/B 的 `repaired=1`；R06 B 再变异后 `last_load_status=3, repaired=0, lease_resurrected=1`，extension 为 500,000,000 ns。`repaired` 只恢复后续加载，不追回已发生的 WVR、extension 或 resurrection。
+
+| 指标（全矩阵合计） | N | A | L | B |
+|---|---:|---:|---:|---:|
+| `WVR` | 24 | 12 | 22 | 12 |
+| `lease_resurrected` | 8 | 8 | 4 | 4 |
+| `effective_extension_ns` | 11,200,000,000 | 10,800,000,000 | 5,200,000,000 | 5,200,000,000 |
+| `persist_writes` | 0 | 64 | 64 | 124 |
+| `write_attempts` | 0 | 68 | 68 | 132 |
+| `write_faults` | 0 | 4 | 4 | 8 |
+| `fail_open` | 0 | 12 | 12 | 20 |
+| `fail_open_restarts` | 0 | 16 | 12 | 24 |
+| `repaired` | 0 | 12 | 12 | 16 |
+| `final_store_valid` | 0 | 20 | 24 | 20 |
+| `live_store_damaged` | 0 | 0 | 4 | 4 |
+| `anchor_lag_exposed` | 0 | 4 | 0 | 4 |
+| `rows` | 26 | 20 | 24 | 19 |
+
+`fail_open` 是发生 fail-open 的单元数，区别于 `fail_open_restarts` 重启次数；`live_store_damaged`/`anchor_lag_exposed` 对应 live_damaged/anchor_lag。`persist_writes` 仅计 store 与该层锚点均提交的层写入。`S31_costs` 中 A 仅 authority、L 仅 lease 各 12 个推高单元，B 两层各 12 个；对应最大推高均为 700,000,000 ns，四臂 `pre_issuance_ok=0`。这些是原型计数与语义代价，不是 fsync、吞吐或尾延迟测量。B 的 lease 最大推高正文误记见 [P3-1 勘误](../experiments/exp031/README.md#勘误erratumr29-评审-p3-1)，冻结 JSON 与归档正确，pinned protocol 不作事后修改。
+
+归档 [raw.jsonl](../experiments/exp031/results/raw.jsonl) 为 **96 行、904,074 bytes**，SHA-256 `d3cde9066b33caeadef034c885a805adaeef464657eb0db52130f63f7de4452a`；[summary.json](../experiments/exp031/results/summary.json) 为 **12,796 行、354,998 bytes**，SHA-256 `e8047097812a03fb17879f3bf0b5a935f3721919498866f92e605fcf1127a7b6`。两次 `run_signatures` 均为 `7a33935a501a298d66cd32fb42f4435c737b490a5da5c0e7727a5eced14d9165`，与设计原型一致；归档环境 pinned Python 3.12.14 / SQLite 3.53.1，逐字节复现需同环境。
+
+EXP-031 是单机、确定性、单进程受控原型，使用真实 SQLite 文件/字节/SHA-256，无 sleep、RNG、线程、子进程或网络。它不是真实断电、文件系统撕裂、fsync/WAL 语义、并发、多实例/多主机、生产恢复或生产持久化证据，不是修复协议、安全批准或生产协议；未实现跨库/跨层原子性。**生产持久化仍 defer / 未实现；多实例/多主机仍 defer；durable 备忘「设想 3」仍未做。**
 
 ## 持久化需要什么
 
@@ -72,6 +114,8 @@ EXP-027 为可证伪性刻意选择更窄的**受控实验选项**：每个 cell
 
 ## 新失效面与代价
 
+EXP-031 补充两层独立写入与逐层 fail-open 的受控失效面：R02 B 的 lease 部分写不阻断 authority，R03 的 authority store/锚点顺序窗口不由 lease 弥补；R05 两层同时失效后，即使 repaired 也不追回损失。B 合计 `fail_open=20, repaired=16, write_attempts=132, persist_writes=124`；双层存储增加层写入与校验成本，不建立跨库/跨层原子性。
+
 以下风险只有部分受 EXP-027/028/029/030 的受控模型验证；其余仍需预注册并实测：
 
 - 采用高观测值之后、持久化完成之前的丢失更新窗口：R04 中 W 的 `crash_before_persist` 使 pending 丢失并出现 `WVR=1`、`persist_lost=1`，而 D 同步提交后仍为 `WVR=0`。这已在受控动作中验证，但不等于真实崩溃或断电证据。
@@ -99,6 +143,8 @@ EXP-027 为可证伪性刻意选择更窄的**受控实验选项**：每个 cell
 
 ## 停止条件
 
+- 任何把 EXP-031 的独立两层原型解释为跨层继承保护、跨库/跨层原子性，或把 repaired 解释为追回损失的主张；任何据此启动生产持久化或声称设想 3、多实例/多主机已完成的主张。真实断电/撕裂/fsync/WAL/并发仍未覆盖。
+
 - 无法写出可复现的持久化/恢复协议，或无法定义业务提交、水位提交和崩溃窗口的一致性关系。
 - 证据只能覆盖单进程/单机，却被要求支持多实例、多主机或分布式结论。
 - 没有故障注入、固定版本、原始见证和独立审计，或结果能通过事后调参、移动注入点、放宽判据而变成成功。
@@ -112,6 +158,8 @@ EXP-027 为可证伪性刻意选择更窄的**受控实验选项**：每个 cell
 当前状态 = **未实现、defer、不启动**。
 
 ## 禁止外推
+
+EXP-031 是单机、确定性、单进程受控原型，使用真实 SQLite 文件/字节/SHA-256，无 sleep、RNG、线程、子进程或网络。它不是真实断电、文件系统撕裂、fsync/WAL 语义、并发、多实例/多主机、生产恢复或生产持久化证据，不是修复协议、安全批准或生产协议；未实现跨库/跨层原子性。**生产持久化仍 defer / 未实现；多实例/多主机仍 defer；durable 备忘「设想 3」仍未做。** fail-open 有代价，repaired 不追回 WVR/extension/resurrection。
 
 不得把本文或 EXP-021--030 描述成生产持久化实现、修复、真实崩溃/断电恢复、多主机或分布式保证、真实 NTP/漂移结论、跨库原子、exactly-once、生产安全或活性证明，也不得声称性能收益。尤其不得把 EXP-027/028/029/030 的 `PASS` 或 D/F 臂说成 `cst/` 实现、生产修复、安全批准或生产恢复协议；`watermark.db` 与 `wm_epoch` 仅存在于实验 cell 内。不得声称 EXP-028 覆盖文件系统撕裂、多次重启，或 stale 检测在锚点被一同回滚时仍有效。
 

@@ -1,14 +1,16 @@
 # 时钟步进、TTL 租约与撤销可见性边界备忘
 
-本文综合 EXP-023/024/025/026/027/028/029/030 的受控时钟发现，供 RFC-009 读者及后续设计、评审引用。它是一份研究边界备忘，不是安全性结论、修复说明、P3 重开依据或 P1 原生集成证据。
+本文综合 EXP-023/024/025/026/027/028/029/030/031/032 的受控时钟发现，供 RFC-009 读者及后续设计、评审引用。它是一份研究边界备忘，不是安全性结论、修复说明、P3 重开依据或 P1 原生集成证据。
 
-2027-01-02 补充 [EXP-031](../experiments/exp031/README.md) 两层独立持久化水位的单机受控证据；以下 EXP-021–030 旧结论与 RFC-009 表述保留。
+2027-01-02 补充 [EXP-031](../experiments/exp031/README.md) 两层独立持久化水位的单机受控证据；补充 [EXP-032](../experiments/exp032/README.md) 两层独立持久化水位 × 写入期故障与原子替换边界；以下 EXP-021–031 旧结论与 RFC-009 表述保留。
 
 ## 范围
 
 本文只讨论单可信主机时钟上的受控注入阶跃（backward/forward jumps）、真实 `SQLiteArtifactManager` 的 TTL 租约，以及 EXP-021 语义下 authority、`visible_at_ns` 和 Q3 单事务栅栏共用该时钟时的行为。实现中的租约区间是 `issued_ns <= now < expires_ns`；`acquire` 会先 reap，`restore` 则检查区间而不删除行（[cst/backends.py:257-314](../cst/backends.py#L257)）。
 
 不在范围内的有真实 NTP 行为或连续漂移、多主机或多进程、分布式时钟共识、跨库原子、exactly-once、生产安全、吞吐和尾延迟。EXP-021 的虚拟时钟禁止回退；EXP-022 的受控臂为每个 trial 固定 `T0`，没有注入回跳，只有 M5 使用真实时钟并以 `sleep` 跨过 expiry；因此它没有覆盖时钟漂移或回跳（[EXP-021 README:52-61](../experiments/exp021/README.md#L52)，[EXP-022 README:26-29](../experiments/exp022/README.md#L26)，[harness.py:177-179,201-206](../experiments/exp022/harness.py#L177)，[worker.py:113](../experiments/exp022/worker.py#L113)）。EXP-023 只测 TTL 租约；EXP-024 才把租约、authority、撤销可见性和发布谓词合流到同一个时钟；EXP-025 在相同受控模型中把 authority 与 lease 高水位拆成独立因子，而不扩大环境边界；EXP-026 测进程内高水位的重启持久性边界；EXP-027 再测实验原型的同步持久化与延迟/丢失窗口；EXP-028 测五类恢复状态变异下的 fail-open/fail-closed 加载边界。EXP-029 扩展为双次受控重启、写回自愈与再变异边界。EXP-030 增加写入期故障与原子替换边界。后五者均**不是修复**或生产持久化实现（[EXP-023 README:24-31](../experiments/exp023/README.md#L24)，[EXP-024 protocol:3-15](../experiments/exp024/protocol.md#L3)，[EXP-025 README](../experiments/exp025/README.md)，[EXP-026 README](../experiments/exp026/README.md)，[EXP-027 README](../experiments/exp027/README.md)，[EXP-028 README](../experiments/exp028/README.md)，[EXP-029 README](../experiments/exp029/README.md)，[EXP-030 README](../experiments/exp030/README.md)）。
+
+范围补充：EXP-031 拆分两层独立持久化，并在原地写路径的 R02/R03 注入 lease `mid_write` / auth `pre_anchor`；EXP-032 在此基础上把 I/A 写入策略、O/C 加载策略及四个受控写入期故障点系统组合；仍只讨论单机确定性模型，不扩大到生产实现或多实例/多主机。
 
 ## 可用证据
 
@@ -25,6 +27,7 @@
 | EXP-029 | R01--R06 × N/M/D/F × Q0--Q3，每脚本两次 restart，R06 再变异 | **96 单元 × 41 元组**，`decision=PASS`、`runs_consistent=true`、`failures=[]`，H31a--d 均“支持”。真实 SQLite 字节摘要记录写回与再变异；不是修复或真实断电恢复（[README](../experiments/exp029/README.md)，[protocol](../experiments/exp029/protocol.md)）。 |
 | EXP-030 | 2×2 臂 IO/IC/AO/AC × R01–R06 × Q0–Q3，写入期故障/原子替换 | **96 单元 × 49 字段**，`decision=PASS`，H32a–d 均“支持”；非真实断电、文件系统撕裂或 fsync/WAL 证据（[README](../experiments/exp030/README.md)，[protocol](../experiments/exp030/protocol.md)）。 |
 | EXP-031 | N/A/L/B × R01–R06 × Q0–Q3，authority 可见性层 + lease TTL 层独立持久化 | **96 单元 × 61 字段**，`decision=PASS`、`runs_consistent=true`、`failures=[]`，H34a–d 均“支持”；仅复现冻结确定性模型，非系统安全或生产实现（[README](../experiments/exp031/README.md)）。 |
+| EXP-032 | 2×2 臂 IO/IC/AO/AC × R01–R06 × Q0–Q3，写入期故障/原子替换 × 两层独立持久化 | **96 单元 × 75 字段**，`decision=PASS`、`runs_consistent=true`、`failures=[]`，H35a–d 均“支持”；仅复现冻结确定性模型，非系统安全或生产实现（[README](../experiments/exp032/README.md)，[protocol](../experiments/exp032/protocol.md)）。 |
 
 ## 关键结果
 
@@ -165,7 +168,58 @@ N 不持久化，A 仅持久化 authority 可见性层，L 仅持久化 lease TT
 
 EXP-031 是单机、确定性、单进程受控原型，使用真实 SQLite 文件/字节/SHA-256，无 sleep、RNG、线程、子进程或网络。它不是真实断电、文件系统撕裂、fsync/WAL 语义、并发、多实例/多主机、生产恢复或生产持久化证据，不是修复协议、安全批准或生产协议；未实现跨库/跨层原子性。**生产持久化仍 defer / 未实现；多实例/多主机仍 defer；durable 备忘「设想 3」仍未做。**
 
+## EXP-032：两层独立持久化水位 × 写入期故障边界
+
+[EXP-032](../experiments/exp032/README.md) 与[冻结协议](../experiments/exp032/protocol.md) 在 EXP-031（R02/R03 已有原地写 lease `mid_write`、auth `pre_anchor` 故障）基础上，把两层独立持久化与完整 2×2 写入/加载策略及四个受控故障点（含 `pre_write`/`pre_rename`）组合：2×2 臂 IO/IC/AO/AC × R01–R06 × Q0–Q3，共 **96 单元 × 75 字段**，每 cell 两次 restart。I 为原地覆盖，A 为每层 temp+`os.replace`；O 为每层独立 fail-open，C 为进程级 fail-closed 锁存。**两层独立持久化在四臂均为常量，不是变量**。前 61 字段与 EXP-031 同名同序兼容，新增 62–75 记录策略/故障层、跨层部分提交、分层损坏/锚点滞后、完整 temp、锁存外溢及故障后状态。
+
+`watermark_auth.db`（键 `authority`）与 `watermark_lease.db`（键 `lease`）各有独立 checksum/`gen`，锚点为 `authority.db.wm_epoch` 的同名两行。动作内固定 `auth → lease`；每层 store 发布后再独立提交该层锚点。store 与锚点、两层之间均非原子，不声称跨库/跨层原子性。故障按层指定为 `pre_write`/`mid_write`/`pre_anchor`/`pre_rename`，只在第 4 步 `set12` 对该层确实发生写尝试时触发，每 cell 至多 1 次。O 只回退失败层，不重置或继承健康层；C 锁存后跳过业务动作，restart/mutate 仍执行。
+
+`decision=PASS`、`failures=[]`、`runs_consistent=true`，H35a–d 均“支持”（`hypothesis_states` 均 `SUPPORTED`）；只表示预注册期望在 96/96 单元复现。**H35a–d 是同一矩阵的四个重叠切片，不是四份独立证据；96 单元不是 96 个独立观测。** 去重后为 24 个行为单元（脚本×臂），其中 20 个故障行为单元、4 个干净对照；按此口径故障注入 20 次，不是 80 次。字段 24–75 在同一行为单元的四个 Q 上相同，跨 Q 变化的只有 `rows/WP/WV/DP/DW/blocked` 六个业务字段。下表保留含 Q 四次复制的矩阵合计，不作显著性或比例推断。
+
+与 EXP-031 的关系：EXP-031 已在其原地写矩阵中观测部分写、锚点滞后与分层保护边界；EXP-032 的新增内容是完整策略组合（I/A × O/C × 四个故障点，含 `pre_write`/`pre_rename`）、进程级 C 锁存外溢与完整/部分 temp 边界，不把跨层部分提交或锚点滞后称为首次发现；详见 [EXP-032 README 勘误](../experiments/exp032/README.md)。
+
+- **H35a（R02+R03，32 单元）：写前/写中与 temp 隔离。** R02 `pre_write(auth)` 四臂均不触碰 live，`WVR=0, effective_extension_ns=0, persist_writes=4, write_attempts=5`。R03 `mid_write(lease)` 使 IO 的 lease live 成为 `partial(5)`，`live_store_damaged_lease=1, live_store_damaged_auth=0`；fail-open 后 `effective_extension_ns=400,000,000`，auth 仍保 `WVR=0`，保护不跨层继承。IC 为 `startup_refused=1, refused_steps=3, fail_closed_spillover=1, rows=0`。AO/AC 仅留下部分 lease temp（`temp_residue_after_fault=1, temp_residue_complete=0`），两层 live 有效，`WVR=0, effective_extension_ns=0, live_store_damaged=0`；restart 清理 temp，`startup_refused=0`，AC 锁存未触发。
+- **H35b（R04+R06，32 单元）：store/锚点窗口。** `pre_anchor` 对 I/A 同等暴露；原子替换只原子化单层 store 发布，不覆盖 store 提交与锚点更新。R04 `pre_anchor(auth)` 的 IO/AO 为 `first_status_auth=4, first_status_lease=1, WVR=1, effective_extension_ns=0, anchor_lag_exposed_auth=1, restore_ok=2, ESC_ns=300,000,000, repaired=1`；IC/AC 为 `refused_steps=3, fail_closed_spillover=1, rows=0`。R06 `pre_anchor(lease)` 后 O 恢复写，再 `mutate(auth, corrupt)`：IO/AO 末态 `(last_status_auth,last_status_lease)=(3,1)`，`WVR=0, effective_extension_ns=400,000,000, final_store_valid=0, repaired=0`；IC/AC 跳过恢复写，末态 `(3,4)`，`refused_steps=3, rows=0`。AC 合计外溢 8 来自 R04/R06；IC 的 12 来自 R03/R04/R06；R03/R05 的 AC 未触发锁存。
+- **H35c（R03+R06，32 单元）：跨层部分提交与外溢。** R03 全 16 单元 `cross_layer_partial_commit=1`。`auth → lease` 顺序留下 auth 已提交新值与 lease 未生效状态；R03 AO 的 `layer_gap_max_ns=300,000,000`，IO fail-open 回退后为 `700,000,000`。IC 中健康 auth `ok(1)` 被 lease `partial(5)` 拖入锁存；AC 两层 `ok(1)`，无外溢。O 的 `fail_closed_spillover=0` 以失败层单独回退为代价。这里按协议描述切片；实现的 H35c 对 R06 显式检查 IO/IC，AO/AC 对应判据由重叠的 H35b/H35d 覆盖，不另算独立证据。
+- **H35d（R05+R06，32 单元）：temp 清理与再变异。** R05 `pre_rename(lease)` 在 IO/IC 退化为 `pre_write`、无 temp；AO/AC 留下完整 temp（`temp_residue_complete=1`），若加载会因 `gen != epoch` 判 `stale(4)`。冻结加载器只校验 live，restart 仅清理两个已知 temp 名，加载仍为 `ok(1), WVR=0`。R03+R05 的 AO/AC 各合计 `temp_cleaned_total=8`。**R05 的 `cross_layer_partial_commit=1` 只表示故障快照中 auth 已提交且有效、lease 未生效；I 路径 lease 写尚未真正开始，不等于 lease 发生了失败写。** R06 四臂 `repaired=0, final_store_valid=0, last_load_status=3, last_status_auth=3`；O 的 lease 为 `ok(1)` 但已有 400,000,000 ns 延长，C 的 lease 仍为 `stale(4)` 且拒绝 3 步。恢复写只修未来加载，不追回损失。
+
+`S32_decomposition` 及 raw 逐臂合计（每臂 24 单元；`startup_refused`、`temp_residue_complete` 从 raw 求和）：
+
+| 指标（全矩阵合计） | IO | IC | AO | AC |
+|---|---:|---:|---:|---:|
+| `WVR` | 4 | 0 | 4 | 0 |
+| `lease_resurrected` | 0 | 0 | 0 | 0 |
+| `effective_extension_ns` | 3,200,000,000 | 0 | 1,600,000,000 | 0 |
+| `persist_writes` | 120 | 108 | 116 | 108 |
+| `write_attempts` | 140 | 128 | 136 | 128 |
+| `write_faults` | 20 | 20 | 20 | 20 |
+| `fail_open` | 12 | 0 | 8 | 0 |
+| `fail_closed` | 0 | 12 | 0 | 8 |
+| `fail_closed_spillover` | 0 | 12 | 0 | 8 |
+| `startup_refused` | 0 | 12 | 0 | 8 |
+| `refused_steps` | 0 | 36 | 0 | 24 |
+| `repaired` | 8 | 0 | 4 | 0 |
+| `final_store_valid` | 20 | 12 | 20 | 16 |
+| `live_store_damaged` | 4 | 4 | 0 | 0 |
+| `anchor_lag_exposed` | 8 | 8 | 8 | 8 |
+| `cross_layer_partial_commit` | 12 | 12 | 12 | 12 |
+| `temp_residue_after_fault` | 0 | 0 | 8 | 8 |
+| `temp_residue_complete` | 0 | 0 | 4 | 4 |
+| `temp_cleaned_total` | 0 | 0 | 8 | 8 |
+| `last_layer_status_mismatch` | 4 | 12 | 4 | 8 |
+| `rows` | 14 | 6 | 14 | 8 |
+
+`S32_costs` 按 IO/IC/AO/AC 顺序：`cross_layer_partial_commit_cells` 为 12/12/12/12，`fail_closed_spillover_cells` 为 0/12/0/8，`layer_gap_cells` 为 16/4/16/8，`max_layer_gap_ns` 为 700,000,000/300,000,000/700,000,000/300,000,000；`refused_steps` 为 0/36/0/24，`temp_cleaned_total` 为 0/0/8/8。四臂 `max_auth_obs_push_ns` 与 `max_lease_obs_push_ns` 均为 700,000,000，`pre_issuance_ok=0`。这些是原型计数与语义代价，不是 fsync、吞吐或尾延迟测量。
+
+归档 [raw.jsonl](../experiments/exp032/results/raw.jsonl) 为 **96 行、1,052,876 bytes**，SHA-256 `d45ca08d36c0e9cd45d40e708cdd550e8ebfdb366b53c27c7621f8023477c256`（短前缀 `d45ca08d`）；[summary.json](../experiments/exp032/results/summary.json) 为 **15,531 行、452,523 bytes**，SHA-256 `9b616a06c86dc3fed4a86aa52b7bc4f1a4e57950612d986d6c8b06862fc58182`（短前缀 `9b616a06`）。冻结 `EXPECTATIONS_JSON` 为 16,857 bytes，SHA-256 `aea82a51ab47b76aeb6cadc76d1b7d927170156834a5f351fe90ef5e2b0f9340`。两轮 `run_signatures` 均为 `1d3e2b6ffc118abb10c8b54a1f3cc191fbbce2364c1a519875f2f6f84203b539`；pinned Python 3.12.14 / SQLite 3.53.1，逐字节复现需同环境。实现归档记录 15 tests、8 条执行路径变异，全量 330 tests OK、skipped=10；R01 前 61 字段与 EXP-031 B R01 归档 0 差异是 16 单元回归护栏，不是新增独立证据。
+
+EXP-032 是单机、确定性、单进程受控原型，使用真实 SQLite 文件/字节/SHA 与 `os.replace` 重命名模型；不是真实断电、进程崩溃、文件系统撕裂、WAL/fsync 语义、并发、多实例/多主机、跨库/跨层原子、生产恢复或生产持久化证据。`PASS` 与 H35 支持不是修复协议、安全批准或生产协议；`repaired` 不追回既有 WVR、extension 或 resurrection。C 锁存并跳过业务动作不是进程 abort、只读降级或可用性 SLA；C 的零写不证明可用性，O 的末态有效不消除先前 WVR/租约延长。
+
+覆盖缺口：故障仅在第 4 步 `set12` 单层注入，无第二周期写入故障、同 cell 两层故障、`mutate(lease/both)`、未知 temp/清理失败、store 与锚点同时回滚；故障脚本的“未触发写尝试则不注入”分支也未覆盖。stale 检测仍依赖锚点未同时回滚。**生产持久化仍 defer / 未实现；多实例/多主机仍 defer；设想 3 仍未做；RFC-009 不动。**
+
 ## 对设计与 RFC-009 的含义
+
+EXP-032 只增加两层独立持久化 × 写入期故障/原子替换的受控证据，不改变 RFC-009 契约、不进入生产；EXP-031 与此前结论保留。
 
 RFC-009 已规定使用一个可信主机时钟，并指出现存租约区间内的 backward jump 会延长有效时长，而下一次成功 acquire 或显式 `reap_expired()` 才清除过期及无日期 token（[RFC-009:30-35](../rfcs/009-version-fenced-dependencies.md#L30)）。EXP-023/024/025/026/027/028/029/030 没有改变这项契约；EXP-025 仅在实验中证实两层危害可由 A/L 独立分解、由 AL 同时压零，并量得相应代价；EXP-026 增加重启维度，表明这些进程内保护随高水位丢失而失效、重新观测高位后可重建；EXP-027/028/029 只增加单机受控的持久化时机、恢复状态变异与多次重启/再变异证据；EXP-030 再增加写入期故障/原子替换的单机受控原型证据，不进入 RFC-009。
 
@@ -183,7 +237,11 @@ EXP-023--026 的这些高水位都只是实验内、进程内注入包裹，状�
 
 EXP-027 进一步限定同步与延迟持久化的取舍：D 在受控重启/崩溃窗口保持保护，但 authority/lease 观测推高 cell 各 16，并因同步路径产生更多 `persist_writes`；W 各 12，在正常 flush 后保持保护，却在 R04 丢失窗口产生 `WVR=1`。两臂最大推高均为 700,000,000 ns，`pre_issuance_ok=0`。这些是原型计数与语义代价，不是 fsync、吞吐或尾延迟测量；高水位仍是实验包裹，生产实现未实现。
 
+EXP-032 的收益与代价须按层读取：A 使 R03 live 保持有效，却不消除 `pre_anchor` 或跨层部分提交；C 以外溢和拒绝业务动作换来零风险计数，不能据此推断可用性；O 恢复写不能追回损失。层间水位差、两层观测推高和 temp 清理见 `S32_costs`，均不是 fsync、吞吐或尾延迟测量，多实例仍 defer。
+
 ## 禁止外推
+
+EXP-032 的受控失败不能写成生产故障/修复；不得声称跨库/跨层原子、生产持久化或多实例保证，不得把 `PASS`/H35 支持写成修复或安全批准。`os.replace` 不是 fsync/WAL/掉电持久证据，`repaired` 不追回损失，C 锁存不是进程 abort/只读降级。不得把 96 单元当独立样本做显著性或比例推断，也不得把 H35a–d 当四份独立证据。生产持久化仍 defer / 未实现，多实例/多主机仍 defer。
 
 EXP-031 的两层独立 store、逐层 fail-open 与写回自愈只构成单机受控证据；不得外推真实断电/文件系统撕裂/fsync/WAL、并发、多实例/多主机或跨库/跨层原子性，不得称为生产实现、修复协议或安全批准。生产持久化仍 defer / 未实现，多实例仍 defer；repaired 不追回既有 WVR、extension 或 resurrection。
 

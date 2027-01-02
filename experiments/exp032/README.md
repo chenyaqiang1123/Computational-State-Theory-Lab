@@ -8,6 +8,24 @@
 `aea82a51ab47b76aeb6cadc76d1b7d927170156834a5f351fe90ef5e2b0f9340`。
 执行只读该期望，不从观测生成期望；Leader 按任务要求先单独提交协议，再提交实现。
 
+## 勘误（Erratum，R38 评审）：EXP-031 并非“无写入期故障”
+
+[protocol.md](protocol.md) 正文（承自设计 v3）在第 11、13、22、82、106、203 行等处把
+EXP-031 描述为“无写入期故障”“无故障两层矩阵”，并称“EXP-031 的 mid_write 从未在
+写入期发生（只靠外部变异）”。这与 EXP-031 的冻结协议/README/归档不符：EXP-031 的 R02
+已在原地写路径注入 lease `mid_write`（L/B 各 4 单元、`write_faults=1`、lease live
+`partial(5)`；B 的 authority 层已提交，故跨层部分提交与分层保护边界已在其受控矩阵中被
+观测），R03 注入 authority `pre_anchor`（A/B 各 4 单元、`first_status_auth=4`、
+`anchor_lag_exposed=1`）。EXP-031 的 `write_faults` 为 A 4、L 4、B 8（N 0）。
+
+EXP-032 的新内容不是“首次出现写入期故障”或“首次出现跨层部分提交”，而是把
+**两层独立持久化 × 完整 2×2 写入策略（I/A）× 加载策略（O/C）× 四个故障点
+（含 `pre_write`/`pre_rename`）**系统组合，并新增进程级 `C` 锁存外溢、完整/部分
+temp 边界与 62–75 字段。`protocol.md` 是 pinned 预注册文档，不事后修改；冻结
+`EXPECTATIONS_JSON`、96×75 归档、harness/audit 实现与 H35a–d 结果不受本勘误影响，
+以 EXP-031 归档和本勘误为准。参见 [EXP-031 README](../exp031/README.md) 与其
+`protocol.md`/`results/summary.json`。
+
 ```sh
 PY=/Users/jason.chen/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/bin/python3
 "$PY" -m experiments.exp032 --protocol-check

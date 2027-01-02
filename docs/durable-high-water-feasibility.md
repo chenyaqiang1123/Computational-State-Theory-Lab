@@ -2,7 +2,7 @@
 
 状态：**范围与可行性分析；生产实现未实现；defer；不启动。** 本文不提出生产协议。
 
-更新记录：2026-12-28 并入 EXP-027/028；2026-12-29 并入 EXP-029 多次重启与恢复/再变异的单机受控实验原型证据；2026-12-29 并入 EXP-030 写入期故障与原子替换边界的单机受控原型证据。
+更新记录：2026-12-28 并入 EXP-027/028；2026-12-29 并入 EXP-029 多次重启与恢复/再变异的单机受控实验原型证据；2026-12-29 并入 EXP-030 写入期故障与原子替换边界的单机受控原型证据；2027-01-02 并入 EXP-031 两层独立持久化水位与 EXP-032 两层独立持久化水位 × 写入期故障与原子替换边界。
 
 ## 范围
 
@@ -14,7 +14,7 @@ R15 写成本备忘时，下文三项最小实验设想均未做。R16 用 [EXP-
 
 本文只分析跨重启保存或恢复高水位所需的边界、故障面和最低证据。生产机制仍**未实现**、defer、不启动；EXP-027/028/029/030 的 `watermark.db` 及 EXP-028/029/030 的 `authority.db.wm_epoch` 只是每个 cell 内的实验原型，不是 `cst/` 实现、修复、安全批准、生产恢复协议或真实崩溃/断电恢复。本文不重开 P3，不完成或重开 P1，也不修改 RFC-009。
 
-2027-01-02 补充：EXP-031 将设想 1/2 扩展为两层独立持久化水位的单机受控原型；设想 3（多实例共享水位）仍未做，生产持久化仍 defer / 未实现。既有 EXP-027–030 结论保留。
+2027-01-02 补充：EXP-031 将设想 1/2 扩展为两层独立持久化水位的单机受控原型；设想 3（多实例共享水位）仍未做，生产持久化仍 defer / 未实现。既有 EXP-027–030 结论保留。EXP-032 进一步把设想 1/2 扩展为“两层独立持久化 × 写入期故障/原子替换”；EXP-031 旧结论亦保留，设想 3 仍未做，生产仍 defer / 未实现。
 
 ## 现有证据
 
@@ -82,6 +82,62 @@ lease TTL 观测 → watermark_lease.db['lease']    → authority.db.wm_epoch['l
 
 EXP-031 是单机、确定性、单进程受控原型，使用真实 SQLite 文件/字节/SHA-256，无 sleep、RNG、线程、子进程或网络。它不是真实断电、文件系统撕裂、fsync/WAL 语义、并发、多实例/多主机、生产恢复或生产持久化证据，不是修复协议、安全批准或生产协议；未实现跨库/跨层原子性。**生产持久化仍 defer / 未实现；多实例/多主机仍 defer；durable 备忘「设想 3」仍未做。**
 
+### EXP-032：两层独立持久化水位 × 写入期故障与原子替换边界
+
+[EXP-032](../experiments/exp032/README.md) 与[冻结协议](../experiments/exp032/protocol.md) 在 EXP-031（其 R02/R03 已含原地写路径的 lease `mid_write`、auth `pre_anchor` 故障）基础上，把两层独立持久化与完整 2×2 写入/加载策略及四个受控故障点（含 `pre_write`/`pre_rename`）组合：2×2 臂 IO/IC/AO/AC × R01–R06 × Q0–Q3，共 **96 单元 × 75 字段**，每 cell 两次 restart。I 为原地覆盖，A 为每层 temp+`os.replace`；O 为每层独立 fail-open，C 为进程级 fail-closed 锁存。**两层独立持久化在四臂均为常量，不是变量**。前 61 字段与 EXP-031 同名同序兼容，新增 62–75 记录策略/故障层、跨层部分提交、分层损坏/锚点滞后、完整 temp、锁存外溢及故障后状态。
+
+`watermark_auth.db`（键 `authority`）与 `watermark_lease.db`（键 `lease`）各有独立 checksum/`gen`，锚点为 `authority.db.wm_epoch` 的同名两行。动作内固定 `auth → lease`；每层 store 发布后再独立提交该层锚点。store 与锚点、两层之间均非原子，不声称跨库/跨层原子性。故障按层指定为 `pre_write`/`mid_write`/`pre_anchor`/`pre_rename`，只在第 4 步 `set12` 对该层确实发生写尝试时触发，每 cell 至多 1 次。O 只回退失败层，不重置或继承健康层；C 锁存后跳过业务动作，restart/mutate 仍执行。
+
+动作内的提交顺序如下，箭头仅表示先后；每层写尝试均可被脚本化故障截断：
+
+```mermaid
+flowchart TD
+    A[authority store：I 原地 / A temp 替换] --> B[独立提交 authority 锚点]
+    B --> C[lease store：I 原地 / A temp 替换]
+    C --> D[独立提交 lease 锚点]
+```
+
+`decision=PASS`、`failures=[]`、`runs_consistent=true`，H35a–d 均“支持”（`hypothesis_states` 均 `SUPPORTED`）；只表示预注册期望在 96/96 单元复现。**H35a–d 是同一矩阵的四个重叠切片，不是四份独立证据；96 单元不是 96 个独立观测。** 去重后为 24 个行为单元（脚本×臂），其中 20 个故障行为单元、4 个干净对照；按此口径故障注入 20 次，不是 80 次。字段 24–75 在同一行为单元的四个 Q 上相同，跨 Q 变化的只有 `rows/WP/WV/DP/DW/blocked` 六个业务字段。下表保留含 Q 四次复制的矩阵合计，不作显著性或比例推断。
+
+- **H35a（R02+R03，32 单元）：写前/写中与 temp 隔离。** R02 `pre_write(auth)` 四臂均不触碰 live，`WVR=0, effective_extension_ns=0, persist_writes=4, write_attempts=5`。R03 `mid_write(lease)` 使 IO 的 lease live 成为 `partial(5)`，`live_store_damaged_lease=1, live_store_damaged_auth=0`；fail-open 后 `effective_extension_ns=400,000,000`，auth 仍保 `WVR=0`，保护不跨层继承。IC 为 `startup_refused=1, refused_steps=3, fail_closed_spillover=1, rows=0`。AO/AC 仅留下部分 lease temp（`temp_residue_after_fault=1, temp_residue_complete=0`），两层 live 有效，`WVR=0, effective_extension_ns=0, live_store_damaged=0`；restart 清理 temp，`startup_refused=0`，AC 锁存未触发。
+- **H35b（R04+R06，32 单元）：store/锚点窗口。** `pre_anchor` 对 I/A 同等暴露；原子替换只原子化单层 store 发布，不覆盖 store 提交与锚点更新。R04 `pre_anchor(auth)` 的 IO/AO 为 `first_status_auth=4, first_status_lease=1, WVR=1, effective_extension_ns=0, anchor_lag_exposed_auth=1, restore_ok=2, ESC_ns=300,000,000, repaired=1`；IC/AC 为 `refused_steps=3, fail_closed_spillover=1, rows=0`。R06 `pre_anchor(lease)` 后 O 恢复写，再 `mutate(auth, corrupt)`：IO/AO 末态 `(last_status_auth,last_status_lease)=(3,1)`，`WVR=0, effective_extension_ns=400,000,000, final_store_valid=0, repaired=0`；IC/AC 跳过恢复写，末态 `(3,4)`，`refused_steps=3, rows=0`。AC 合计外溢 8 来自 R04/R06；IC 的 12 来自 R03/R04/R06；R03/R05 的 AC 未触发锁存。
+- **H35c（R03+R06，32 单元）：跨层部分提交与外溢。** R03 全 16 单元 `cross_layer_partial_commit=1`。`auth → lease` 顺序留下 auth 已提交新值与 lease 未生效状态；R03 AO 的 `layer_gap_max_ns=300,000,000`，IO fail-open 回退后为 `700,000,000`。IC 中健康 auth `ok(1)` 被 lease `partial(5)` 拖入锁存；AC 两层 `ok(1)`，无外溢。O 的 `fail_closed_spillover=0` 以失败层单独回退为代价。这里按协议描述切片；实现的 H35c 对 R06 显式检查 IO/IC，AO/AC 对应判据由重叠的 H35b/H35d 覆盖，不另算独立证据。
+- **H35d（R05+R06，32 单元）：temp 清理与再变异。** R05 `pre_rename(lease)` 在 IO/IC 退化为 `pre_write`、无 temp；AO/AC 留下完整 temp（`temp_residue_complete=1`），若加载会因 `gen != epoch` 判 `stale(4)`。冻结加载器只校验 live，restart 仅清理两个已知 temp 名，加载仍为 `ok(1), WVR=0`。R03+R05 的 AO/AC 各合计 `temp_cleaned_total=8`。**R05 的 `cross_layer_partial_commit=1` 只表示故障快照中 auth 已提交且有效、lease 未生效；I 路径 lease 写尚未真正开始，不等于 lease 发生了失败写。** R06 四臂 `repaired=0, final_store_valid=0, last_load_status=3, last_status_auth=3`；O 的 lease 为 `ok(1)` 但已有 400,000,000 ns 延长，C 的 lease 仍为 `stale(4)` 且拒绝 3 步。恢复写只修未来加载，不追回损失。
+
+`S32_decomposition` 及 raw 逐臂合计（每臂 24 单元；`startup_refused`、`temp_residue_complete` 从 raw 求和）：
+
+| 指标（全矩阵合计） | IO | IC | AO | AC |
+|---|---:|---:|---:|---:|
+| `WVR` | 4 | 0 | 4 | 0 |
+| `lease_resurrected` | 0 | 0 | 0 | 0 |
+| `effective_extension_ns` | 3,200,000,000 | 0 | 1,600,000,000 | 0 |
+| `persist_writes` | 120 | 108 | 116 | 108 |
+| `write_attempts` | 140 | 128 | 136 | 128 |
+| `write_faults` | 20 | 20 | 20 | 20 |
+| `fail_open` | 12 | 0 | 8 | 0 |
+| `fail_closed` | 0 | 12 | 0 | 8 |
+| `fail_closed_spillover` | 0 | 12 | 0 | 8 |
+| `startup_refused` | 0 | 12 | 0 | 8 |
+| `refused_steps` | 0 | 36 | 0 | 24 |
+| `repaired` | 8 | 0 | 4 | 0 |
+| `final_store_valid` | 20 | 12 | 20 | 16 |
+| `live_store_damaged` | 4 | 4 | 0 | 0 |
+| `anchor_lag_exposed` | 8 | 8 | 8 | 8 |
+| `cross_layer_partial_commit` | 12 | 12 | 12 | 12 |
+| `temp_residue_after_fault` | 0 | 0 | 8 | 8 |
+| `temp_residue_complete` | 0 | 0 | 4 | 4 |
+| `temp_cleaned_total` | 0 | 0 | 8 | 8 |
+| `last_layer_status_mismatch` | 4 | 12 | 4 | 8 |
+| `rows` | 14 | 6 | 14 | 8 |
+
+`S32_costs` 按 IO/IC/AO/AC 顺序：`cross_layer_partial_commit_cells` 为 12/12/12/12，`fail_closed_spillover_cells` 为 0/12/0/8，`layer_gap_cells` 为 16/4/16/8，`max_layer_gap_ns` 为 700,000,000/300,000,000/700,000,000/300,000,000；`refused_steps` 为 0/36/0/24，`temp_cleaned_total` 为 0/0/8/8。四臂 `max_auth_obs_push_ns` 与 `max_lease_obs_push_ns` 均为 700,000,000，`pre_issuance_ok=0`。这些是原型计数与语义代价，不是 fsync、吞吐或尾延迟测量。
+
+归档 [raw.jsonl](../experiments/exp032/results/raw.jsonl) 为 **96 行、1,052,876 bytes**，SHA-256 `d45ca08d36c0e9cd45d40e708cdd550e8ebfdb366b53c27c7621f8023477c256`（短前缀 `d45ca08d`）；[summary.json](../experiments/exp032/results/summary.json) 为 **15,531 行、452,523 bytes**，SHA-256 `9b616a06c86dc3fed4a86aa52b7bc4f1a4e57950612d986d6c8b06862fc58182`（短前缀 `9b616a06`）。冻结 `EXPECTATIONS_JSON` 为 16,857 bytes，SHA-256 `aea82a51ab47b76aeb6cadc76d1b7d927170156834a5f351fe90ef5e2b0f9340`。两轮 `run_signatures` 均为 `1d3e2b6ffc118abb10c8b54a1f3cc191fbbce2364c1a519875f2f6f84203b539`；pinned Python 3.12.14 / SQLite 3.53.1，逐字节复现需同环境。实现归档记录 15 tests、8 条执行路径变异，全量 330 tests OK、skipped=10；R01 前 61 字段与 EXP-031 B R01 归档 0 差异是 16 单元回归护栏，不是新增独立证据。
+
+EXP-032 是单机、确定性、单进程受控原型，使用真实 SQLite 文件/字节/SHA 与 `os.replace` 重命名模型；不是真实断电、进程崩溃、文件系统撕裂、WAL/fsync 语义、并发、多实例/多主机、跨库/跨层原子、生产恢复或生产持久化证据。`PASS` 与 H35 支持不是修复协议、安全批准或生产协议；`repaired` 不追回既有 WVR、extension 或 resurrection。C 锁存并跳过业务动作不是进程 abort、只读降级或可用性 SLA；C 的零写不证明可用性，O 的末态有效不消除先前 WVR/租约延长。
+
+覆盖缺口：故障仅在第 4 步 `set12` 单层注入，无第二周期写入故障、同 cell 两层故障、`mutate(lease/both)`、未知 temp/清理失败、store 与锚点同时回滚；故障脚本的“未触发写尝试则不注入”分支也未覆盖。stale 检测仍依赖锚点未同时回滚。**生产持久化仍 defer / 未实现；多实例/多主机仍 defer；设想 3 仍未做；RFC-009 不动。**
+
 ## 持久化需要什么
 
 首先要冻结两个独立状态：authority 可见性高水位与 lease TTL 高水位。存放候选包括独立持久化表/追加日志、`authority.db` 同库专表，或复用现有行字段；任何选择都要定义租户、authority、manager、时钟域和版本的键空间，不能把不相干域合并成一个值。
@@ -133,15 +189,19 @@ EXP-031 补充两层独立写入与逐层 fail-open 的受控失效面：R02 B �
 - 持久水位可能与 lease 过期和 `reap_expired` 冲突：提前 reap 无法回滚，延后 reap 会保留旧行，且 authority 层不因 reap 自动受保护。
 - schema 升降级、备份恢复和灾难恢复可能复制或丢弃水位；若未绑定 DB 世代，合法运维动作也会成为静默状态分叉。
 
+EXP-032 补充的失效面与代价（跨层部分提交与锚点滞后已在 EXP-031 R02/R03 观测；本实验新增的是完整策略组合下的系统测量、C 锁存外溢、I/A 对照与 temp 边界）：跨层部分提交不由单层原子替换消除，I/A 对 `pre_anchor` 同等暴露；C 的进程级锁存外溢到健康层，O 则允许失败层单独回退。A 隔离 live 损坏但增加部分/完整 temp 残留与已知文件清理；恢复写不追回损失。R05 的部分提交标志只表示 auth 已提交且有效、lease 未生效，I 的 `pre_rename` 退化为 `pre_write`，不能称为 lease 失败写。详见上节逐臂合计与 `S32_costs`，不是生产故障或性能证据。
+
 ## 最小可证伪实验设想
 
-以下实验不构成启动授权；设想 1、2 已完成单机受控原型，EXP-030 是设想 1/2 的**写入期故障扩展**（单机受控原型）；仅设想 3（多实例共享水位）仍未做。
+以下实验不构成启动授权；设想 1、2 已完成单机受控原型，EXP-030 是设想 1/2 的**写入期故障扩展**（单机受控原型）；EXP-031 已扩展两层独立持久化并含 R02/R03 的原地写故障（lease `mid_write`、auth `pre_anchor`）；EXP-032 再把 2×2 I/A × O/C 与四个故障点系统组合（四臂均持久化两层）；仅设想 3（多实例共享水位）仍未做，生产不启动。
 
 1. **已做（受控实验原型，EXP-027）：单机同步持久化原型边界。** 5 个脚本、四臂与 Q0--Q3 的 80 单元支持 H28a--d：D 在 R02/R03/R04 保持保护，W 在正常 flush 后保持保护、在 R04 丢失 pending 后失效，M/N 重启后失效，R05 restart/load 无业务表副作用。这完成的是单一组合键、受控 restart/`crash_before_persist` 下的持久化时机实验，不是两层生产设计，也不覆盖真实崩溃/断电、损坏状态、多次重启或多实例。
 2. **已做（受控实验原型，EXP-028）：恢复状态变异。** 6 个脚本、N/M/D/F 四臂与 Q0--Q3 的 96 单元覆盖 missing、corrupt、stale、partial、unknown_version，H30a--d 均获支持。D 的 20 个变异单元 fail-open 并重现 WVR；F 的 20 个变异单元拒绝启动、共拒绝 60 个后续动作，R06 保留拒绝前一行。证据保留真实文件变异前后摘要；但只测五种单次受控构造，不覆盖过高陈旧值、组合变异、锚点同时回滚、真实崩溃/断电或文件系统撕裂。**EXP-029 是设想 2 的多次重启扩展**：96×41 覆盖每脚本两次 restart、D 写回自愈、F 锁存与 R06 unknown_version→corrupt 再变异；不覆盖任意多变异长序列，也不是设想 3。
 3. **未做：多实例共享水位。** 问题是并发推进、读后写竞争与分区恢复能否保持单调。它需要独立多进程/多主机环境、共享存储或协调服务、网络故障注入和审批；当前不可行且不启动。只有固定拓扑、时钟源、版本、故障日程、原始日志及独立审计后才可预注册，不能用单进程模拟冒充多主机证据。
 
 ## 停止条件
+
+- 任何把 EXP-032 的 `PASS`/H35 支持说成修复、安全批准、跨库/跨层原子、生产持久化或多实例证据的主张；任何把 `os.replace` 说成 fsync/WAL/掉电持久、`repaired` 说成追回损失、C 锁存说成进程 abort/只读降级的主张；任何把 96 单元当独立样本做显著性推断或把 H35a–d 当四份独立证据的主张。
 
 - 任何把 EXP-031 的独立两层原型解释为跨层继承保护、跨库/跨层原子性，或把 repaired 解释为追回损失的主张；任何据此启动生产持久化或声称设想 3、多实例/多主机已完成的主张。真实断电/撕裂/fsync/WAL/并发仍未覆盖。
 
@@ -158,6 +218,8 @@ EXP-031 补充两层独立写入与逐层 fail-open 的受控失效面：R02 B �
 当前状态 = **未实现、defer、不启动**。
 
 ## 禁止外推
+
+EXP-032 的受控失败不能写成生产故障/修复；不得声称跨库/跨层原子、生产持久化或多实例保证，不得把 `PASS`/H35 支持写成修复或安全批准。`os.replace` 不是 fsync/WAL/掉电持久证据，`repaired` 不追回损失，C 锁存不是进程 abort/只读降级。不得把 96 单元当独立样本做显著性或比例推断，也不得把 H35a–d 当四份独立证据。生产持久化仍 defer / 未实现，多实例/多主机仍 defer。
 
 EXP-031 是单机、确定性、单进程受控原型，使用真实 SQLite 文件/字节/SHA-256，无 sleep、RNG、线程、子进程或网络。它不是真实断电、文件系统撕裂、fsync/WAL 语义、并发、多实例/多主机、生产恢复或生产持久化证据，不是修复协议、安全批准或生产协议；未实现跨库/跨层原子性。**生产持久化仍 defer / 未实现；多实例/多主机仍 defer；durable 备忘「设想 3」仍未做。** fail-open 有代价，repaired 不追回 WVR/extension/resurrection。
 
